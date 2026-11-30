@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trainingspilot v5.217 · TSV Wetschen</title>
+<!-- v5.218 Sicherheit: Inhalte nur von der eigenen Adresse (plus Google-Schriften), keine fremden Skripte, Frames oder Formulare.
+     Inline-Skript/-Stil bleiben erlaubt, weil die App eine einzelne Datei ist. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Trainingspilot v5.218 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -23,7 +27,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.217 (Stand: siehe Chat-Verlauf)
+  Version: 5.218 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -32,6 +36,9 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.218 - Sicherheit: Daten aus geteilten Plan-Links werden geprüft und begrenzt (manipulierter Link konnte
+         über Trainerzahl bzw. Übungsdauer Skript einschleusen), Content-Security-Policy, kein Referrer; Prüfung
+         tools/linkpruefung.mjs
   v5.217 - Versteckter Knopf im Vereinswappen: Tipp auf das Wappen teilt den Link zur App (nur URL, ohne
          Begleittext; ohne Teilen-Fenster wird kopiert). Wappen ist Button (role, Tastatur). About-Zeile
          ergaenzt, bewusst kein USER_CHANGELOG-Eintrag.
@@ -3395,7 +3402,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.217</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.218</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -4979,6 +4986,34 @@ var scriptStartTime = Date.now();
     });
     return { shareId: arr[1], tier: tier, altersklasse: alters, jahrgaenge: arr[4], kinder: arr[5], trainerCount: arr[6], dauer: arr[7], trainingsdatum: arr[8] || '', verein: arr[10] || CLUB_NAME, ort: arr[11] === 'h' ? 'halle' : 'platz', phases: phases };
   }
+  // v5.218 (Sicherheit): Alles, was aus einem geteilten Link kommt, ist fremde Eingabe und landet später in Seiten-HTML.
+  // Deshalb hier auf erwartete Formen zurückführen: Zahlen als Zahlen mit Grenzen, Texte ohne HTML-Zeichen und kurz,
+  // Datum, Kennung und Schwerpunkt nur im erwarteten Muster, Stufe nur aus der festen Liste.
+  function cleanText(v, max){ return String(v == null ? '' : v).replace(/[<>"'`\u0000-\u001f]/g, '').slice(0, max || 60); }
+  function cleanInt(v, min, max, dflt){ var n = Math.round(Number(v)); return isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt; }
+  function sanitizeSkeleton(sk){
+    if(!sk || typeof sk !== 'object'){ throw new Error('Ungültiger Link.'); }
+    var tier = ['jung', 'mittel', 'alt', 'c', 'b', 'a'].indexOf(sk.tier) >= 0 ? sk.tier : null;
+    if(!tier){ throw new Error('Ungültiger Link.'); }
+    var phases = (Array.isArray(sk.phases) ? sk.phases : []).slice(0, 30).map(function(ph){
+      ph = ph || {};
+      return {
+        title: cleanText(ph.title, 100), duration: cleanInt(ph.duration, 0, 180, 5), hidden: !!ph.hidden,
+        category: ph.category == null ? null : (/^[a-z0-9_-]{1,40}$/i.test(String(ph.category)) ? String(ph.category) : null),
+        shownTitles: Array.isArray(ph.shownTitles) ? ph.shownTitles.slice(0, 20).map(function(t){ return cleanText(t, 100); }) : null,
+        isGameFormat: !!ph.isGameFormat,
+        gameFormatAltersklasse: ph.gameFormatAltersklasse ? cleanText(ph.gameFormatAltersklasse, 40) : null,
+        gameFormatVariantId: ph.gameFormatVariantId ? (/^[a-z0-9_-]{1,40}$/i.test(String(ph.gameFormatVariantId)) ? String(ph.gameFormatVariantId) : null) : null
+      };
+    });
+    return {
+      shareId: /^[A-Za-z0-9_-]{1,24}$/.test(String(sk.shareId || '')) ? String(sk.shareId) : null,
+      tier: tier, altersklasse: cleanText(sk.altersklasse, 40), jahrgaenge: cleanText(sk.jahrgaenge, 30),
+      kinder: cleanInt(sk.kinder, 1, 60, 12), trainerCount: cleanInt(sk.trainerCount, 0, 20, 1), dauer: cleanInt(sk.dauer, 10, 240, 60),
+      trainingsdatum: /^\d{4}-\d{2}-\d{2}$/.test(String(sk.trainingsdatum || '')) ? String(sk.trainingsdatum) : '',
+      verein: cleanText(sk.verein, 60) || CLUB_NAME, ort: sk.ort === 'halle' ? 'halle' : 'platz', phases: phases
+    };
+  }
   async function encodeShareLink(payload){
     var json = JSON.stringify(compactFromPayload(payload));
     var raw = new TextEncoder().encode(json);
@@ -4994,7 +5029,7 @@ var scriptStartTime = Date.now();
     var kind = part.charAt(0), bytes = bytesFromB64url(part.slice(1)), text;
     if(kind === 'd'){ text = new TextDecoder().decode(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }
     else { text = new TextDecoder().decode(bytes); }
-    return payloadFromCompact(JSON.parse(text));
+    return sanitizeSkeleton(payloadFromCompact(JSON.parse(text)));
   }
 
   // v5.208: Satz vor dem geteilten Link, z. B. „Trainingsplan für Donnerstag, 12.11. · U8 (F-Jugend) · 60 Min.“
@@ -5040,6 +5075,7 @@ var scriptStartTime = Date.now();
   // vollständigen, funktionsfähigen Plan - spiegelt die finale Zusammenstellung in
   // buildPlan(), nutzt aber rebuildPhaseFromSkeleton() statt zufällig neue Übungen zu wählen.
   async function buildPlanFromSkeleton(skeleton){
+    skeleton = sanitizeSkeleton(skeleton);
     var tier = skeleton.tier, kinder = skeleton.kinder, verein = skeleton.verein;
     setOrt(skeleton.ort);
     var phasePromises = (skeleton.phases || []).map(function(skel){
@@ -5325,7 +5361,7 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.217';
+  var APP_VERSION = '5.218';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
@@ -11207,7 +11243,7 @@ var scriptStartTime = Date.now();
       // Hash sofort entfernen: ein Neuladen der Seite soll nicht erneut die Ansicht öffnen,
       // und die Adresszeile soll nicht dauerhaft mit dem langen Payload vollstehen.
       history.replaceState(null, '', location.pathname + location.search);
-      var skeleton = shortMatch ? await decodeShareLink(shortMatch[1]) : JSON.parse(await decompressFromBase64Url(hashMatch[1]));
+      var skeleton = shortMatch ? await decodeShareLink(shortMatch[1]) : sanitizeSkeleton(JSON.parse(await decompressFromBase64Url(hashMatch[1])));
       var incomingPlan = await buildPlanFromSkeleton(skeleton);
       incomingPlan.meta = incomingPlan.meta || {};
       // Für alle Vergleiche („bisher / Vorschlag“) den tatsächlich aufgebauten Stand verwenden – der Link
