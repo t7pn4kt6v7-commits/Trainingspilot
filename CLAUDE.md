@@ -45,9 +45,9 @@
 - **Fremde Eingaben:** Alles aus einem geteilten Link (`#p=…`, `#plan=…`) läuft durch `sanitizeSkeleton` (Zahlen begrenzt, Texte ohne
   HTML-Zeichen, Muster für Datum/Kennung, Stufe aus fester Liste), bevor es angezeigt wird. Neue Felder im Link dort aufnehmen.
   Prüfung: `NODE_PATH=$(npm root -g) node tools/linkpruefung.mjs` (läuft auch in der Action „Mobil-Prüfung“).
-- **Content-Security-Policy** (Meta-Tag in `index.html`): nur eigene Adresse plus Google-Schriften. Kommt ein neuer externer Dienst
+- **Content-Security-Policy** (Meta-Tag in `index.html`): nur die eigene Adresse; die Schriften (Anton, Work Sans) sind als Base64 in `index.html` eingebettet, es gibt keine Anfrage an Google. Kommt ein neuer externer Dienst
   (Skript, Schrift, Bild, Abruf) dazu, muss er dort eingetragen werden – sonst blockiert der Browser ihn.
-- Kopieren lässt sich eine öffentlich ausgelieferte Seite nicht verhindern (siehe Rückfrage zum Kopierschutz): Schutz nur rechtlich (Lizenzhinweis).
+- Kopieren lässt sich eine öffentlich ausgelieferte Seite nicht verhindern (siehe Rückfrage zum Kopierschutz): Schutz nur rechtlich: `LICENSE` (alle Rechte vorbehalten, Rechteinhaber „Trainingspilot, TSV Wetschen“) und Urheberhinweis im Info-Panel.
 
 ## Gestaltung (UI_V3, seit v5.177)
 - Schalter `UI_V3` in `index.html` (nur zusammen mit `UI_V2`); `false` = Gestaltung von v5.176.
