@@ -84,3 +84,13 @@ Der aktuelle Stand reicht dem Nutzer. Nur auf ausdrücklichen Wunsch wieder aufg
   wirkt besser. Aussichtsreichster Weg beim Wiederaufgreifen: Text von einem Menschen einsprechen lassen und das
   Bild an die Aufnahme anpassen. Kapitel-Seite (`video.html`, Sprungmarken, Direktlinks wie `#teilen`) war
   fertig und getestet, wurde wieder entfernt (Stand im Git-Verlauf, Commit 494637b).
+  **Zweiter Anlauf, erneut zurückgestellt (30.11.2026):** Werkstatt `tools/video/` (Drehbuch, Aufnahme der echten App, Schnitt, Prüfung, Agent
+  `video-produzent`) ist fertig und in `test`. Der Nutzer fand das Video weiterhin nicht gut. Einschätzung, warum:
+  (1) Es liest die Oberfläche vor (zwölf Szenen „tippe hier“) und wirkt wie eine Bedienungsanleitung, es fehlt ein Moment, der neugierig macht
+  (z. B. der fertige Plan in den ersten Sekunden); (2) die Stimme bleibt das schwächste Glied, kostenlose KI-Stimmen (Piper, Chatterbox, Thorsten-VITS)
+  klingen monoton, und die Erkennungsrate sagt nichts über Klang – beurteilen kann das nur ein Mensch; (3) die Figur „Coach“ (SVG im Loriot-Stil,
+  Sprechblasen) war Verpackung auf schwachem Grundgerüst und aus Code gezeichnet steif – eine Karikatur braucht eine Illustratorin; (4) drei Minuten
+  mit Einrichtung zuerst sind für den ersten Eindruck zu lang. Wege beim Wiederaufgreifen: erst prüfen, wo neue Trainer*innen wirklich hängen bleiben
+  (drei bis fünf Personen die App ohne Erklärung benutzen lassen); dann etwas Kleines und Echtes (30–60 s, mit dem Handy aufgenommen, von einem Menschen
+  aus dem Verein gesprochen) oder eine Hilfe in der App selbst (Tipps beim ersten Start, Seite „So geht's“ mit Screenshots). Figur, Thorsten-Stimme und
+  neues Layout liegen nur auf dem Branch `claude/trainingspilot-improvements-770bav` (nicht in `test`).
