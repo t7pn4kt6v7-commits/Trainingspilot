@@ -25,6 +25,10 @@
   Nach dem Umstellen alle Bilder ansehen (Überdeckungen, abgeschnittene Beschriftungen).
   Neue oder überarbeitete Übungen über den Agenten `uebungs-autor` (`.claude/agents/uebungs-autor.md`);
   Prüfbilder: `NODE_PATH=$(npm root -g) node tools/uebungsbilder.mjs <id>,<id>`.
+- **Erklärvideo** (Werkstatt `tools/video/`, Anleitung `tools/video/README.md`): Das Video entsteht aus `drehbuch.json` + der echten App.
+  Agent `video-produzent` (`.claude/agents/video-produzent.md`, Skill `/erklaervideo`) hält es aktuell; `node tools/video/pruefung.mjs [--technik]`
+  zeigt, was veraltet ist (läuft bei PRs auch als Action „Video-Aktualität“). **Bei Änderungen an Knöpfen, Beschriftungen oder neuen
+  Funktionen** den Hinweis der Prüfung beachten (Drehbuch anpassen oder „bewusst nicht“ eintragen). Das Video ist noch nicht in der App.
 - Die vereinfachte Oberfläche hängt am Schalter `UI_V2` in `index.html`; mit `UI_V2 = false`
   muss die alte Oberfläche unverändert funktionieren.
 - **Prozesshaus** (`haus.html`, …/Trainingspilot/haus.html): Überblick über Systeme, Abläufe und Konten mit Links.
@@ -36,6 +40,14 @@
   Beschriftungen, kein waagerechtes Scrollen. Dafür gibt es den Agenten `mobil-pruefer` bzw.
   `NODE_PATH=$(npm root -g) node tools/mobilpruefung.mjs` (Bericht und Fotos je Gerät und Ansicht).
   Dieselbe Prüfung läuft bei jedem Pull Request als GitHub Action „Mobil-Prüfung“ (Fotos als Download).
+
+## Sicherheit
+- **Fremde Eingaben:** Alles aus einem geteilten Link (`#p=…`, `#plan=…`) läuft durch `sanitizeSkeleton` (Zahlen begrenzt, Texte ohne
+  HTML-Zeichen, Muster für Datum/Kennung, Stufe aus fester Liste), bevor es angezeigt wird. Neue Felder im Link dort aufnehmen.
+  Prüfung: `NODE_PATH=$(npm root -g) node tools/linkpruefung.mjs` (läuft auch in der Action „Mobil-Prüfung“).
+- **Content-Security-Policy** (Meta-Tag in `index.html`): nur die eigene Adresse; die Schriften (Anton, Work Sans) sind als Base64 in `index.html` eingebettet, es gibt keine Anfrage an Google. Kommt ein neuer externer Dienst
+  (Skript, Schrift, Bild, Abruf) dazu, muss er dort eingetragen werden – sonst blockiert der Browser ihn.
+- Kopieren lässt sich eine öffentlich ausgelieferte Seite nicht verhindern (siehe Rückfrage zum Kopierschutz): Schutz nur rechtlich: `LICENSE` (alle Rechte vorbehalten, Rechteinhaber „Hennes Liethmann“) und Urheberhinweis im Info-Panel.
 
 ## Gestaltung (UI_V3, seit v5.177)
 - Schalter `UI_V3` in `index.html` (nur zusammen mit `UI_V2`); `false` = Gestaltung von v5.176.
@@ -55,6 +67,8 @@ Der aktuelle Stand reicht dem Nutzer. Nur auf ausdrücklichen Wunsch wieder aufg
   (z. B. `trainingspilot.github.io`) oder gekaufte Domain (ca. 10–15 € im Jahr; der Verein hat keine eigene).
   Folgen: Die App zieht um, alte Links und Home-Bildschirm-Symbole müssen neu eingerichtet werden (an der alten
   Adresse Hinweis mit Weiterleitung vorsehen); `og:image`/`og:url` in `index.html` und `plan.html` anpassen.
+  Stand Nov. 2026: Nutzer braucht weder eigene Adresse noch QR-Code zur App; der Link zur App wird über das Wappen (versteckter
+  Teilen-Knopf, v5.217) weitergegeben.
 - **Echter Kurzlink (`…/p/abc123`):** Geht nur mit einem kleinen Speicher/Server (z. B. kostenloses Konto bei
   Cloudflare). Abgelehnt, solange nichts Kosten oder Betriebsaufwand verursachen soll. Ohne Server bleibt der
   Plan im Link (rund 200 Zeichen, `encodeShareLink`).
@@ -70,3 +84,13 @@ Der aktuelle Stand reicht dem Nutzer. Nur auf ausdrücklichen Wunsch wieder aufg
   wirkt besser. Aussichtsreichster Weg beim Wiederaufgreifen: Text von einem Menschen einsprechen lassen und das
   Bild an die Aufnahme anpassen. Kapitel-Seite (`video.html`, Sprungmarken, Direktlinks wie `#teilen`) war
   fertig und getestet, wurde wieder entfernt (Stand im Git-Verlauf, Commit 494637b).
+  **Zweiter Anlauf, erneut zurückgestellt (30.11.2026):** Werkstatt `tools/video/` (Drehbuch, Aufnahme der echten App, Schnitt, Prüfung, Agent
+  `video-produzent`) ist fertig und in `test`. Der Nutzer fand das Video weiterhin nicht gut. Einschätzung, warum:
+  (1) Es liest die Oberfläche vor (zwölf Szenen „tippe hier“) und wirkt wie eine Bedienungsanleitung, es fehlt ein Moment, der neugierig macht
+  (z. B. der fertige Plan in den ersten Sekunden); (2) die Stimme bleibt das schwächste Glied, kostenlose KI-Stimmen (Piper, Chatterbox, Thorsten-VITS)
+  klingen monoton, und die Erkennungsrate sagt nichts über Klang – beurteilen kann das nur ein Mensch; (3) die Figur „Coach“ (SVG im Loriot-Stil,
+  Sprechblasen) war Verpackung auf schwachem Grundgerüst und aus Code gezeichnet steif – eine Karikatur braucht eine Illustratorin; (4) drei Minuten
+  mit Einrichtung zuerst sind für den ersten Eindruck zu lang. Wege beim Wiederaufgreifen: erst prüfen, wo neue Trainer*innen wirklich hängen bleiben
+  (drei bis fünf Personen die App ohne Erklärung benutzen lassen); dann etwas Kleines und Echtes (30–60 s, mit dem Handy aufgenommen, von einem Menschen
+  aus dem Verein gesprochen) oder eine Hilfe in der App selbst (Tipps beim ersten Start, Seite „So geht's“ mit Screenshots). Figur, Thorsten-Stimme und
+  neues Layout liegen nur auf dem Branch `claude/trainingspilot-improvements-770bav` (nicht in `test`).

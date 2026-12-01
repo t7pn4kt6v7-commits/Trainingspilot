@@ -8,7 +8,7 @@ name: Mobil-Prüfung
 
 on:
   pull_request:
-    paths: ['index.html', 'pwa/**', 'tools/mobilpruefung.mjs', '.github/workflows/mobilpruefung.yml']
+    paths: ['index.html', 'pwa/**', 'tools/mobilpruefung.mjs', 'tools/linkpruefung.mjs', '.github/workflows/mobilpruefung.yml']
   workflow_dispatch:
 
 permissions:
@@ -42,6 +42,8 @@ jobs:
             echo 'Fotos: unten bei „Artifacts“ → **mobil-fotos** herunterladen. Überdeckungen erkennt die Prüfung nicht, dafür die Fotos ansehen.'
           } >> "$GITHUB_STEP_SUMMARY"
           exit $status
+      - name: Link-Sicherheit (manipulierte Plan-Links)
+        run: NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tools/linkpruefung.mjs
       - name: Fotos hochladen
         if: always()
         uses: actions/upload-artifact@v7

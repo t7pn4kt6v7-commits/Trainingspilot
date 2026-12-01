@@ -1,0 +1,18 @@
+Copyright (c) 2026 Hennes Liethmann. Alle Rechte vorbehalten.
+
+Der Quelltext, die Übungsbibliothek (data/exercises), die Texte, Bilder und Zeichnungen dieses Repositorys sind urheberrechtlich
+geschützt. Sie dürfen ohne vorherige schriftliche Erlaubnis der Rechteinhaber nicht kopiert, verändert, veröffentlicht,
+weiterverbreitet oder unter anderer Adresse oder anderem Namen angeboten werden.
+
+Erlaubt ist die Nutzung der App über die vom Verein bekanntgegebene Adresse sowie das Ansehen des Quelltexts auf GitHub
+(zum Lesen, nicht zum Weiterverwenden).
+
+Anfragen: über das Repository (Issues) oder den Verein.
+
+---------------------------------------------------------------------------------------------------------------------
+Bestandteile Dritter (unter deren eigenen Lizenzen, vom obigen Vorbehalt ausgenommen)
+
+- Anton (Vernon Adams) und Work Sans (Wei Huang): SIL Open Font License 1.1, https://openfontlicense.org
+- Lucide-Symbole: ISC-Lizenz, https://lucide.dev
+- Die Übungsideen sind übliche Spielformen des Jugendfußballs; Quellen stehen, wo genutzt, im Feld `sources` der Übung.
+  Die Formulierungen sind eigen.
