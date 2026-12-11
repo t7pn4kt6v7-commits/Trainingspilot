@@ -6,25 +6,24 @@
 <meta name="robots" content="noindex">
 <title>Moneypenny</title>
 <!--
-  Weiterleitung für das Organisationsboard (seit 11.12.2026): Die Claude-App blockiert Links auf
-  Kurzbefehle (shortcuts://). Normale Links öffnet sie in Safari - diese Seite startet von dort den
-  iOS-Kurzbefehl „Moneypenny“ (Claude-Aktion „Sprachkonversation starten“). Gehört nicht zur App.
+  Sprungbrett für das Organisationsboard (seit 11.12.2026). Die Claude-App öffnet Links aus dem Board
+  in Safari; ein claude.ai-Link, den sie selbst weitergibt, landet dort statt in der App. Von dieser
+  (fremden) Seite aus öffnet ein angetippter claude.ai-Link dagegen direkt die Claude-App (Universal Link).
+  Darum: ein großer Knopf zum Antippen, keine automatische Weiterleitung. Gehört nicht zur App.
   pages.yml veröffentlicht sie neben index.html (Produktiv und Test).
 -->
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0B0F0C;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
-  a{display:inline-block;margin-top:18px;padding:18px 28px;border-radius:999px;background:#5b54d6;color:#fff;font-weight:700;font-size:20px;text-decoration:none}
-  p{margin:0;font-size:17px;line-height:1.5;opacity:.85}
+  html,body{height:100%}
+  body{margin:0;display:flex;align-items:center;justify-content:center;background:#0B0F0C;color:#fff;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  .go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(78vw,320px);height:min(78vw,320px);border-radius:50%;background:#5b54d6;color:#fff;font-weight:700;font-size:26px;text-decoration:none;box-shadow:0 10px 40px rgba(91,84,214,.45)}
+  .go small{font-weight:400;font-size:15px;opacity:.85}
+  .alt{display:inline-block;margin-top:28px;color:#fff;opacity:.55;font-size:14px}
 </style>
 </head>
 <body>
 <div>
-  <p>Moneypenny wird geöffnet …</p>
-  <a id="go" href="shortcuts://run-shortcut?name=Moneypenny">Moneypenny starten</a>
-  <p style="margin-top:18px;font-size:14px;opacity:.6">Passiert nichts? Einmal auf den Knopf tippen.</p>
+  <a class="go" href="https://claude.ai/new"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>Moneypenny<small>antippen</small></a>
+  <a class="alt" href="shortcuts://run-shortcut?name=Moneypenny">oder direkt im Sprachmodus (über Kurzbefehle)</a>
 </div>
-<script>
-  try{ location.href = 'shortcuts://run-shortcut?name=Moneypenny'; }catch(e){}
-</script>
 </body>
 </html>
