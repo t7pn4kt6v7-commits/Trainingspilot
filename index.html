@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.219 · TSV Wetschen</title>
+<title>Trainingspilot v5.220 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.219 (Stand: siehe Chat-Verlauf)
+  Version: 5.220 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.220 - Übung wechseln: Themen-Knöpfe entfernt, Suche immer über alle Themen; Themen-Überschriften mit Symbol
+         und Farbe (wie Themenliste), farbiger Streifen an den Übungen, Überschriften bleiben beim Scrollen oben
   v5.219 - Übung wechseln: Auswahlblatt mit Suchfeld (Titel, Ziel, Beschreibung), Themen-Knöpfe, Gruppierung
          nach Thema, aktuelle Übung markiert, Halle-Filter; alte Oberfläche behält die Auswahlliste
   v5.218 - Sicherheit: Daten aus geteilten Plan-Links werden geprüft und begrenzt (manipulierter Link konnte
@@ -3171,16 +3173,16 @@
   .v2-pick-clear{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#6B776D;display:flex;align-items:center;justify-content:center;cursor:pointer;}
   .v2-pick-clear[hidden]{display:none;}
   .v2-pick-clear .ic{width:20px;height:20px;}
-  .v2-pick-chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 0 10px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none;flex:0 0 auto;}
-  .v2-pick-chips::-webkit-scrollbar{display:none;}
-  .v2-pick-chip{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #C9CFC6;background:#fff;font-family:'Work Sans',sans-serif;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap;}
-  .v2-pick-chip.on{background:var(--sun);border-color:var(--sun);color:#20291F;}
   .v2-pick-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:0 18px calc(18px + env(safe-area-inset-bottom, 0px));}
-  .v2-pick-group h4{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:12px 0 4px;font-family:'Work Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B776D;}
-  .v2-pick-group h4 span{font-weight:600;letter-spacing:0;text-transform:none;color:#8A948C;}
-  .v2-pick-item{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;width:100%;box-sizing:border-box;min-height:48px;padding:10px 4px;border:0;border-bottom:1px solid #EEF0EC;background:none;text-align:left;font-family:'Work Sans',sans-serif;font-size:15.5px;font-weight:600;line-height:1.25;color:var(--ink);cursor:pointer;}
+  .v2-pick-group h4{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;margin:0;padding:14px 0 8px;background:#fff;font-family:'Work Sans',sans-serif;font-size:16px;font-weight:700;color:var(--ink);}
+  .v2-pick-gico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--gc);color:#fff;display:flex;align-items:center;justify-content:center;}
+  .v2-pick-gico .ic{width:19px;height:19px;stroke-width:2.2;}
+  .v2-pick-group h4 b{flex:1 1 auto;min-width:0;font-weight:700;line-height:1.2;}
+  .v2-pick-gcount{flex:0 0 auto;font-size:12px;font-weight:600;color:#8A948C;}
+  .v2-pick-items{border-left:3px solid var(--gc);margin-left:16px;padding-left:12px;}
+  .v2-pick-item{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;width:100%;box-sizing:border-box;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #EEF0EC;background:none;text-align:left;font-family:'Work Sans',sans-serif;font-size:15.5px;font-weight:600;line-height:1.25;color:var(--ink);cursor:pointer;}
   .v2-pick-item:active{background:#F1F5EE;}
-  .v2-pick-item.is-cur{background:#FDF1D6;border-radius:10px;border-bottom-color:transparent;}
+  .v2-pick-item.is-cur{background:#FDF1D6;border-radius:10px;border-bottom-color:transparent;padding-left:8px;padding-right:8px;}
   .v2-pick-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
   .v2-pick-name mark{background:var(--sun);color:inherit;border-radius:3px;padding:0 1px;}
   .v2-pick-tag{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E8EFE5;color:var(--pitch);}
@@ -3439,7 +3441,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.219</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.220</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3458,7 +3460,7 @@
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
-          <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld, Treffer nach Thema geordnet</li>
+          <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
           <li>🧭 Übungsbilder in 3D-Ansicht mit nummerierten Schritten, passend zum Text – Bild antippen zum Vergrößern</li>
           <li>🤝 Plan zu zweit abstimmen: Plan teilen, die Mittrainer*in ändert Übungen und schickt ihn zurück – du siehst „Bisher / Vorschlag“ und entscheidest je Übung. Ohne Konto, nur über den Link</li>
           <li>✨ Nach einem Update zeigt ein kleines Fenster einmal, was neu ist</li>
@@ -5399,19 +5401,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.219';
+  var APP_VERSION = '5.220';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Übung wechseln: Themen mit Symbol und Farbe, Suche durchsucht alles
   // - Übung wechseln: jetzt mit Suchfeld und Themen-Auswahl
   // - Über 30 neue Hallenspiele für U6 bis U11, zum Beispiel Dschungel-Expedition, Eisschollen-Rennen und Wand-Echo
   // - Neue Hallenübungen für die D- bis A-Jugend, zum Beispiel Wand-Doppelpass, Bankpass und Futsal-Spielformen
   // - Training in der Halle: unter „Dauer und Ort“ auf Halle stellen – die App wählt passende Übungen und ein Hallenspiel
   // - iPad: Die Auswahl der Schwerpunkte wird sauber dargestellt
-  // - 18 neue Aufwärmspiele für U6 bis U9, die meisten ohne Ball und mit Wettbewerb
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -7366,7 +7368,7 @@ var scriptStartTime = Date.now();
     }));
     var pools = {};
     cats.forEach(function(c){ pools[c] = getExercisePool(plan.tier, c, CURRENT_ORT).map(exPickHay); });
-    var topic = phase.category, picked = false, query = '', counts = {};
+    var query = '', counts = {};
     var ov = document.createElement('div');
     ov.id = 'v2-pick-sheet';
     ov.className = 'v2-sheet-overlay v2-pick-overlay';
@@ -7378,13 +7380,12 @@ var scriptStartTime = Date.now();
       '<input type="search" class="v2-pick-input" placeholder="Übung suchen" aria-label="Übung suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
       '<button type="button" class="v2-pick-clear" aria-label="Suche löschen" hidden>' +
       '<svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>' +
-      '<div class="v2-pick-chips" role="group" aria-label="Thema"></div>' +
       '<div class="v2-pick-list" aria-live="polite"></div>' +
       '</div>';
     document.body.appendChild(ov);
     document.documentElement.classList.add('pk-no-scroll');
     var sheet = ov.querySelector('.v2-pick'), input = ov.querySelector('.v2-pick-input'), clearBtn = ov.querySelector('.v2-pick-clear');
-    var chipsEl = ov.querySelector('.v2-pick-chips'), listEl = ov.querySelector('.v2-pick-list');
+    var listEl = ov.querySelector('.v2-pick-list');
 
     function close(){
       ov.remove();
@@ -7410,20 +7411,9 @@ var scriptStartTime = Date.now();
     }, { passive: true });
 
     function words(){ return exPickFold(query).split(/\s+/).filter(Boolean); }
-    function activeCats(){ return (query && !picked) || topic === '_all' ? cats : [topic]; }
-    function renderChips(){
-      var all = (query && !picked) || topic === '_all';
-      var html = '<button type="button" class="v2-pick-chip' + (all ? ' on' : '') + '" data-c="_all">Alle Themen</button>';
-      cats.forEach(function(c){
-        html += '<button type="button" class="v2-pick-chip' + (!all && topic === c ? ' on' : '') + '" data-c="' + c + '">' + escapeHtml(CHIP_LABELS[c]) + '</button>';
-      });
-      chipsEl.innerHTML = html;
-      var on = chipsEl.querySelector('.on');
-      if(on){ chipsEl.scrollLeft += on.getBoundingClientRect().left - chipsEl.getBoundingClientRect().left - 64; }
-    }
     function renderList(){
       var ws = words(), html = '', total = 0;
-      activeCats().forEach(function(c){
+      cats.forEach(function(c){
         var hits = pools[c].filter(function(v){ return ws.every(function(w){ return v._pickHay.indexOf(w) !== -1; }); });
         if(ws.length){
           hits.sort(function(a, b){
@@ -7434,7 +7424,8 @@ var scriptStartTime = Date.now();
         }
         if(!hits.length){ return; }
         total += hits.length;
-        html += '<div class="v2-pick-group"><h4>' + escapeHtml(CHIP_LABELS[c]) + '<span>' + hits.length + (hits.length === 1 ? ' Übung' : ' Übungen') + '</span></h4>';
+        var cv = v3CatVar(c), ic = V3_CAT[c] ? v3Svg(V3_CAT[c][0]) : '';
+        html += '<div class="v2-pick-group" style="--gc:' + cv + '"><h4><span class="v2-pick-gico">' + ic + '</span><b>' + escapeHtml(CHIP_LABELS[c]) + '</b><span class="v2-pick-gcount">' + hits.length + (ws.length ? ' Treffer' : (hits.length === 1 ? ' Übung' : ' Übungen')) + '</span></h4><div class="v2-pick-items">';
         hits.forEach(function(v){
           var isCur = (c === phase.category && v.title === phase.title);
           var up = counts[plan.tier + ':' + c + ':' + v.title] || 0;
@@ -7446,25 +7437,21 @@ var scriptStartTime = Date.now();
             (up > 0 ? '<span class="v2-pick-up">' + (UI_V3 ? v3Svg('thumbs-up') : '👍') + ' ' + up + '</span>' : '') +
             '</button>';
         });
-        html += '</div>';
+        html += '</div></div>';
       });
       if(!total){
-        html = '<p class="v2-pick-empty">' + (ws.length ? 'Nichts gefunden. Probier ein anderes Wort oder „Alle Themen“.' : 'Keine Übungen verfügbar.') + '</p>';
+        html = '<p class="v2-pick-empty">' + (ws.length ? 'Nichts gefunden. Probier ein anderes Wort.' : 'Keine Übungen verfügbar.') + '</p>';
       }
       listEl.innerHTML = html;
     }
     function refresh(){
       clearBtn.hidden = !query;
-      renderChips(); renderList();
+      renderList();
     }
 
-    input.addEventListener('input', function(){ query = input.value.trim(); if(!query){ picked = false; topic = phase.category; } refresh(); listEl.scrollTop = 0; });
+    input.addEventListener('input', function(){ query = input.value.trim(); refresh(); listEl.scrollTop = 0; });
     input.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); input.blur(); } });
-    clearBtn.addEventListener('click', function(){ input.value = ''; query = ''; picked = false; topic = phase.category; refresh(); input.focus(); });
-    chipsEl.addEventListener('click', function(ev){
-      var b = ev.target.closest('.v2-pick-chip'); if(!b){ return; }
-      topic = b.getAttribute('data-c'); picked = true; refresh(); listEl.scrollTop = 0;
-    });
+    clearBtn.addEventListener('click', function(){ input.value = ''; query = ''; refresh(); input.focus(); });
     listEl.addEventListener('click', async function(ev){
       var b = ev.target.closest('.v2-pick-item'); if(!b){ return; }
       var cat = b.getAttribute('data-c'), title = b.getAttribute('data-t');
