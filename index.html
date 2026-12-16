@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.218 · TSV Wetschen</title>
+<title>Trainingspilot v5.219 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.218 (Stand: siehe Chat-Verlauf)
+  Version: 5.219 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.219 - Übung wechseln: Auswahlblatt mit Suchfeld (Titel, Ziel, Beschreibung), Themen-Knöpfe, Gruppierung
+         nach Thema, aktuelle Übung markiert, Halle-Filter; alte Oberfläche behält die Auswahlliste
   v5.218 - Sicherheit: Daten aus geteilten Plan-Links werden geprüft und begrenzt (manipulierter Link konnte
          über Trainerzahl bzw. Übungsdauer Skript einschleusen), Content-Security-Policy, kein Referrer; Prüfung
          tools/linkpruefung.mjs
@@ -3154,6 +3156,38 @@
   .v2-times-total{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;font-size:15.5px;}
   .v2-ok{color:#2F7A45;} .v2-warn{color:var(--cone);}
   .v2-sheet-done{margin-top:12px;min-height:52px;border-radius:12px;border:0;background:var(--pitch);color:#fff;font-family:'Work Sans',sans-serif;font-weight:700;font-size:16px;cursor:pointer;}
+  /* v5.219 UI_V2: Auswahlblatt „Übung wechseln“ mit Suchfeld */
+  .ex-pick-btn{text-align:left;display:block;}
+  .v2-pick{display:flex;flex-direction:column;gap:0;height:min(86vh,720px);max-height:86vh;overflow:hidden;padding-bottom:0;}
+  .v2-pick-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+  .v2-pick-head h3{margin:0;}
+  .v2-pick-done{min-height:44px;padding:0 14px;border:0;background:none;font-family:'Work Sans',sans-serif;font-size:16px;font-weight:700;color:var(--pitch);cursor:pointer;}
+  .v2-pick-search{position:relative;margin-bottom:10px;}
+  .v2-pick-input{width:100%;box-sizing:border-box;min-height:48px;border:1.5px solid #C9CFC6;border-radius:14px;background:#F6F8F4;padding:0 46px 0 42px;font-family:'Work Sans',sans-serif;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;}
+  .v2-pick-input:focus{outline:none;border-color:var(--sun);background:#fff;box-shadow:0 0 0 3px rgba(242,177,52,.28);}
+  .v2-pick-input::-webkit-search-cancel-button{display:none;}
+  .v2-pick-lens{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#6B776D;display:flex;pointer-events:none;}
+  .v2-pick-lens .ic{width:20px;height:20px;}
+  .v2-pick-clear{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#6B776D;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .v2-pick-clear[hidden]{display:none;}
+  .v2-pick-clear .ic{width:20px;height:20px;}
+  .v2-pick-chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 0 10px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none;flex:0 0 auto;}
+  .v2-pick-chips::-webkit-scrollbar{display:none;}
+  .v2-pick-chip{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #C9CFC6;background:#fff;font-family:'Work Sans',sans-serif;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap;}
+  .v2-pick-chip.on{background:var(--sun);border-color:var(--sun);color:#20291F;}
+  .v2-pick-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:0 18px calc(18px + env(safe-area-inset-bottom, 0px));}
+  .v2-pick-group h4{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:12px 0 4px;font-family:'Work Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B776D;}
+  .v2-pick-group h4 span{font-weight:600;letter-spacing:0;text-transform:none;color:#8A948C;}
+  .v2-pick-item{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;width:100%;box-sizing:border-box;min-height:48px;padding:10px 4px;border:0;border-bottom:1px solid #EEF0EC;background:none;text-align:left;font-family:'Work Sans',sans-serif;font-size:15.5px;font-weight:600;line-height:1.25;color:var(--ink);cursor:pointer;}
+  .v2-pick-item:active{background:#F1F5EE;}
+  .v2-pick-item.is-cur{background:#FDF1D6;border-radius:10px;border-bottom-color:transparent;}
+  .v2-pick-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
+  .v2-pick-name mark{background:var(--sun);color:inherit;border-radius:3px;padding:0 1px;}
+  .v2-pick-tag{flex:0 0 auto;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E8EFE5;color:var(--pitch);}
+  .v2-pick-tag-cur{background:var(--sun);color:#20291F;}
+  .v2-pick-up{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#6B776D;}
+  .v2-pick-up .ic{width:15px;height:15px;}
+  .v2-pick-empty{margin:28px 6px;text-align:center;color:#6B776D;font-size:15px;line-height:1.4;}
   /* ===== v5.177 UI_V3: eigene Designsprache (Klasse .ui-v3 an <html>, nur zusammen mit .ui-v2) =====
      Schwerpunkt-Farben & -Symbole, Linien-Symbole statt Emojis, feste Farben/Formen, eine Schrift,
      Plan als Zeitleiste, Fortschrittsring im Training, Spielfeld-Motiv, schwarzer Hintergrund.
@@ -3405,7 +3439,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.218</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.219</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3424,7 +3458,7 @@
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
-          <li>✏️ Zeiten an einer Stelle anpassen, Übungen wechseln oder per Wischen auslassen</li>
+          <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld, Treffer nach Thema geordnet</li>
           <li>🧭 Übungsbilder in 3D-Ansicht mit nummerierten Schritten, passend zum Text – Bild antippen zum Vergrößern</li>
           <li>🤝 Plan zu zweit abstimmen: Plan teilen, die Mittrainer*in ändert Übungen und schickt ihn zurück – du siehst „Bisher / Vorschlag“ und entscheidest je Übung. Ohne Konto, nur über den Link</li>
           <li>✨ Nach einem Update zeigt ein kleines Fenster einmal, was neu ist</li>
@@ -5365,19 +5399,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.218';
+  var APP_VERSION = '5.219';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Übung wechseln: jetzt mit Suchfeld und Themen-Auswahl
   // - Über 30 neue Hallenspiele für U6 bis U11, zum Beispiel Dschungel-Expedition, Eisschollen-Rennen und Wand-Echo
   // - Neue Hallenübungen für die D- bis A-Jugend, zum Beispiel Wand-Doppelpass, Bankpass und Futsal-Spielformen
   // - Training in der Halle: unter „Dauer und Ort“ auf Halle stellen – die App wählt passende Übungen und ein Hallenspiel
   // - iPad: Die Auswahl der Schwerpunkte wird sauber dargestellt
   // - 18 neue Aufwärmspiele für U6 bis U9, die meisten ohne Ball und mit Wettbewerb
-  // - Plan zu zweit abstimmen: Plan ändern und zurückschicken – die andere Seite sieht „Bisher / Vorschlag“ und entscheidet je Übung
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6531,26 +6565,31 @@ var scriptStartTime = Date.now();
     if(p.category){
       var pool = getExercisePool(tier, p.category, CURRENT_ORT);
       html += '<div class="alt-row">';
-      html += '<select class="ex-select" aria-label="Übung wechseln">';
-      html += '<option value="" selected disabled hidden>' + (UI_V3 ? 'Wechseln' : '🔄 Übung wechseln') + '</option>';
-      html += '<optgroup label="' + escapeHtml(CHIP_LABELS[p.category]) + ' (aktueller Schwerpunkt)">';
-      pool.forEach(function(v){
-        var suffix = (isRecentlyAdded(v) ? ' 🆕' : '') + (v.custom ? ' 👥' : '');
-        html += '<option value="' + escapeHtml(v.title) + '" data-category="' + p.category + '">' + escapeHtml(v.title) + suffix + '</option>';
-      });
-      html += '</optgroup>';
-      var otherCategories = ALL_SCHWERPUNKT_CATEGORIES.filter(function(c){ return c !== p.category && gesperrt.indexOf(c) === -1; });
-      if(otherCategories.length){
-        html += '<optgroup label="Andere Schwerpunkte">';
-        otherCategories.forEach(function(c){
-          getExercisePool(tier, c, CURRENT_ORT).forEach(function(v){
-            var suffix = (isRecentlyAdded(v) ? ' 🆕' : '') + (v.custom ? ' 👥' : '');
-            html += '<option value="' + escapeHtml(v.title) + '" data-category="' + c + '">' + escapeHtml(CHIP_LABELS[c]) + ': ' + escapeHtml(v.title) + suffix + '</option>';
-          });
+      if(UI_V2){
+        // v5.219: Auswahlblatt mit Suchfeld statt der Auswahlliste des Handys (openExercisePickerV2)
+        html += '<button type="button" class="ex-select ex-pick-btn" aria-haspopup="dialog" aria-label="Übung wechseln">Wechseln</button>';
+      } else {
+        html += '<select class="ex-select" aria-label="Übung wechseln">';
+        html += '<option value="" selected disabled hidden>' + (UI_V3 ? 'Wechseln' : '🔄 Übung wechseln') + '</option>';
+        html += '<optgroup label="' + escapeHtml(CHIP_LABELS[p.category]) + ' (aktueller Schwerpunkt)">';
+        pool.forEach(function(v){
+          var suffix = (isRecentlyAdded(v) ? ' 🆕' : '') + (v.custom ? ' 👥' : '');
+          html += '<option value="' + escapeHtml(v.title) + '" data-category="' + p.category + '">' + escapeHtml(v.title) + suffix + '</option>';
         });
         html += '</optgroup>';
+        var otherCategories = ALL_SCHWERPUNKT_CATEGORIES.filter(function(c){ return c !== p.category && gesperrt.indexOf(c) === -1; });
+        if(otherCategories.length){
+          html += '<optgroup label="Andere Schwerpunkte">';
+          otherCategories.forEach(function(c){
+            getExercisePool(tier, c, CURRENT_ORT).forEach(function(v){
+              var suffix = (isRecentlyAdded(v) ? ' 🆕' : '') + (v.custom ? ' 👥' : '');
+              html += '<option value="' + escapeHtml(v.title) + '" data-category="' + c + '">' + escapeHtml(CHIP_LABELS[c]) + ': ' + escapeHtml(v.title) + suffix + '</option>';
+            });
+          });
+          html += '</optgroup>';
+        }
+        html += '</select>';
       }
-      html += '</select>';
       html += '<span class="alt-status"></span>';
       html += '</div>';
     } else if(p.isGameFormat){
@@ -7282,6 +7321,181 @@ var scriptStartTime = Date.now();
     var yes = document.getElementById('v3-discard-yes'); if(yes){ try{ yes.focus(); }catch(e){} }
   }
 
+  // v5.219 UI_V2: „Übung wechseln“ als Auswahlblatt mit Suchfeld (statt der Auswahlliste des Handys).
+  // Sucht in Titel, Ziel und Beschreibung; Themen-Knöpfe grenzen ein. Ohne Eingabe sieht man die
+  // Übungen des Themas der Phase. Antippen einer Übung wechselt sie über denselben Weg wie bisher
+  // (swapPhaseExercise); Schließen ohne Antippen ändert nichts. Halle/Sperren wie im Plan (getExercisePool).
+  function exPickFold(str){
+    var o = '', t = String(str || '');
+    for(var i = 0; i < t.length; i++){
+      var c = t.charAt(i);
+      o += (c === 'ß') ? 's' : c.normalize('NFD').charAt(0);
+    }
+    return o.toLowerCase();
+  }
+  function exPickHay(v){
+    if(!v._pickHay){
+      var d = v.detail || {};
+      var parts = [v.title, v.goal || '', v.desc || ''].concat(d.aufbau || [], d.ablauf || [], d.regeln || []);
+      v._pickHay = exPickFold(parts.join(' ').replace(/<[^>]*>/g, ' '));
+      v._pickTitle = exPickFold(v.title);
+    }
+    return v;
+  }
+  function exPickMark(title, words){
+    var folded = exPickFold(title), mark = new Array(title.length + 1).join('0').split('');
+    words.forEach(function(w){
+      if(!w){ return; }
+      var at = folded.indexOf(w);
+      while(at !== -1){ for(var k = at; k < at + w.length; k++){ mark[k] = '1'; } at = folded.indexOf(w, at + w.length); }
+    });
+    var out = '', on = false;
+    for(var i = 0; i < title.length; i++){
+      var m = mark[i] === '1';
+      if(m && !on){ out += '<mark>'; on = true; }
+      if(!m && on){ out += '</mark>'; on = false; }
+      out += escapeHtml(title.charAt(i));
+    }
+    return out + (on ? '</mark>' : '');
+  }
+  function openExercisePickerV2(plan, phase, card, btn){
+    var old = document.getElementById('v2-pick-sheet');
+    if(old){ old.remove(); }
+    var cats = [phase.category].concat(ALL_SCHWERPUNKT_CATEGORIES.filter(function(c){
+      return c !== phase.category && (plan.gesperrt || []).indexOf(c) === -1;
+    }));
+    var pools = {};
+    cats.forEach(function(c){ pools[c] = getExercisePool(plan.tier, c, CURRENT_ORT).map(exPickHay); });
+    var topic = phase.category, picked = false, query = '', counts = {};
+    var ov = document.createElement('div');
+    ov.id = 'v2-pick-sheet';
+    ov.className = 'v2-sheet-overlay v2-pick-overlay';
+    ov.innerHTML = '<div class="v2-sheet v2-pick" role="dialog" aria-modal="true" aria-labelledby="v2-pick-title">' +
+      '<div class="v2-sheet-grab" aria-hidden="true"></div>' +
+      '<div class="v2-pick-head"><h3 id="v2-pick-title">Übung wechseln</h3><button type="button" class="v2-pick-done">Fertig</button></div>' +
+      '<div class="v2-pick-search"><span class="v2-pick-lens" aria-hidden="true">' +
+      '<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>' +
+      '<input type="search" class="v2-pick-input" placeholder="Übung suchen" aria-label="Übung suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+      '<button type="button" class="v2-pick-clear" aria-label="Suche löschen" hidden>' +
+      '<svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>' +
+      '<div class="v2-pick-chips" role="group" aria-label="Thema"></div>' +
+      '<div class="v2-pick-list" aria-live="polite"></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    document.documentElement.classList.add('pk-no-scroll');
+    var sheet = ov.querySelector('.v2-pick'), input = ov.querySelector('.v2-pick-input'), clearBtn = ov.querySelector('.v2-pick-clear');
+    var chipsEl = ov.querySelector('.v2-pick-chips'), listEl = ov.querySelector('.v2-pick-list');
+
+    function close(){
+      ov.remove();
+      document.documentElement.classList.remove('pk-no-scroll');
+      document.removeEventListener('keydown', onKey);
+      if(btn && btn.isConnected){ try{ btn.focus({ preventScroll: true }); }catch(e){} }
+    }
+    function onKey(ev){ if(ev.key === 'Escape'){ close(); } }
+    document.addEventListener('keydown', onKey);
+    ov.addEventListener('click', function(ev){ if(ev.target === ov){ close(); } });
+    ov.querySelector('.v2-pick-done').addEventListener('click', close);
+
+    // Nach unten wischen am Griff/Kopf schließt das Blatt (nur wenn die Liste ganz oben steht).
+    var y0 = null;
+    sheet.addEventListener('touchstart', function(ev){
+      var inList = ev.target.closest && ev.target.closest('.v2-pick-list');
+      y0 = (inList && inList.scrollTop > 0) ? null : ev.touches[0].clientY;
+    }, { passive: true });
+    sheet.addEventListener('touchend', function(ev){
+      if(y0 === null){ return; }
+      var dy = ev.changedTouches[0].clientY - y0; y0 = null;
+      if(dy > 90 && (!ev.target.closest || !ev.target.closest('.v2-pick-list') || ev.target.closest('.v2-pick-list').scrollTop <= 0)){ close(); }
+    }, { passive: true });
+
+    function words(){ return exPickFold(query).split(/\s+/).filter(Boolean); }
+    function activeCats(){ return (query && !picked) || topic === '_all' ? cats : [topic]; }
+    function renderChips(){
+      var all = (query && !picked) || topic === '_all';
+      var html = '<button type="button" class="v2-pick-chip' + (all ? ' on' : '') + '" data-c="_all">Alle Themen</button>';
+      cats.forEach(function(c){
+        html += '<button type="button" class="v2-pick-chip' + (!all && topic === c ? ' on' : '') + '" data-c="' + c + '">' + escapeHtml(CHIP_LABELS[c]) + '</button>';
+      });
+      chipsEl.innerHTML = html;
+      var on = chipsEl.querySelector('.on');
+      if(on){ chipsEl.scrollLeft += on.getBoundingClientRect().left - chipsEl.getBoundingClientRect().left - 64; }
+    }
+    function renderList(){
+      var ws = words(), html = '', total = 0;
+      activeCats().forEach(function(c){
+        var hits = pools[c].filter(function(v){ return ws.every(function(w){ return v._pickHay.indexOf(w) !== -1; }); });
+        if(ws.length){
+          hits.sort(function(a, b){
+            var ta = ws.every(function(w){ return a._pickTitle.indexOf(w) !== -1; }) ? 0 : 1;
+            var tb = ws.every(function(w){ return b._pickTitle.indexOf(w) !== -1; }) ? 0 : 1;
+            return ta - tb;
+          });
+        }
+        if(!hits.length){ return; }
+        total += hits.length;
+        html += '<div class="v2-pick-group"><h4>' + escapeHtml(CHIP_LABELS[c]) + '<span>' + hits.length + (hits.length === 1 ? ' Übung' : ' Übungen') + '</span></h4>';
+        hits.forEach(function(v){
+          var isCur = (c === phase.category && v.title === phase.title);
+          var up = counts[plan.tier + ':' + c + ':' + v.title] || 0;
+          html += '<button type="button" class="v2-pick-item' + (isCur ? ' is-cur' : '') + '" data-c="' + c + '" data-t="' + escapeHtml(v.title) + '">' +
+            '<span class="v2-pick-name">' + exPickMark(v.title, ws) + '</span>' +
+            (isCur ? '<span class="v2-pick-tag v2-pick-tag-cur">Aktuell</span>' : '') +
+            (isRecentlyAdded(v) ? '<span class="v2-pick-tag">Neu</span>' : '') +
+            (v.custom ? '<span class="v2-pick-tag">Eigene</span>' : '') +
+            (up > 0 ? '<span class="v2-pick-up">' + (UI_V3 ? v3Svg('thumbs-up') : '👍') + ' ' + up + '</span>' : '') +
+            '</button>';
+        });
+        html += '</div>';
+      });
+      if(!total){
+        html = '<p class="v2-pick-empty">' + (ws.length ? 'Nichts gefunden. Probier ein anderes Wort oder „Alle Themen“.' : 'Keine Übungen verfügbar.') + '</p>';
+      }
+      listEl.innerHTML = html;
+    }
+    function refresh(){
+      clearBtn.hidden = !query;
+      renderChips(); renderList();
+    }
+
+    input.addEventListener('input', function(){ query = input.value.trim(); if(!query){ picked = false; topic = phase.category; } refresh(); listEl.scrollTop = 0; });
+    input.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); input.blur(); } });
+    clearBtn.addEventListener('click', function(){ input.value = ''; query = ''; picked = false; topic = phase.category; refresh(); input.focus(); });
+    chipsEl.addEventListener('click', function(ev){
+      var b = ev.target.closest('.v2-pick-chip'); if(!b){ return; }
+      topic = b.getAttribute('data-c'); picked = true; refresh(); listEl.scrollTop = 0;
+    });
+    listEl.addEventListener('click', async function(ev){
+      var b = ev.target.closest('.v2-pick-item'); if(!b){ return; }
+      var cat = b.getAttribute('data-c'), title = b.getAttribute('data-t');
+      if(cat === phase.category && title === phase.title){ close(); return; } // nichts geändert
+      var chosen = (pools[cat] || []).filter(function(v){ return v.title === title; })[0];
+      if(!chosen){ return; }
+      close();
+      if(btn){ btn.disabled = true; }
+      var st = card.querySelector('.alt-status');
+      if(st){ st.textContent = 'Wird geladen …'; }
+      try{
+        await swapPhaseExercise(plan, phase, card, chosen, cat, phase.exploredCategories);
+      }catch(e){
+        if(btn){ btn.disabled = false; }
+        var st2 = card.querySelector('.alt-status');
+        if(st2){ st2.textContent = 'Übung konnte nicht geladen werden.'; }
+      }
+    });
+
+    refresh();
+    // Die aktuelle Übung gleich im Blickfeld zeigen (liegt sie weiter unten in der Liste)
+    var curEl = listEl.querySelector('.is-cur');
+    if(curEl){ listEl.scrollTop = Math.max(0, curEl.getBoundingClientRect().top - listEl.getBoundingClientRect().top - 70); }
+    // 👍-Zahlen nachladen (aus dem Gerätespeicher), danach die Liste einmal neu zeichnen.
+    var jobs = [];
+    cats.forEach(function(c){ pools[c].forEach(function(v){
+      jobs.push(getRatingCounts(ratingKeyFor(plan.tier, c, v.title)).then(function(r){ if(r.up > 0){ counts[plan.tier + ':' + c + ':' + v.title] = r.up; } }).catch(function(){}));
+    }); });
+    Promise.all(jobs).then(function(){ if(ov.isConnected){ var st = listEl.scrollTop; renderList(); listEl.scrollTop = st; } });
+  }
+
   // UI_V2: „Zeiten anpassen“ – alle Übungen untereinander mit −/+ (5-Minuten-Schritte) und
   // „Auslassen“. Ersetzt die −/+-Knöpfe auf jeder Karte, die Gesamtdauer-Box und das
   // Ausblenden. Dauer: dieselben Folgeschritte wie die bisherigen Kartenknöpfe (Uhrzeiten,
@@ -7912,7 +8126,11 @@ var scriptStartTime = Date.now();
 
     var altStatus = card.querySelector('.alt-status');
 
-    var exSelect = card.querySelector('.ex-select');
+    var exPickBtn = card.querySelector('.ex-pick-btn');
+    if(exPickBtn && phase.category){
+      exPickBtn.addEventListener('click', function(){ openExercisePickerV2(plan, phase, card, exPickBtn); });
+    }
+    var exSelect = card.querySelector('select.ex-select');
     if(exSelect && phase.category){
       exSelect.addEventListener('change', async function(){
         var selectedOption = exSelect.options[exSelect.selectedIndex];
