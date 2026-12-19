@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.222 · TSV Wetschen</title>
+<title>Trainingspilot v5.223 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.222 (Stand: siehe Chat-Verlauf)
+  Version: 5.223 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.223 - Startseite: bei gespeicherten Eingaben Abschnitte Mannschaft und Dauer/Ort als Zeile zugeklappt
+         (collapseTeamV2, v2-team-collapsed)
   v5.222 - Materialliste: einheitliche Namen (MATERIAL_CANON), Einzahl/Mehrzahl zusammengeführt, Zweckangaben
          entfernt, „a/b Leibchensätze“ wird mitgezählt
   v5.221 - Themen auf dem Handy als offene Liste statt Walze (Schalter THEMEN_WALZE); Plan auch ohne
@@ -2925,6 +2927,10 @@
   .ui-v2 .v2-stepper input::-webkit-outer-spin-button,.ui-v2 .v2-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
   .ui-v2 .v2-form-summary{display:none;}
   .ui-v2 .form-panel.v2-form-collapsed .v2-form-summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 12px 10px 14px;font-family:'Work Sans',sans-serif;font-size:14px;color:var(--chalk);line-height:1.35;}
+  /* v5.223: Wer wiederkommt, sieht Mannschaft, Dauer und Ort als eine Zeile – direkt darunter Themen und Knopf */
+  .ui-v2 .form-panel.v2-team-collapsed:not(.v2-form-collapsed) .v2-team-summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 12px 10px 14px;margin-bottom:14px;font-family:'Work Sans',sans-serif;font-size:14px;color:var(--chalk);line-height:1.35;}
+  .ui-v2 .form-panel.v2-team-collapsed .v2-sec-team,.ui-v2 .form-panel.v2-team-collapsed .v2-sec-dauer{display:none;}
+  .ui-v2 .form-panel.v2-team-collapsed .v2-sec-themen .v2-sec-n{display:none;}
   .ui-v2 .v2-form-summary b{display:block;font-size:16px;}
   .ui-v2 .v2-form-summary button{flex:0 0 auto;font-family:inherit;font-size:14px;font-weight:700;background:var(--sun);color:var(--ink);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;}
   .ui-v2 .form-panel.v2-form-collapsed .intro-toggles,.ui-v2 .form-panel.v2-form-collapsed .intro-form-divider,.ui-v2 .form-panel.v2-form-collapsed .form-grid,.ui-v2 .form-panel.v2-form-collapsed .submit-row{display:none;}
@@ -3454,7 +3460,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.222</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.223</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3471,6 +3477,7 @@
           <li>🔓 Keine Anmeldung, kein Konto</li>
           <li>⚽ Für U6 bis U19, orientiert an DFB &amp; NFV</li>
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
+          <li>⚡ Beim Wiederkommen stehen Mannschaft, Dauer und Ort schon da – als eine Zeile mit „Ändern“, darunter gleich die Themen</li>
           <li>🎯 Themen einfach antippen – oder keins wählen, dann sucht die App passende Themen aus und sagt im Plan, welche</li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
@@ -5418,19 +5425,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.222';
+  var APP_VERSION = '5.223';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Schneller zum Plan: Beim Wiederkommen stehen Mannschaft, Dauer und Ort als eine Zeile da, darunter gleich die Themen
   // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
   // - Themen-Auswahl übersichtlicher: alle Themen auf einen Blick, gewählt ist, was weiß mit Haken erscheint
   // - Kein Thema gewählt? Dann sucht die App passende Themen aus und sagt im Plan, welche
   // - Übung wechseln: Themen mit Symbol und Farbe, Suche durchsucht alles
   // - Übung wechseln: jetzt mit Suchfeld und Themen-Auswahl
-  // - Über 30 neue Hallenspiele für U6 bis U11, zum Beispiel Dschungel-Expedition, Eisschollen-Rennen und Wand-Echo
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -10733,7 +10740,16 @@ var scriptStartTime = Date.now();
   }
   function expandFormV2(){
     var panel = document.querySelector('.form-panel');
-    if(panel){ panel.classList.remove('v2-form-collapsed'); }
+    if(panel){ panel.classList.remove('v2-form-collapsed'); panel.classList.remove('v2-team-collapsed'); }
+  }
+  // v5.223: Beim Wiederkommen (gespeicherte Eingaben vorhanden) Mannschaft, Dauer und Ort zu einer Zeile zuklappen
+  function collapseTeamV2(){
+    if(!UI_V2){ return; }
+    var panel = document.querySelector('.form-panel');
+    var txt = document.getElementById('v2-team-summary-text');
+    if(!panel || !txt){ return; }
+    txt.innerHTML = formSummaryTextV2();
+    panel.classList.add('v2-team-collapsed');
   }
   // UI_V2 (v5.172): Themenliste auf dem Handy als Walze. Mitte groß und klar, nach oben und
   // unten kleiner, blasser und gekippt; oben und unten ist immer ein halbes Thema angeschnitten.
@@ -11149,6 +11165,18 @@ var scriptStartTime = Date.now();
         if(g && g.scrollIntoView){ g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
     }
+    if(!document.getElementById('v2-team-summary')){
+      var tsum = document.createElement('div');
+      tsum.id = 'v2-team-summary'; tsum.className = 'v2-form-summary v2-team-summary';
+      tsum.innerHTML = '<span id="v2-team-summary-text"></span><button type="button" id="v2-team-edit-btn">✎ Ändern</button>';
+      var tgrid = panel.querySelector('.form-grid');
+      tgrid.insertBefore(tsum, tgrid.firstChild);
+      document.getElementById('v2-team-edit-btn').addEventListener('click', function(){
+        panel.classList.remove('v2-team-collapsed');
+        var s1 = panel.querySelector('.v2-sec-team');
+        if(s1 && s1.scrollIntoView){ s1.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    }
   }
   // ===================== v5.177: UI_V3 – eigene Designsprache =====================
   // Linien-Symbole (Lucide, ISC-Lizenz, https://lucide.dev) statt Emojis, Schwerpunkt-Farben und
@@ -11466,6 +11494,7 @@ var scriptStartTime = Date.now();
       }
     }
     enforceSchwerpunktLimit(); // prüft auch eine ggf. wiederhergestellte alte Auswahl gegen die aktuellen Werte
+    if(savedFormState){ collapseTeamV2(); }
   }catch(initErr){
     if(errorBox){
       errorBox.innerHTML = '<div class="error-msg"><b>Fehler beim Initialisieren:</b> ' + String(initErr && initErr.message ? initErr.message : initErr) + '</div>';
