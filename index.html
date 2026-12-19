@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.220 · TSV Wetschen</title>
+<title>Trainingspilot v5.221 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.220 (Stand: siehe Chat-Verlauf)
+  Version: 5.221 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.221 - Themen auf dem Handy als offene Liste statt Walze (Schalter THEMEN_WALZE); Plan auch ohne
+         Themenauswahl (UI_V2), von der App ergänzte Themen als Hinweis im Plan
   v5.220 - Übung wechseln: Themen-Knöpfe entfernt, Suche immer über alle Themen; Themen-Überschriften mit Symbol
          und Farbe (wie Themenliste), farbiger Streifen an den Übungen, Überschriften bleiben beim Scrollen oben
   v5.219 - Übung wechseln: Auswahlblatt mit Suchfeld (Titel, Ziel, Beschreibung), Themen-Knöpfe, Gruppierung
@@ -2848,6 +2850,15 @@
     .ui-v2 .v2-wheel-down{bottom:5px;}
     .ui-v2 .v2-wheel-arrow[hidden]{display:block;opacity:0;pointer-events:none;}
   }
+  /* v5.221: Themen als offene Liste (THEMEN_WALZE = false): alle Themen untereinander sichtbar,
+     ohne Kippen und Blässe – ausgewählt ist nur, was weiß mit Haken erscheint */
+  @media (max-width:600px){
+    .ui-v2 .v2-wheel-flat{padding:10px;}
+    .ui-v2 .v2-wheel-flat .chips{height:auto;max-height:none;padding:0;flex-direction:column;flex-wrap:nowrap;overflow:visible;scroll-snap-type:none;gap:6px;}
+    .ui-v2 .v2-wheel-flat .chips .chip{margin:0;flex:0 0 auto;min-width:0;transform:none !important;opacity:1 !important;}
+    .ui-v2 .v2-wheel-flat .chips .chip span{white-space:normal;line-height:1.2;padding-top:5px !important;padding-bottom:5px !important;}
+    .ui-v2 .v2-wheel-flat .v2-wheel-arrow{display:none !important;}
+  }
   /* v5.212: iPad/Tablet (ab 601 px): Themen ohne Walzen-Pfeile, mit Innenabstand */
   @media (min-width:601px){
     .ui-v2 .v2-wheel-arrow{display:none !important;}
@@ -3441,7 +3452,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.220</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.221</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3458,6 +3469,7 @@
           <li>🔓 Keine Anmeldung, kein Konto</li>
           <li>⚽ Für U6 bis U19, orientiert an DFB &amp; NFV</li>
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
+          <li>🎯 Themen einfach antippen – oder keins wählen, dann sucht die App passende Themen aus und sagt im Plan, welche</li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
           <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
@@ -3653,6 +3665,9 @@ var scriptStartTime = Date.now();
   // v5.177: eigene Designsprache (Schwerpunkt-Farben/-Symbole, Linien-Symbole, Zeitleiste, Ring,
   // schwarzer Hintergrund). false = Gestaltung wie v5.176.
   var UI_V3 = UI_V2 && true;
+  // v5.221: Themen auf dem Handy als offene Liste statt als Walze. In der Walze wirkte das mittlere
+  // Thema ausgewählt, obwohl es das nicht war. true = Walze von v5.172.
+  var THEMEN_WALZE = false;
   if(UI_V3){ document.documentElement.classList.add('ui-v3'); }
 
 
@@ -5401,19 +5416,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.220';
+  var APP_VERSION = '5.221';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Themen-Auswahl übersichtlicher: alle Themen auf einen Blick, gewählt ist, was weiß mit Haken erscheint
+  // - Kein Thema gewählt? Dann sucht die App passende Themen aus und sagt im Plan, welche
   // - Übung wechseln: Themen mit Symbol und Farbe, Suche durchsucht alles
   // - Übung wechseln: jetzt mit Suchfeld und Themen-Auswahl
   // - Über 30 neue Hallenspiele für U6 bis U11, zum Beispiel Dschungel-Expedition, Eisschollen-Rennen und Wand-Echo
   // - Neue Hallenübungen für die D- bis A-Jugend, zum Beispiel Wand-Doppelpass, Bankpass und Futsal-Spielformen
-  // - Training in der Halle: unter „Dauer und Ort“ auf Halle stellen – die App wählt passende Übungen und ein Hallenspiel
-  // - iPad: Die Auswahl der Schwerpunkte wird sauber dargestellt
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6352,6 +6367,16 @@ var scriptStartTime = Date.now();
       notes.push('Bei ' + Math.round(ratio) + ' Kindern pro Trainer*in: Parallele Stationen wurden automatisch auf max. ' + trainerCount + ' begrenzt, damit alle Gruppen im Blick bleiben.');
     }
 
+    // v5.221: Themen, die die App selbst ergänzt hat (keine oder nur eine Auswahl), im Plan nennen
+    var gewaehlt = input.schwerpunktKeys || [];
+    var ergaenzt = keys.filter(function(k){ return gewaehlt.indexOf(k) === -1; });
+    if(ergaenzt.length){
+      var ergNamen = ergaenzt.map(function(k){ return EXERCISE_LABELS[k] || k; }).join(' und ');
+      notes.push(gewaehlt.length
+        ? 'Ergänzt: ' + ergNamen + ' – für mehr Abwechslung in der Einheit.'
+        : 'Themen von der App gewählt: ' + ergNamen + ' – passend zum Alter und abwechselnd zu den letzten Einheiten.');
+    }
+
     if(CURRENT_ORT === 'halle'){
       var ohneHalle = ['aufwaermen'].concat(keys).filter(function(k){ return !hasHallExercises(tier, k); });
       if(ohneHalle.length){
@@ -6793,7 +6818,7 @@ var scriptStartTime = Date.now();
 
     if(plan.notes && plan.notes.length){
       html += '<div class="coach-note-box">';
-      plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : '👥 ') + escapeHtml(n) + '</p>'; });
+      plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
       html += '</div>';
     }
 
@@ -6988,7 +7013,7 @@ var scriptStartTime = Date.now();
       html += '</div>';
       if(plan.notes && plan.notes.length){
         html += '<div class="coach-note-box">';
-        plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : '👥 ') + escapeHtml(n) + '</p>'; });
+        plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
         html += '</div>';
       }
     } else if(!running){
@@ -7020,7 +7045,7 @@ var scriptStartTime = Date.now();
 
       if(plan.notes && plan.notes.length){
         html += '<div class="coach-note-box">';
-        plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : '👥 ') + escapeHtml(n) + '</p>'; });
+        plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
         html += '</div>';
       }
     } else {
@@ -7674,7 +7699,7 @@ var scriptStartTime = Date.now();
     if(summary){
       summary.innerHTML = names.length
         ? 'Gewählt: <b>' + names.map(function(n){ return UI_V2 ? '<span class="v2-nowrap">' + escapeHtml(n) + '</span>' : escapeHtml(n); }).join(', ') + '</b>'
-        : (UI_V2 ? 'Noch nichts gewählt' : 'Noch nichts gewählt – Liste nach oben oder unten wischen.');
+        : (UI_V2 ? 'Noch nichts gewählt – dann wählt die App passende Themen.' : 'Noch nichts gewählt – Liste nach oben oder unten wischen.');
     }
     if(list){
       list.classList.toggle('more-above', list.scrollTop > 2);
@@ -10586,7 +10611,8 @@ var scriptStartTime = Date.now();
     var verein = CLUB_NAME;
     var keys = getSchwerpunktKeys();
 
-    if(keys.length === 0){
+    // v5.221: Ohne Auswahl wählt die App passende Themen (ensureMinimumFocus); nur die alte Oberfläche verlangt eine Auswahl
+    if(keys.length === 0 && !UI_V2){
       warnMsg.style.display = 'block';
       resultEl.style.display = 'none';
       return;
@@ -10682,7 +10708,7 @@ var scriptStartTime = Date.now();
     if(!list || list.parentNode.classList.contains('v2-wheel')){ return; }
     var mq = window.matchMedia ? window.matchMedia('(max-width:600px)') : { matches: true };
     var wrap = document.createElement('div');
-    wrap.className = 'v2-wheel';
+    wrap.className = 'v2-wheel' + (THEMEN_WALZE ? '' : ' v2-wheel-flat');
     list.parentNode.insertBefore(wrap, list);
     wrap.appendChild(list);
     var up = document.createElement('button'), down = document.createElement('button');
@@ -10705,6 +10731,11 @@ var scriptStartTime = Date.now();
     var ticking = false;
     function paint(){
       ticking = false;
+      if(!THEMEN_WALZE){
+        var n = list.querySelectorAll('.chip:not(.chip-locked)').length;
+        count.textContent = n + ' Themen';
+        return;
+      }
       if(!mq.matches){ return; }
       var mid = list.scrollTop + list.clientHeight / 2;
       var p = pitch();
@@ -10730,7 +10761,7 @@ var scriptStartTime = Date.now();
     altersklasseSelect.addEventListener('change', function(){ setTimeout(queue, 0); });
     // Start: zweites Thema in der Mitte, damit oben eins und unten ein angeschnittenes zu sehen ist
     setTimeout(function(){
-      if(mq.matches){
+      if(mq.matches && THEMEN_WALZE){
         var sel = list.querySelector('.chip input:checked');
         var chip = sel && sel.closest('.chip');
         list.scrollTop = chip ? Math.max(0, chip.offsetTop + chip.offsetHeight / 2 - list.clientHeight / 2) : pitch();
@@ -10740,7 +10771,7 @@ var scriptStartTime = Date.now();
     // Einmaliges Anrollen, sobald die Liste das erste Mal ins Bild kommt
     var NUDGE_KEY = 'ui-v2:wheel-nudged';
     Promise.resolve(storageGet(NUDGE_KEY)).then(function(done){
-      if(done || !mq.matches || !window.IntersectionObserver){ return; }
+      if(done || !THEMEN_WALZE || !mq.matches || !window.IntersectionObserver){ return; }
       var io = new IntersectionObserver(function(entries){
         if(!entries[0].isIntersecting){ return; }
         io.disconnect();
