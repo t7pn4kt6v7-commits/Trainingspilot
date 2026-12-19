@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.221 · TSV Wetschen</title>
+<title>Trainingspilot v5.222 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.221 (Stand: siehe Chat-Verlauf)
+  Version: 5.222 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.222 - Materialliste: einheitliche Namen (MATERIAL_CANON), Einzahl/Mehrzahl zusammengeführt, Zweckangaben
+         entfernt, „a/b Leibchensätze“ wird mitgezählt
   v5.221 - Themen auf dem Handy als offene Liste statt Walze (Schalter THEMEN_WALZE); Plan auch ohne
          Themenauswahl (UI_V2), von der App ergänzte Themen als Hinweis im Plan
   v5.220 - Übung wechseln: Themen-Knöpfe entfernt, Suche immer über alle Themen; Themen-Überschriften mit Symbol
@@ -3452,7 +3454,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.221</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.222</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -5416,19 +5418,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.221';
+  var APP_VERSION = '5.222';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
   // - Themen-Auswahl übersichtlicher: alle Themen auf einen Blick, gewählt ist, was weiß mit Haken erscheint
   // - Kein Thema gewählt? Dann sucht die App passende Themen aus und sagt im Plan, welche
   // - Übung wechseln: Themen mit Symbol und Farbe, Suche durchsucht alles
   // - Übung wechseln: jetzt mit Suchfeld und Themen-Auswahl
   // - Über 30 neue Hallenspiele für U6 bis U11, zum Beispiel Dschungel-Expedition, Eisschollen-Rennen und Wand-Echo
-  // - Neue Hallenübungen für die D- bis A-Jugend, zum Beispiel Wand-Doppelpass, Bankpass und Futsal-Spielformen
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6101,6 +6103,37 @@ var scriptStartTime = Date.now();
   function normalizeMaterialName(name){
     return name.replace(/\s*\(.*\)\s*$/, '').trim();
   }
+  // v5.222: Einheitliche Namen in der Gesamtliste. Zweckangaben („zur Feldmarkierung“, „für Kleinfelder“)
+  // fallen weg, Einzahl und Mehrzahl werden zusammengeführt („1 Tor mit Netz“ und „2 Tore mit Netz“ waren
+  // zwei Zeilen), Spielarten desselben Gegenstands („flache“, „bunte“, „nummerierte“ Hütchen) heißen gleich.
+  var MATERIAL_CANON = {
+    'ball': 'Bälle', 'bälle': 'Bälle', 'softbälle': 'Softbälle', 'luftballons': 'Luftballons',
+    'hütchen': 'Hütchen', 'flache hütchen': 'Hütchen', 'kleine hütchen': 'Hütchen', 'bunte hütchen': 'Hütchen',
+    'nummerierte hütchen': 'Hütchen', 'hütchen in 3 farben': 'Hütchen', 'hütchen oder slalomstangen': 'Hütchen',
+    'hohe hütchen': 'hohe Hütchen', 'große hütchen': 'hohe Hütchen',
+    'gelbe pilonen': 'gelbe Pilonen',
+    'tor': 'Tore mit Netz', 'tore': 'Tore mit Netz', 'tor mit netz': 'Tore mit Netz', 'tore mit netz': 'Tore mit Netz',
+    'minitor': 'Minitore', 'minitore': 'Minitore', 'kleine tore': 'Minitore',
+    'handballtor': 'Handballtore', 'handballtore': 'Handballtore',
+    'torwarttrikot': 'Torwarttrikots', 'torwarttrikots': 'Torwarttrikots',
+    'leibchen': 'Leibchen', 'leibchensätze': 'Leibchensätze',
+    'reifen': 'Reifen', 'ringe/reifen': 'Reifen',
+    'matte': 'Matten', 'matten': 'Matten', 'bank': 'Bänke', 'langbank': 'Langbänke', 'langbänke': 'Langbänke',
+    'slalomstange': 'Slalomstangen', 'slalomstangen': 'Slalomstangen', 'stoppuhr': 'Stoppuhr'
+  };
+  // Einzahl für die Anzeige bei Menge 1
+  var MATERIAL_SINGULAR = {
+    'Bälle': 'Ball', 'Softbälle': 'Softball', 'Luftballons': 'Luftballon', 'Tore mit Netz': 'Tor mit Netz',
+    'Minitore': 'Minitor', 'Handballtore': 'Handballtor', 'Torwarttrikots': 'Torwarttrikot', 'Leibchensätze': 'Leibchensatz',
+    'Matten': 'Matte', 'Bänke': 'Bank', 'Langbänke': 'Langbank', 'Slalomstangen': 'Slalomstange', 'gelbe Pilonen': 'gelbe Pilone'
+  };
+  function canonicalMaterialName(name){
+    var n = normalizeMaterialName(name).replace(/\s+(zur|zum|für|als)\s.*$/, '').trim();
+    return MATERIAL_CANON[n.toLowerCase()] || n;
+  }
+  function materialLabel(item){
+    return item.qty + ' ' + (item.qty === 1 && MATERIAL_SINGULAR[item.name] ? MATERIAL_SINGULAR[item.name] : item.name);
+  }
 
   function aggregateMaterials(phases){
     var totals = {}; // normalisierter Name -> größte gesehene Menge
@@ -6110,10 +6143,13 @@ var scriptStartTime = Date.now();
       p.materials.split('·').forEach(function(part){
         part = part.trim();
         if(!part){ return; }
+        // „7/7 Leibchensätze“ = zwei Teams, also zwei Sätze (v5.222: fiel vorher ganz aus der Liste)
+        var teams = part.match(/^\d+\/\d+\s+(.*)$/);
+        if(teams){ part = '2 ' + teams[1]; }
         var m = part.match(/^(\d+)(?:–(\d+))?\s+(.*)$/);
         if(!m){ return; } // keine Mengenangabe erkennbar -> ignorieren (z. B. "keine Materialien nötig")
         var qty = m[2] ? parseInt(m[2], 10) : parseInt(m[1], 10);
-        var name = normalizeMaterialName(m[3]);
+        var name = canonicalMaterialName(m[3]);
         if(!name){ return; }
         if(!(name in totals)){ order.push(name); }
         if(!(name in totals) || totals[name] < qty){ totals[name] = qty; }
@@ -6140,9 +6176,9 @@ var scriptStartTime = Date.now();
     var aggregated = aggregateMaterials(visiblePhases);
     if(!aggregated.length){ return '<div class="material-item">Kein zusätzliches Material nötig.</div>'; }
     return aggregated.map(function(item){
-      if(!UI_V2){ return '<div class="material-item">' + escapeHtml(item.qty + ' ' + item.name) + '</div>'; }
+      if(!UI_V2){ return '<div class="material-item">' + escapeHtml(materialLabel(item)) + '</div>'; }
       var on = !!(plan.matChecked && plan.matChecked[matKey(item.name)]);
-      return '<div class="material-item mi-check' + (on ? ' is-checked' : '') + '" role="checkbox" tabindex="0" aria-checked="' + (on ? 'true' : 'false') + '" data-mat="' + escapeHtml(matKey(item.name)) + '">' + escapeHtml(item.qty + ' ' + item.name) + '</div>';
+      return '<div class="material-item mi-check' + (on ? ' is-checked' : '') + '" role="checkbox" tabindex="0" aria-checked="' + (on ? 'true' : 'false') + '" data-mat="' + escapeHtml(matKey(item.name)) + '">' + escapeHtml(materialLabel(item)) + '</div>';
     }).join('');
   }
   var currentMaterialPlan = null;
