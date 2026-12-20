@@ -3250,6 +3250,19 @@
   .ui-v3 .info-btn.is-open{color:var(--sun);opacity:1;}
   .ui-v3 .v2-wheel{border-radius:var(--r-m);background:rgba(0,0,0,.18);}
   .ui-v3 .v2-wheel .chips .chip span{display:flex !important;align-items:center;gap:12px;padding:0 12px 0 6px !important;border-color:rgba(255,255,255,.18) !important;border-radius:var(--r-s) !important;}
+  /* v5.223: Walze mit ＋ an jedem freien Thema, gewählte Themen klein mit × darüber (nur Handy) */
+  @media (max-width:600px){
+    .ui-v3 .v2-wheel .chips .chip span{white-space:normal;line-height:1.15;}
+    .ui-v3 .v2-wheel .chips .chip input:not(:checked):not(:disabled) + span::after{content:"+";margin-left:auto;flex:0 0 24px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(255,255,255,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;line-height:1;}
+    .ui-v3 .chip-selection{margin:0 0 8px;}
+    .ui-v3 .v3-selpills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;}
+    .ui-v3 .v3-selpill{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#1B2A1F;border:0;border-radius:999px;padding:3px 4px 3px 3px;font:700 12.5px 'Work Sans',sans-serif;cursor:pointer;min-height:26px;position:relative;}
+    .ui-v3 .v3-selpill::before{content:"";position:absolute;inset:-8px -3px;}
+    .ui-v3 .v3-selpill .cat-tile{width:18px;height:18px;border-radius:50%;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;}
+    .ui-v3 .v3-selpill .cat-tile svg{width:11px;height:11px;}
+    .ui-v3 .v3-selx{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#E7ECE6;font-size:12px;font-weight:800;}
+    .ui-v3 .v3-selhint{display:block;font-size:12.5px;color:#D2DFCC;}
+  }
   .ui-v3 .v2-wheel .chips .chip .cat-tile{width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--c) 35%,transparent);color:#fff;}
   .ui-v3 .chips .chip input:checked + span{background:#fff !important;color:var(--ink) !important;border-color:#fff !important;box-shadow:none !important;}
   .ui-v3 .chips .chip input:checked + span .cat-tile{background:var(--c);color:#fff;}
@@ -3473,7 +3486,7 @@
           <li>🔓 Keine Anmeldung, kein Konto</li>
           <li>⚽ Für U6 bis U19, orientiert an DFB &amp; NFV</li>
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
-          <li>🎯 Themen einfach antippen – oder keins wählen, dann sucht die App passende Themen aus und sagt im Plan, welche</li>
+          <li>🎯 Themen mit ＋ wählen und mit × wieder entfernen – oder keins wählen, dann sucht die App passende Themen aus und sagt im Plan, welche</li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
           <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
@@ -5427,6 +5440,7 @@ var scriptStartTime = Date.now();
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Themen wählen ist klarer: ＋ an jedem Thema, gewählte Themen stehen klein darüber und gehen mit × wieder weg
   // - Klarere Begriffe: „Nicht gespeichert“ statt „Entwurf“, Tipps heißen nach der Altersklasse (z. B. „U8-Tipps“); Hilfetexte besser lesbar
   // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
   // - Kein Thema gewählt? Dann sucht die App passende Themen aus und sagt im Plan, welche
@@ -7733,7 +7747,19 @@ var scriptStartTime = Date.now();
         names.push(span ? span.textContent : inputs[i].value);
       }
     }
-    if(summary){
+    if(summary && UI_V3 && THEMEN_WALZE){
+      // v5.223: gewählte Themen klein mit × zum Entfernen; ＋ an jedem freien Thema in der Walze
+      var pills = [];
+      for(var pi = 0; pi < inputs.length; pi++){
+        if(!inputs[pi].checked){ continue; }
+        var key = inputs[pi].value;
+        var nm = (CHIP_LABELS[key] || key);
+        pills.push('<button type="button" class="v3-selpill" data-key="' + escapeHtml(key) + '" style="--c:' + v3CatVar(key) + '" aria-label="' + escapeHtml(nm) + ' entfernen">' + v3Tile(key, true) + '<span class="v3-selname">' + escapeHtml(nm) + '</span><span class="v3-selx" aria-hidden="true">×</span></button>');
+      }
+      summary.innerHTML = pills.length
+        ? '<span class="v3-selpills">' + pills.join('') + '</span><span class="v3-selhint">＋ wählt ein Thema, × entfernt es.</span>'
+        : '<span class="v3-selhint">Tippe auf ＋ – oder lass die App wählen.</span>';
+    } else if(summary){
       summary.innerHTML = names.length
         ? 'Gewählt: <b>' + names.map(function(n){ return UI_V2 ? '<span class="v2-nowrap">' + escapeHtml(n) + '</span>' : escapeHtml(n); }).join(', ') + '</b>'
         : (UI_V2 ? 'Noch nichts gewählt – dann wählt die App passende Themen.' : 'Noch nichts gewählt – Liste nach oben oder unten wischen.');
@@ -7897,6 +7923,16 @@ var scriptStartTime = Date.now();
   document.querySelectorAll('.chip input[type="checkbox"]').forEach(function(el){
     el.addEventListener('change', saveFormState);
   });
+  // v5.223: × an einem gewählten Thema entfernt es
+  var chipSelectionEl = document.getElementById('chip-selection');
+  if(chipSelectionEl){
+    chipSelectionEl.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.v3-selpill') : null;
+      if(!b){ return; }
+      var inp = document.querySelector('.chip input[type="checkbox"][value="' + b.getAttribute('data-key') + '"]');
+      if(inp && inp.checked){ inp.checked = false; inp.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+  }
   var chipsListEl = document.getElementById('chips-list');
   if(chipsListEl){
     chipsListEl.addEventListener('scroll', updateChipListUI, { passive: true });
