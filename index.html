@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.227 · TSV Wetschen</title>
+<title>Trainingspilot v5.228 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.227 (Stand: siehe Chat-Verlauf)
+  Version: 5.228 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,9 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.228 - Übungskarte (UI_V2): Dauer (−/+ in 5-Min.-Schritten), Wechseln und Auslassen oben in der geöffneten
+         Übung (.ex-ctl) mit „Plan gesamt“. Entfernt: „Übung ändern“ am Kartenende, Fenster „Zeiten anpassen“
+         (Knopf unter der Liste) und Wischen zum Auslassen.
   v5.227 - Eine Übung weniger (UI_V2): ensureMinimumFocus ergänzt nur noch EIN Thema, wenn keins gewählt ist
          (vorher immer auf zwei aufgefüllt). Je gewähltem Thema eine Übung; 0 oder 1 Thema: 60 Min. =
          5+15+15+20+5.
@@ -3081,6 +3084,27 @@
   .ui-v2 .ex-more-btn small{display:block;margin-top:2px;font-weight:500;font-size:12.5px;color:#5E6B60;}
   .ui-v2 .ex-more{margin-top:10px;}
   .ui-v2 .phase-goal + .diagram-wrap{margin-top:12px;}
+  /* v5.228: Steuerung oben in der geöffneten Übung */
+  .ui-v2 .ex-ctl{margin:4px 0 16px;padding:10px;border-radius:14px;background:#EEF3EC;border:1px solid #D5E0D1;box-sizing:border-box;}
+  .ui-v2 .ex-ctl-step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 8px;}
+  .ui-v2 .ex-ctl-btn{flex:0 0 44px;height:44px;border-radius:12px;border:1.5px solid #C9D5C4;background:#fff;color:var(--pitch);font:700 22px 'Work Sans',sans-serif;line-height:1;cursor:pointer;padding:0;}
+  .ui-v2 .ex-ctl-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .ui-v2 .ex-ctl-dur{flex:1;text-align:center;font:800 17px 'Work Sans',sans-serif;color:#1c241e;}
+  .ui-v2 .phase-body .ex-ctl .card-quick-row{margin:0;display:flex;flex-wrap:wrap;gap:6px;}
+  .ui-v2 .phase-body .ex-ctl .card-quick-row > *{flex:1 1 0;min-width:0;}
+  .ui-v2 .phase-body .ex-ctl .card-quick-row:empty{display:none;}
+  .ui-v2 .phase-body .ex-ctl .alt-row{margin:0;display:block;}
+  .ui-v2 .phase-body .ex-ctl .alt-row:has(.gameformat-select){flex-basis:100%;}
+  .ui-v2 .phase-body .ex-ctl .gameformat-select-label{display:none;}
+  .ui-v2 .phase-body .ex-ctl .alt-row .ex-select,.ui-v2 .phase-body .ex-ctl .card-quick-row .v2-skip-btn{width:100%;min-width:0;height:44px;min-height:44px;margin:0;border-radius:12px !important;font-size:14.5px;box-sizing:border-box;justify-content:center;padding:0 6px;}
+  .ui-v2 .phase-body .ex-ctl .ex-pick-btn{background-image:none;padding:0 6px;text-align:center;}
+  .ui-v2 .phase-body .ex-ctl .alt-status:empty{display:none;}
+  @media (max-width:345px){ .ui-v2 .phase-body .ex-ctl .card-quick-row .v2-skip-btn{font-size:14px;width:100%;} .ui-v2 .phase-body .ex-ctl .card-quick-row .v2-skip-btn svg{width:16px;height:16px;} }
+  .ui-v2 .ex-ctl-total{margin:8px 0 0;font-size:12.5px;color:#5E6B60;text-align:center;}
+  .ui-v2 .ex-ctl-sum{white-space:nowrap;}
+  .ui-v2 .ex-ctl-sum.is-off{color:#9A3412;font-weight:700;}
+  .ui-v2 .phase[class*="phase-session-"] .ex-ctl{display:none;}
+  .ui-v2 .v2-swipe-act{display:none !important;}
   .ui-v2 .cf-label{margin:18px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B776D;}
   .ui-v2 .cf-label + .card-quick-row{margin-top:0;}
   .ui-v2 .cf-label + .troubleshoot-toggle-btn{margin-top:0;}
@@ -3525,7 +3549,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.227</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.228</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3545,7 +3569,7 @@
           <li>🎯 Themen mit ＋ wählen und mit × wieder entfernen – oder keins wählen, dann sucht die App ein passendes Thema aus und sagt im Plan, welches. Je Thema eine Übung, dazu Aufwärmen und Abschlussspiel</li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
-          <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
+          <li>✏️ Dauer, Wechseln und Auslassen stehen oben in jeder geöffneten Übung, mit der Gesamtzeit des Plans – eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
           <li>🧭 Übungsbilder in 3D-Ansicht mit nummerierten Schritten, passend zum Text – Bild antippen zum Vergrößern. Ziel und Bild stehen oben, Tipps und leichter/schwerer unter „Mehr zur Übung“</li>
           <li>🤝 Plan zu zweit abstimmen in drei Schritten (Du planst · Co-Trainer*in prüft · Beide speichern): Plan schicken, die Co-Trainer*in ändert Übungen und schickt ihn zurück – du siehst „Bisher / Vorschlag“ und entscheidest je Übung. Ohne Konto, nur über den Link</li>
           <li>✨ Nach einem Update zeigt ein kleines Fenster einmal, was neu ist</li>
@@ -5493,19 +5517,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.227';
+  var APP_VERSION = '5.228';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Dauer, Wechseln und Auslassen stehen jetzt oben in jeder geöffneten Übung – mit der Gesamtzeit des Plans
   // - Eine Übung weniger: Ohne oder mit einem Thema hat der Plan jetzt 5 statt 6 Punkte, mit mehr Zeit je Übung
   // - Plan gemeinsam abstimmen: Nach dem Speichern zeigt die App in drei Schritten, wie du den Plan an deine Co-Trainer*in schickst und ihr euch einigt
   // - Neu dabei? Beim ersten Öffnen zeigt die App in drei Schritten, wie es geht
   // - Übungen kürzer: Ziel und Bild oben, Tipps und leichter/schwerer unter „Mehr zur Übung“; „Schließen“ statt „Verwerfen“
   // - Themen wählen ist klarer: ＋ an jedem Thema, gewählte Themen stehen klein darüber und gehen mit × wieder weg
-  // - Klarere Begriffe: „Nicht gespeichert“ statt „Entwurf“, Tipps heißen nach der Altersklasse (z. B. „U8-Tipps“); Hilfetexte besser lesbar
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6724,6 +6748,10 @@ var scriptStartTime = Date.now();
     if(p.isCustomExercise){
       html += '<span class="custom-exercise-badge">👥 Von einem Trainer vorgeschlagen</span>';
     }
+    // v5.228 (UI_V2): Dauer, Wechseln und Auslassen stehen ganz oben in der geöffneten Übung (Platzhalter,
+    // wird unten durch die Steuerung ersetzt) – vorher „Übung ändern“ am Ende und Zeiten in einem eigenen Fenster.
+    var ctlMark = '\u0000EXCTL\u0000';
+    if(UI_V2){ html += ctlMark; }
     // v5.224 (UI_V2): Am Platz zählen Ziel, Bild, Aufbau und Ablauf – das Bild steht direkt unter dem Ziel,
     // „Darauf achten“ und leichter/schwerer liegen hinter „Mehr zur Übung“ (unten).
     // v5.154: Die Überschrift "Ziel" steht schon darüber - der Text darf nicht nochmal mit "Ziel:" beginnen.
@@ -6776,7 +6804,7 @@ var scriptStartTime = Date.now();
     // Generischer Troubleshooting-Block, textgleich bei jeder Übung (siehe Chat-Abstimmung -
     // keine übungsspezifische Grundlage vorhanden, daher bewusst keine erfundenen fachlichen
     // Inhalte). Aufklappbar per bestehender bindIntroToggle()-Funktion, pro Phase eigene IDs.
-    if(UI_V2 && (p.category || p.hideable)){ html += '<p class="cf-label">Übung ändern</p>'; }
+    var quickStart = html.length;
     html += '<div class="card-quick-row">';
     if(p.category){
       var pool = getExercisePool(tier, p.category, CURRENT_ORT);
@@ -6827,6 +6855,17 @@ var scriptStartTime = Date.now();
       html += '<button type="button" class="v2-skip-btn" aria-label="Übung auslassen">➖ Auslassen</button>';
     }
     html += '</div>'; // schließt .card-quick-row
+    if(UI_V2){
+      var quickRow = html.slice(quickStart);
+      html = html.slice(0, quickStart);
+      var ctl = '<div class="ex-ctl" data-num="' + p.num + '">' +
+        '<div class="ex-ctl-step"><button type="button" class="ex-ctl-btn" data-ctl="minus" aria-label="5 Minuten kürzer">−</button>' +
+        '<b class="ex-ctl-dur">' + p.duration + ' Min.</b>' +
+        '<button type="button" class="ex-ctl-btn" data-ctl="plus" aria-label="5 Minuten länger">+</button></div>' +
+        quickRow +
+        '<p class="ex-ctl-total">Plan gesamt: <span class="ex-ctl-sum"></span></p></div>';
+      html = html.replace(ctlMark, ctl);
+    }
 
     if(p.isGameFormat){
       var currentFmt2 = getGameFormat(p.gameFormatAltersklasse, p.gameFormatVariantId);
@@ -7130,6 +7169,7 @@ var scriptStartTime = Date.now();
         : '<button type="button" class="v3-tile" id="v3-adjust-btn" data-panel="v3-adjust-panel" aria-expanded="false">' + v3Svg('users-round') + '<span>Anpassen</span></button>';
       html += '<button type="button" class="v3-tile" id="v2-material-btn" data-panel="materials-panel" aria-expanded="false">' + v3Svg('backpack') + '<span>Material</span>' + (n ? '<em class="v3-badge" id="v3-material-count" aria-label="' + n + ' Teile">' + n + '</em>' : '') + '</button>';
       html += '<button type="button" class="v3-tile" id="v3-share-btn">' + V3_WA_ICON + '<span>Teilen</span></button>';
+      // Beschriftung nach Altersklasse, z. B. „U8-Tipps“ (das Erklärvideo nennt sie so)
       html += '<button type="button" class="v3-tile" id="v3-dfb-btn" data-panel="v3-dfb-panel" aria-expanded="false">' + V3_CLIPBOARD_ICON + '<span>' + escapeHtml(String((meta && meta.altersklasse) || (plan.meta && plan.meta.altersklasse) || '').split(' ')[0] || 'DFB') + '-Tipps</span></button>';
       html += '</div>';
     }
@@ -7257,7 +7297,7 @@ var scriptStartTime = Date.now();
     });
     html += '</div>';
     if(!running){
-      html += '<div class="v2-list-foot"><span>Tippen für Details</span><button type="button" class="v2-link" id="v2-times-btn">⏱ Zeiten anpassen</button></div>';
+      html += '<div class="v2-list-foot"><span>Tippen für Details – Zeit, Wechseln und Auslassen stehen oben in der Übung</span></div>';
     }
 
     if(!quick && !running){
@@ -7387,9 +7427,10 @@ var scriptStartTime = Date.now();
   function bindPlanV2(plan){
     if(!UI_V2){ return; }
     currentMaterialPlan = plan; updateMaterialProgress(plan); updateChangePending(plan); refreshChangeMarks(plan); updateAbstimmCard(plan);
+    try{ recomputeDurationTotals(plan); }catch(rdErr){}
     if(!v2DelegationBound){
       v2DelegationBound = true;
-      bindSwipeV2();
+      // v5.228: Wischen zum Auslassen entfällt – Auslassen steht oben in der geöffneten Übung
       document.addEventListener('click', function(ev){
         if(ev.target.closest && ev.target.closest('#vote-pending-btn')){
           var shb = document.getElementById('v3-share-btn') || document.getElementById('share-plan-btn');
@@ -8073,6 +8114,18 @@ var scriptStartTime = Date.now();
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
     var ch = b.querySelector('.ex-more-chev'); if(ch){ ch.textContent = open ? '▴' : '▾'; }
   });
+  // v5.228: Dauer oben in der geöffneten Übung (5-Minuten-Schritte wie zuvor im Fenster „Zeiten anpassen“)
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.ex-ctl-btn') : null;
+    if(!b || b.disabled){ return; }
+    var plan = currentMaterialPlan; if(!plan){ return; }
+    var box = b.closest('.ex-ctl'); var num = box ? parseInt(box.getAttribute('data-num'), 10) : NaN;
+    var phase = plan.phases.filter(function(p){ return p.num === num; })[0]; if(!phase){ return; }
+    phase.duration = Math.max(5, phase.duration + (b.getAttribute('data-ctl') === 'plus' ? 5 : -5));
+    recomputeDurationTotals(plan);
+    var c = timerCtl(plan, num); if(c && c.isActive && c.isActive()){ c.reset(); }
+    persistIfTracked(plan);
+  });
   // v5.223: × an einem gewählten Thema entfernt es
   var chipSelectionEl = document.getElementById('chip-selection');
   if(chipSelectionEl){
@@ -8154,6 +8207,10 @@ var scriptStartTime = Date.now();
         if(clockEl){ clockEl.textContent = phase.clock; }
         var v2Dur = card.querySelector('.v2-sum-dur');
         if(v2Dur){ v2Dur.textContent = phase.duration + ' Min.'; }
+        var ctlDur = card.querySelector('.ex-ctl-dur');
+        if(ctlDur){ ctlDur.textContent = phase.duration + ' Min.'; }
+        var ctlMinus = card.querySelector('.ex-ctl-btn[data-ctl="minus"]');
+        if(ctlMinus){ ctlMinus.disabled = phase.duration <= 5; }
         var v3t = card.querySelector('.v2-node small');
         if(v3t){ v3t.textContent = formatClock(start); }
       }
@@ -8165,6 +8222,12 @@ var scriptStartTime = Date.now();
       totalCurrentEl.textContent = total;
       totalEl.classList.toggle('mismatch', total !== plan.dauer);
     }
+    var sumTotal = plan.phases.reduce(function(a,p){ return a + (p.hidden ? 0 : p.duration); }, 0);
+    var sumTarget = plan.dauer || sumTotal;
+    [].forEach.call(document.querySelectorAll('#result .ex-ctl-sum'), function(e){
+      e.textContent = sumTotal + ' von ' + sumTarget + ' Min.' + (sumTotal === sumTarget ? ' ✓' : '');
+      e.classList.toggle('is-off', sumTotal !== sumTarget);
+    });
     var countEl = document.getElementById('visible-phase-count');
     if(countEl){
       var visibleCount = plan.phases.filter(function(p){ return !p.hidden; }).length;
