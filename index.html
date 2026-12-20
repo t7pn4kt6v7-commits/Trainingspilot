@@ -2926,6 +2926,7 @@
   .ui-v2 .v2-stepper input::-webkit-outer-spin-button,.ui-v2 .v2-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
   .ui-v2 .v2-form-summary{display:none;}
   .ui-v2 .form-panel.v2-form-collapsed .v2-form-summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 12px 10px 14px;font-family:'Work Sans',sans-serif;font-size:14px;color:var(--chalk);line-height:1.35;}
+  .ui-v2 .field .hint{color:#D2DFCC;font-size:13.5px;}
   .ui-v2 .v2-form-summary b{display:block;font-size:16px;}
   .ui-v2 .v2-form-summary button{flex:0 0 auto;font-family:inherit;font-size:14px;font-weight:700;background:var(--sun);color:var(--ink);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;}
   .ui-v2 .form-panel.v2-form-collapsed .intro-toggles,.ui-v2 .form-panel.v2-form-collapsed .intro-form-divider,.ui-v2 .form-panel.v2-form-collapsed .form-grid,.ui-v2 .form-panel.v2-form-collapsed .submit-row{display:none;}
@@ -3275,7 +3276,7 @@
   .ui-v3 .v3-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;}
   .ui-v3 .v3-topbar:empty{display:none;}
   .ui-v3 .v3-topbar .v3-back{margin:0 !important;flex:0 0 auto;}
-  .ui-v3 .v3-draft{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1B2A1F;background:rgba(255,255,255,.78);border-radius:999px;padding:3px 10px;}
+  .ui-v3 .v3-draft{font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;white-space:nowrap;color:#1B2A1F;background:rgba(255,255,255,.78);border-radius:999px;padding:3px 10px;}
   .ui-v3 .v3-saved-state{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--sun);text-align:right;}
   .ui-v3 .v3-saved-state .ic{width:15px;height:15px;margin:0 !important;}
   .ui-v3 .v3-head .v2-head-cats{margin:0 0 12px;}
@@ -5426,11 +5427,11 @@ var scriptStartTime = Date.now();
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Klarere Begriffe: „Nicht gespeichert“ statt „Entwurf“, Tipps heißen nach der Altersklasse (z. B. „U8-Tipps“); Hilfetexte besser lesbar
   // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
   // - Kein Thema gewählt? Dann sucht die App passende Themen aus und sagt im Plan, welche
   // - Übung wechseln: Themen mit Symbol und Farbe, Suche durchsucht alles
   // - Übung wechseln: jetzt mit Suchfeld und Themen-Auswahl
-  // - Über 30 neue Hallenspiele für U6 bis U11, zum Beispiel Dschungel-Expedition, Eisschollen-Rennen und Wand-Echo
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6947,7 +6948,7 @@ var scriptStartTime = Date.now();
   function renderPlanHeadV3(plan, meta, quick, running, visibleCount){
     var html = '<div class="plan-header v2-head v3-head">';
     html += '<div class="v3-topbar" id="v3-topbar">';
-    if(quick){ html += '<button type="button" class="v3-back" id="v3-discard-btn">✕ Verwerfen</button><span class="v3-draft">Entwurf</span>'; }
+    if(quick){ html += '<button type="button" class="v3-back" id="v3-discard-btn">✕ Verwerfen</button><span class="v3-draft">Nicht gespeichert</span>'; }
     html += '</div>';
     html += '<p class="kicker">' + escapeHtml(String(meta.altersklasse).replace(/\s*\((.*)\)\s*$/, ' · $1')) + '</p>';
     var title = 'Dein Trainingsplan';
@@ -6977,7 +6978,7 @@ var scriptStartTime = Date.now();
         : '<button type="button" class="v3-tile" id="v3-adjust-btn" data-panel="v3-adjust-panel" aria-expanded="false">' + v3Svg('users-round') + '<span>Anpassen</span></button>';
       html += '<button type="button" class="v3-tile" id="v2-material-btn" data-panel="materials-panel" aria-expanded="false">' + v3Svg('backpack') + '<span>Material</span>' + (n ? '<em class="v3-badge" id="v3-material-count" aria-label="' + n + ' Teile">' + n + '</em>' : '') + '</button>';
       html += '<button type="button" class="v3-tile" id="v3-share-btn">' + V3_WA_ICON + '<span>Teilen</span></button>';
-      html += '<button type="button" class="v3-tile" id="v3-dfb-btn" data-panel="v3-dfb-panel" aria-expanded="false">' + V3_CLIPBOARD_ICON + '<span>DFB-Tipps</span></button>';
+      html += '<button type="button" class="v3-tile" id="v3-dfb-btn" data-panel="v3-dfb-panel" aria-expanded="false">' + V3_CLIPBOARD_ICON + '<span>' + escapeHtml(String((meta && meta.altersklasse) || (plan.meta && plan.meta.altersklasse) || '').split(' ')[0] || 'DFB') + '-Tipps</span></button>';
       html += '</div>';
     }
     return html + '</div>';
@@ -7039,7 +7040,7 @@ var scriptStartTime = Date.now();
         html += '<div class="v3-share-wrap" id="v3-share-wrap"></div>';
       }
       html += '<div class="v2-more-panel v3-panel" id="v3-dfb-panel" hidden>';
-      html += '<p class="v2-panel-title">📘 DFB-Grundsätze für diese Altersstufe</p>';
+      html += '<p class="v2-panel-title">📘 So trainiert man diese Altersstufe (Grundsätze des DFB)</p>';
       html += '<ul class="principles-list v2-principles" id="v2-principles">';
       getPrinciples(plan.tier).items.forEach(function(item){ html += '<li>' + item + '</li>'; });
       html += '</ul></div>';
