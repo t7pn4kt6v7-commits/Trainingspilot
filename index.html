@@ -7169,6 +7169,7 @@ var scriptStartTime = Date.now();
         : '<button type="button" class="v3-tile" id="v3-adjust-btn" data-panel="v3-adjust-panel" aria-expanded="false">' + v3Svg('users-round') + '<span>Anpassen</span></button>';
       html += '<button type="button" class="v3-tile" id="v2-material-btn" data-panel="materials-panel" aria-expanded="false">' + v3Svg('backpack') + '<span>Material</span>' + (n ? '<em class="v3-badge" id="v3-material-count" aria-label="' + n + ' Teile">' + n + '</em>' : '') + '</button>';
       html += '<button type="button" class="v3-tile" id="v3-share-btn">' + V3_WA_ICON + '<span>Teilen</span></button>';
+      // Beschriftung nach Altersklasse, z. B. „U8-Tipps“ (das Erklärvideo nennt sie so)
       html += '<button type="button" class="v3-tile" id="v3-dfb-btn" data-panel="v3-dfb-panel" aria-expanded="false">' + V3_CLIPBOARD_ICON + '<span>' + escapeHtml(String((meta && meta.altersklasse) || (plan.meta && plan.meta.altersklasse) || '').split(' ')[0] || 'DFB') + '-Tipps</span></button>';
       html += '</div>';
     }
