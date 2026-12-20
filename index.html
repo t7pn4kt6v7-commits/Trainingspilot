@@ -41,6 +41,8 @@
          zur Übung“ (ex-more-btn)
          Plan-Kopf: „Verwerfen“ heißt jetzt „Schließen“ (Rückfrage „Plan schließen?“). Timer: lange Übungsnamen
          brechen um (overflow-wrap, Silbentrennung, auf ≤360 px 25 px Schrift).
+         Hilfe beim ersten Start (showFirstStartV2, nur neue Nutzer*innen ohne App-Daten, nicht bei geteiltem
+         Link). Hinweis „Home-Bildschirm“ steht nicht mehr oben auf der Startseite, sondern unter dem Plan-Kopf.
   v5.223 - Themen auf dem Handy wieder als Walze (THEMEN_WALZE = true): die offene Liste war dem Nutzer zu groß
   v5.222 - Materialliste: einheitliche Namen (MATERIAL_CANON), Einzahl/Mehrzahl zusammengeführt, Zweckangaben
          entfernt, „a/b Leibchensätze“ wird mitgezählt
@@ -3343,6 +3345,10 @@
   .v3-sheet p{margin:0 0 14px;color:#C9D7C4;font-size:14.5px;line-height:1.45;}
   .v3-sheet button{display:block;width:100%;min-height:48px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;margin-top:8px;cursor:pointer;}
   .v3-sheet-main{background:var(--cone);color:#fff;border:none;}
+  /* v5.224: Hilfe beim ersten Start */
+  .v2-fs-steps{list-style:none;margin:0 0 6px;padding:0;}
+  .v2-fs-steps li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;color:#E6EEE2;font-size:15px;line-height:1.35;}
+  .v2-fs-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#1B2A1F;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;}
   .v3-sheet-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);}
   .ui-v3 #result.v2-running .restored-plan-banner-actions{display:block !important;}
   .ui-v3 #result.v2-running .restored-plan-banner::before,.ui-v3 #result.v2-running .restored-plan-banner::after{display:none !important;}
@@ -3507,6 +3513,7 @@
           <li>☑️ Material zum Abhaken: in der Materialübersicht antippen, was schon eingepackt ist</li>
           <li>🎒 Materialübersicht auf einen Blick – direkt im Plankopf unter „Training starten“</li>
           <li>✕ Einen neuen Plan, den du nicht brauchst, machst du mit „Schließen“ wieder zu, deine Eingaben bleiben erhalten</li>
+          <li>👋 Beim ersten Öffnen erklärt die App in drei Schritten, wie es geht</li>
           <li>📲 Als App auf dem Home-Bildschirm nutzbar – und mit einem Tipp auf das Wappen oben rechts lässt sich der Link zur App weitergeben</li>
           <li>💾 Pläne speichern &amp; teilen <svg class="whatsapp-icon whatsapp-icon-inline" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M22.7 9.3a9 9 0 0 0-14.2 10.8L7 24l4-1.5a9 9 0 0 0 13.5-11.2zm-6.7 13a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.8 1 1-2.7-.2-.3a7.4 7.4 0 1 1 13.7-4 7.4 7.4 0 0 1-7.6 7.2zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1s-.6.7-.7.9-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.7 4.7 0 0 0 1 2.5 10.6 10.6 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5a3.3 3.3 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.1c.2-.3.2-.6.1-.8s-.2-.2-.4-.3z" fill="#fff"/></svg></li>
         </ul>
@@ -5451,12 +5458,12 @@ var scriptStartTime = Date.now();
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Neu dabei? Beim ersten Öffnen zeigt die App in drei Schritten, wie es geht
   // - Übungen kürzer: Ziel und Bild oben, Tipps und leichter/schwerer unter „Mehr zur Übung“; „Schließen“ statt „Verwerfen“
   // - Themen wählen ist klarer: ＋ an jedem Thema, gewählte Themen stehen klein darüber und gehen mit × wieder weg
   // - Klarere Begriffe: „Nicht gespeichert“ statt „Entwurf“, Tipps heißen nach der Altersklasse (z. B. „U8-Tipps“); Hilfetexte besser lesbar
   // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
   // - Kein Thema gewählt? Dann sucht die App passende Themen aus und sagt im Plan, welche
-  // - Übung wechseln: Themen mit Symbol und Farbe, Suche durchsucht alles
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -5572,6 +5579,28 @@ var scriptStartTime = Date.now();
   // geladen wurde und deshalb kein Update-Hinweis kam). Nutzt dieselbe Liste wie der Update-Hinweis
   // (USER_CHANGELOG im Seitenquelltext). Neue Nutzer*innen sehen es nicht: ohne bisherige App-Daten
   // wird die Version nur still gemerkt.
+  // v5.224 (UI_V2): Kurze Hilfe beim allerersten Öffnen (neue Nutzer*innen ohne App-Daten, siehe
+  // showWhatsNewOnce). Unten ein Blatt mit drei Schritten; einmal geschlossen, kommt es nicht wieder,
+  // weil die Version dann gemerkt ist. Nicht, wenn die App über einen geteilten Plan geöffnet wurde.
+  function showFirstStartV2(){
+    if(/(^|[#&])(p|plan)=/.test(location.hash || '')){ return; }
+    if(document.getElementById('v2-firststart')){ return; }
+    var ov = document.createElement('div');
+    ov.className = 'v3-sheet-overlay'; ov.id = 'v2-firststart';
+    ov.innerHTML = '<div class="v3-sheet v2-firststart" role="dialog" aria-modal="true" aria-labelledby="v2-firststart-title">' +
+      '<h3 id="v2-firststart-title">So geht\'s – in drei Schritten</h3>' +
+      '<ol class="v2-fs-steps">' +
+      '<li><span class="v2-fs-n">1</span><span><b>Mannschaft einstellen</b>: Altersklasse, Dauer, Kinder</span></li>' +
+      '<li><span class="v2-fs-n">2</span><span><b>Themen antippen</b> – oder die App wählen lassen</span></li>' +
+      '<li><span class="v2-fs-n">3</span><span><b>Plan erstellen</b> und am Platz <b>„Training starten“</b></span></li>' +
+      '</ol><button type="button" class="v3-sheet-main" id="v2-firststart-go">Los geht\'s</button></div>';
+    var close = function(){ if(ov.parentNode){ ov.parentNode.removeChild(ov); } };
+    ov.addEventListener('click', function(e){ if(e.target === ov){ close(); } });
+    document.body.appendChild(ov);
+    var go = document.getElementById('v2-firststart-go');
+    go.addEventListener('click', close);
+    try{ go.focus(); }catch(e){}
+  }
   function showWhatsNewOnce(){
     var key = STORAGE_PREFIX + 'trainingspilot:seenVersion';
     try{
@@ -5585,7 +5614,7 @@ var scriptStartTime = Date.now();
         }
       }
       localStorage.setItem(key, APP_VERSION);
-      if(!seen && !hadData){ return; }
+      if(!seen && !hadData){ if(UI_V2){ showFirstStartV2(); } return; }
     }catch(e){ return; }
     var src = '';
     [].forEach.call(document.scripts, function(sc){ if(!src && sc.textContent.indexOf('USER_CHANGELOG_START') >= 0 && sc.textContent.indexOf('var APP_VERSION') >= 0){ src = sc.textContent; } });
@@ -10923,6 +10952,7 @@ var scriptStartTime = Date.now();
       v2InstallPrompt = null;
       storageSet('ui-v2:install-hint-dismissed', '1');
       var h = document.getElementById('v2-install-hint');
+      if(h){ h.setAttribute('data-gone', '1'); }
       if(h && h.parentNode){ h.parentNode.removeChild(h); }
       v2Toast('✓ Trainingspilot ist installiert – du findest die App jetzt auf dem Startbildschirm.');
     });
@@ -11048,10 +11078,12 @@ var scriptStartTime = Date.now();
     var KEY = 'ui-v2:install-hint-dismissed';
     Promise.resolve(storageGet(KEY)).then(function(dismissed){
       if(dismissed || document.getElementById('v2-install-hint')){ return; }
-      var panel = document.querySelector('.form-panel');
-      // v5.176: direkt unter „Infos & App einrichten“ statt unter „Plan erstellen“ – sofort sichtbar
-      var row = document.getElementById('v2-info-row') || (panel && panel.querySelector('.submit-row'));
-      if(!row){ return; }
+      // v5.224: nicht mehr oben auf der Startseite (drückte die Eingaben nach unten), sondern unter dem
+      // Kopf des fertigen Plans – erst dann gibt es etwas, das Safari löschen könnte. Der Plan wird immer
+      // wieder neu gezeichnet; ein Beobachter hängt den Hinweis danach wieder an (nicht im laufenden Timer).
+      var res = document.getElementById('result');
+      if(!res){ return; }
+      var gone = false;
       var box = document.createElement('div');
       box.id = 'v2-install-hint'; box.className = 'v2-install-hint'; box.setAttribute('role', 'note');
       box.innerHTML = (plat === 'ios'
@@ -11059,16 +11091,23 @@ var scriptStartTime = Date.now();
         : '<p>📲 Tipp: Trainingspilot als App installieren – startet direkt vom Startbildschirm, ohne Browserleiste. ' +
           (v2InstallPrompt ? '<a href="#" id="v2-install-hint-open" class="v2-install-btn">Installieren</a>' : '<a href="#" id="v2-install-hint-open">Anleitung ›</a>') + '</p>') +
         '<button type="button" id="v2-install-hint-close" aria-label="Hinweis dauerhaft ausblenden">✕</button>';
-      row.parentNode.insertBefore(box, row.nextSibling);
-      document.getElementById('v2-install-hint-open').addEventListener('click', function(ev){
+      var place = function(){
+        if(gone || box.getAttribute('data-gone')){ return; }
+        var head = res.querySelector('.v2-head');
+        if(!head || res.querySelector('.tmv2')){ if(box.parentNode){ box.parentNode.removeChild(box); } return; }
+        if(box.previousElementSibling !== head){ head.parentNode.insertBefore(box, head.nextSibling); }
+      };
+      place();
+      if(window.MutationObserver){ new MutationObserver(place).observe(res, { childList: true, subtree: true }); }
+      box.querySelector('#v2-install-hint-open').addEventListener('click', function(ev){
         ev.preventDefault();
         v2StartInstall(function(){
           var b = document.getElementById('v2-install-hint-open');
           if(b){ b.textContent = 'Anleitung ›'; b.classList.remove('v2-install-btn'); }
         });
       });
-      document.getElementById('v2-install-hint-close').addEventListener('click', function(){
-        storageSet(KEY, '1');
+      box.querySelector('#v2-install-hint-close').addEventListener('click', function(){
+        storageSet(KEY, '1'); gone = true;
         if(box.parentNode){ box.parentNode.removeChild(box); }
       });
     }).catch(function(){});

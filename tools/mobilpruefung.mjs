@@ -122,7 +122,7 @@ for (const g of opt.geraete) {
   p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::/.test(m.text())) jsFehler.push(m.text().slice(0, 160)); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) jsFehler.push(`Datei fehlt (${r.status()}): ${r.url().replace(/^https?:\/\/[^/]+/, '')}`); });
-  await p.goto(opt.url); await p.waitForTimeout(1500);
+  await p.goto(opt.url); await p.waitForTimeout(1500); await p.$eval('#v2-firststart-go', x => x.click()).catch(() => {}); // v5.224: Hilfe beim ersten Start schließen
   for (const s of SCHRITTE) {
     let hinweis;
     try { hinweis = await s.tu(p); } catch (e) { hinweis = 'Schritt fehlgeschlagen: ' + e.message.split('\n')[0]; }
@@ -144,7 +144,7 @@ if (lokal) {
     fs.writeFileSync(tmp, src.replace('var UI_V2 = true;', 'var UI_V2 = false;'));
     const ctx = await br.newContext({ ...GERAETE.mini.ctx }); const p = await ctx.newPage(); const jsFehler = [];
     p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
-    await p.goto(opt.url.replace('index.html', path.basename(tmp))); await p.waitForTimeout(1500);
+    await p.goto(opt.url.replace('index.html', path.basename(tmp))); await p.waitForTimeout(1500); await p.$eval('#v2-firststart-go', x => x.click()).catch(() => {}); // v5.224: Hilfe beim ersten Start schließen
     let funde = [];
     try {
       await SCHRITTE[1].tu(p);
