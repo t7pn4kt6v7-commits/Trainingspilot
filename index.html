@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.226 · TSV Wetschen</title>
+<title>Trainingspilot v5.227 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.226 (Stand: siehe Chat-Verlauf)
+  Version: 5.227 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,9 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.227 - Eine Übung weniger (UI_V2): ensureMinimumFocus ergänzt nur noch EIN Thema, wenn keins gewählt ist
+         (vorher immer auf zwei aufgefüllt). Je gewähltem Thema eine Übung; 0 oder 1 Thema: 60 Min. =
+         5+15+15+20+5.
   v5.226 - Plan gemeinsam abstimmen (UI_V3): drei Schritte Du planst · Co-Trainer*in prüft · Beide speichern als
          Karte unter dem Plankopf (v3-abstimm, updateAbstimmCard; ✕ blendet je Plan aus) und im Kasten beim
          Empfang (v3StepsHTML). Empfang: Datum vom Absender, Knöpfe „Passt – bei mir speichern“ / „Ich habe
@@ -3522,7 +3525,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.226</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.227</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3539,7 +3542,7 @@
           <li>🔓 Keine Anmeldung, kein Konto</li>
           <li>⚽ Für U6 bis U19, orientiert an DFB &amp; NFV</li>
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
-          <li>🎯 Themen mit ＋ wählen und mit × wieder entfernen – oder keins wählen, dann sucht die App passende Themen aus und sagt im Plan, welche</li>
+          <li>🎯 Themen mit ＋ wählen und mit × wieder entfernen – oder keins wählen, dann sucht die App ein passendes Thema aus und sagt im Plan, welches. Je Thema eine Übung, dazu Aufwärmen und Abschlussspiel</li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
           <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
@@ -5410,7 +5413,10 @@ var scriptStartTime = Date.now();
       }).sort(function(a, b){ return (b.age - a.age) || (a.i - b.i); }).map(function(e){ return e.k; });
     }
     var result = keys.filter(function(k){ return gesperrt.indexOf(k) === -1; });
-    for(var i = 0; i < fallbackOrder.length && result.length < 2; i++){
+    // v5.227 (UI_V2): nur noch EIN Thema ergänzen, wenn keins gewählt ist – vorher wurde immer auf zwei
+    // aufgefüllt; Pläne hatten dadurch eine Übung zu viel (Nutzerwunsch: generell eine Übung weniger).
+    var minFocus = UI_V2 ? 1 : 2;
+    for(var i = 0; i < fallbackOrder.length && result.length < minFocus; i++){
       if(result.indexOf(fallbackOrder[i]) === -1){ result.push(fallbackOrder[i]); }
     }
     return result;
@@ -5487,19 +5493,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.226';
+  var APP_VERSION = '5.227';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Eine Übung weniger: Ohne oder mit einem Thema hat der Plan jetzt 5 statt 6 Punkte, mit mehr Zeit je Übung
   // - Plan gemeinsam abstimmen: Nach dem Speichern zeigt die App in drei Schritten, wie du den Plan an deine Co-Trainer*in schickst und ihr euch einigt
   // - Neu dabei? Beim ersten Öffnen zeigt die App in drei Schritten, wie es geht
   // - Übungen kürzer: Ziel und Bild oben, Tipps und leichter/schwerer unter „Mehr zur Übung“; „Schließen“ statt „Verwerfen“
   // - Themen wählen ist klarer: ＋ an jedem Thema, gewählte Themen stehen klein darüber und gehen mit × wieder weg
   // - Klarere Begriffe: „Nicht gespeichert“ statt „Entwurf“, Tipps heißen nach der Altersklasse (z. B. „U8-Tipps“); Hilfetexte besser lesbar
-  // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6501,7 +6507,7 @@ var scriptStartTime = Date.now();
       var ergNamen = ergaenzt.map(function(k){ return EXERCISE_LABELS[k] || k; }).join(' und ');
       notes.push(gewaehlt.length
         ? 'Ergänzt: ' + ergNamen + ' – für mehr Abwechslung in der Einheit.'
-        : 'Themen von der App gewählt: ' + ergNamen + ' – passend zum Alter und abwechselnd zu den letzten Einheiten.');
+        : (ergaenzt.length === 1 ? 'Thema von der App gewählt: ' : 'Themen von der App gewählt: ') + ergNamen + ' – passend zum Alter und abwechselnd zu den letzten Einheiten.');
     }
 
     if(CURRENT_ORT === 'halle'){
