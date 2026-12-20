@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.222 · TSV Wetschen</title>
+<title>Trainingspilot v5.223 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.222 (Stand: siehe Chat-Verlauf)
+  Version: 5.223 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,7 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.223 - Themen auf dem Handy wieder als Walze (THEMEN_WALZE = true): die offene Liste war dem Nutzer zu groß
   v5.222 - Materialliste: einheitliche Namen (MATERIAL_CANON), Einzahl/Mehrzahl zusammengeführt, Zweckangaben
          entfernt, „a/b Leibchensätze“ wird mitgezählt
   v5.221 - Themen auf dem Handy als offene Liste statt Walze (Schalter THEMEN_WALZE); Plan auch ohne
@@ -2925,6 +2926,7 @@
   .ui-v2 .v2-stepper input::-webkit-outer-spin-button,.ui-v2 .v2-stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
   .ui-v2 .v2-form-summary{display:none;}
   .ui-v2 .form-panel.v2-form-collapsed .v2-form-summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 12px 10px 14px;font-family:'Work Sans',sans-serif;font-size:14px;color:var(--chalk);line-height:1.35;}
+  .ui-v2 .field .hint{color:#D2DFCC;font-size:13.5px;}
   .ui-v2 .v2-form-summary b{display:block;font-size:16px;}
   .ui-v2 .v2-form-summary button{flex:0 0 auto;font-family:inherit;font-size:14px;font-weight:700;background:var(--sun);color:var(--ink);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;}
   .ui-v2 .form-panel.v2-form-collapsed .intro-toggles,.ui-v2 .form-panel.v2-form-collapsed .intro-form-divider,.ui-v2 .form-panel.v2-form-collapsed .form-grid,.ui-v2 .form-panel.v2-form-collapsed .submit-row{display:none;}
@@ -3248,6 +3250,19 @@
   .ui-v3 .info-btn.is-open{color:var(--sun);opacity:1;}
   .ui-v3 .v2-wheel{border-radius:var(--r-m);background:rgba(0,0,0,.18);}
   .ui-v3 .v2-wheel .chips .chip span{display:flex !important;align-items:center;gap:12px;padding:0 12px 0 6px !important;border-color:rgba(255,255,255,.18) !important;border-radius:var(--r-s) !important;}
+  /* v5.223: Walze mit ＋ an jedem freien Thema, gewählte Themen klein mit × darüber (nur Handy) */
+  @media (max-width:600px){
+    .ui-v3 .v2-wheel .chips .chip span{white-space:normal;line-height:1.15;}
+    .ui-v3 .v2-wheel .chips .chip input:not(:checked):not(:disabled) + span::after{content:"+";margin-left:auto;flex:0 0 24px;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(255,255,255,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;line-height:1;}
+    .ui-v3 .chip-selection{margin:0 0 8px;}
+    .ui-v3 .v3-selpills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;}
+    .ui-v3 .v3-selpill{display:inline-flex;align-items:center;gap:5px;background:#fff;color:#1B2A1F;border:0;border-radius:999px;padding:3px 4px 3px 3px;font:700 12.5px 'Work Sans',sans-serif;cursor:pointer;min-height:26px;position:relative;}
+    .ui-v3 .v3-selpill::before{content:"";position:absolute;inset:-8px -3px;}
+    .ui-v3 .v3-selpill .cat-tile{width:18px;height:18px;border-radius:50%;background:var(--c);color:#fff;display:inline-flex;align-items:center;justify-content:center;}
+    .ui-v3 .v3-selpill .cat-tile svg{width:11px;height:11px;}
+    .ui-v3 .v3-selx{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#E7ECE6;font-size:12px;font-weight:800;}
+    .ui-v3 .v3-selhint{display:block;font-size:12.5px;color:#D2DFCC;}
+  }
   .ui-v3 .v2-wheel .chips .chip .cat-tile{width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--c) 35%,transparent);color:#fff;}
   .ui-v3 .chips .chip input:checked + span{background:#fff !important;color:var(--ink) !important;border-color:#fff !important;box-shadow:none !important;}
   .ui-v3 .chips .chip input:checked + span .cat-tile{background:var(--c);color:#fff;}
@@ -3274,7 +3289,7 @@
   .ui-v3 .v3-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;}
   .ui-v3 .v3-topbar:empty{display:none;}
   .ui-v3 .v3-topbar .v3-back{margin:0 !important;flex:0 0 auto;}
-  .ui-v3 .v3-draft{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1B2A1F;background:rgba(255,255,255,.78);border-radius:999px;padding:3px 10px;}
+  .ui-v3 .v3-draft{font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;white-space:nowrap;color:#1B2A1F;background:rgba(255,255,255,.78);border-radius:999px;padding:3px 10px;}
   .ui-v3 .v3-saved-state{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--sun);text-align:right;}
   .ui-v3 .v3-saved-state .ic{width:15px;height:15px;margin:0 !important;}
   .ui-v3 .v3-head .v2-head-cats{margin:0 0 12px;}
@@ -3454,7 +3469,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.222</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.223</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3471,7 +3486,7 @@
           <li>🔓 Keine Anmeldung, kein Konto</li>
           <li>⚽ Für U6 bis U19, orientiert an DFB &amp; NFV</li>
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
-          <li>🎯 Themen einfach antippen – oder keins wählen, dann sucht die App passende Themen aus und sagt im Plan, welche</li>
+          <li>🎯 Themen mit ＋ wählen und mit × wieder entfernen – oder keins wählen, dann sucht die App passende Themen aus und sagt im Plan, welche</li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
           <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
@@ -3667,9 +3682,9 @@ var scriptStartTime = Date.now();
   // v5.177: eigene Designsprache (Schwerpunkt-Farben/-Symbole, Linien-Symbole, Zeitleiste, Ring,
   // schwarzer Hintergrund). false = Gestaltung wie v5.176.
   var UI_V3 = UI_V2 && true;
-  // v5.221: Themen auf dem Handy als offene Liste statt als Walze. In der Walze wirkte das mittlere
-  // Thema ausgewählt, obwohl es das nicht war. true = Walze von v5.172.
-  var THEMEN_WALZE = false;
+  // v5.221: Themen auf dem Handy als offene Liste statt als Walze (false). v5.223: wieder Walze (true) –
+  // die offene Liste nahm dem Nutzer zu viel Platz ein. false = offene Liste von v5.221.
+  var THEMEN_WALZE = true;
   if(UI_V3){ document.documentElement.classList.add('ui-v3'); }
 
 
@@ -5418,19 +5433,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.222';
+  var APP_VERSION = '5.223';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Themen wählen ist klarer: ＋ an jedem Thema, gewählte Themen stehen klein darüber und gehen mit × wieder weg
+  // - Klarere Begriffe: „Nicht gespeichert“ statt „Entwurf“, Tipps heißen nach der Altersklasse (z. B. „U8-Tipps“); Hilfetexte besser lesbar
   // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
-  // - Themen-Auswahl übersichtlicher: alle Themen auf einen Blick, gewählt ist, was weiß mit Haken erscheint
   // - Kein Thema gewählt? Dann sucht die App passende Themen aus und sagt im Plan, welche
   // - Übung wechseln: Themen mit Symbol und Farbe, Suche durchsucht alles
   // - Übung wechseln: jetzt mit Suchfeld und Themen-Auswahl
-  // - Über 30 neue Hallenspiele für U6 bis U11, zum Beispiel Dschungel-Expedition, Eisschollen-Rennen und Wand-Echo
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6947,7 +6962,7 @@ var scriptStartTime = Date.now();
   function renderPlanHeadV3(plan, meta, quick, running, visibleCount){
     var html = '<div class="plan-header v2-head v3-head">';
     html += '<div class="v3-topbar" id="v3-topbar">';
-    if(quick){ html += '<button type="button" class="v3-back" id="v3-discard-btn">✕ Verwerfen</button><span class="v3-draft">Entwurf</span>'; }
+    if(quick){ html += '<button type="button" class="v3-back" id="v3-discard-btn">✕ Verwerfen</button><span class="v3-draft">Nicht gespeichert</span>'; }
     html += '</div>';
     html += '<p class="kicker">' + escapeHtml(String(meta.altersklasse).replace(/\s*\((.*)\)\s*$/, ' · $1')) + '</p>';
     var title = 'Dein Trainingsplan';
@@ -6977,7 +6992,7 @@ var scriptStartTime = Date.now();
         : '<button type="button" class="v3-tile" id="v3-adjust-btn" data-panel="v3-adjust-panel" aria-expanded="false">' + v3Svg('users-round') + '<span>Anpassen</span></button>';
       html += '<button type="button" class="v3-tile" id="v2-material-btn" data-panel="materials-panel" aria-expanded="false">' + v3Svg('backpack') + '<span>Material</span>' + (n ? '<em class="v3-badge" id="v3-material-count" aria-label="' + n + ' Teile">' + n + '</em>' : '') + '</button>';
       html += '<button type="button" class="v3-tile" id="v3-share-btn">' + V3_WA_ICON + '<span>Teilen</span></button>';
-      html += '<button type="button" class="v3-tile" id="v3-dfb-btn" data-panel="v3-dfb-panel" aria-expanded="false">' + V3_CLIPBOARD_ICON + '<span>DFB-Tipps</span></button>';
+      html += '<button type="button" class="v3-tile" id="v3-dfb-btn" data-panel="v3-dfb-panel" aria-expanded="false">' + V3_CLIPBOARD_ICON + '<span>' + escapeHtml(String((meta && meta.altersklasse) || (plan.meta && plan.meta.altersklasse) || '').split(' ')[0] || 'DFB') + '-Tipps</span></button>';
       html += '</div>';
     }
     return html + '</div>';
@@ -7039,7 +7054,7 @@ var scriptStartTime = Date.now();
         html += '<div class="v3-share-wrap" id="v3-share-wrap"></div>';
       }
       html += '<div class="v2-more-panel v3-panel" id="v3-dfb-panel" hidden>';
-      html += '<p class="v2-panel-title">📘 DFB-Grundsätze für diese Altersstufe</p>';
+      html += '<p class="v2-panel-title">📘 So trainiert man diese Altersstufe (Grundsätze des DFB)</p>';
       html += '<ul class="principles-list v2-principles" id="v2-principles">';
       getPrinciples(plan.tier).items.forEach(function(item){ html += '<li>' + item + '</li>'; });
       html += '</ul></div>';
@@ -7732,7 +7747,19 @@ var scriptStartTime = Date.now();
         names.push(span ? span.textContent : inputs[i].value);
       }
     }
-    if(summary){
+    if(summary && UI_V3 && THEMEN_WALZE){
+      // v5.223: gewählte Themen klein mit × zum Entfernen; ＋ an jedem freien Thema in der Walze
+      var pills = [];
+      for(var pi = 0; pi < inputs.length; pi++){
+        if(!inputs[pi].checked){ continue; }
+        var key = inputs[pi].value;
+        var nm = (CHIP_LABELS[key] || key);
+        pills.push('<button type="button" class="v3-selpill" data-key="' + escapeHtml(key) + '" style="--c:' + v3CatVar(key) + '" aria-label="' + escapeHtml(nm) + ' entfernen">' + v3Tile(key, true) + '<span class="v3-selname">' + escapeHtml(nm) + '</span><span class="v3-selx" aria-hidden="true">×</span></button>');
+      }
+      summary.innerHTML = pills.length
+        ? '<span class="v3-selpills">' + pills.join('') + '</span><span class="v3-selhint">＋ wählt ein Thema, × entfernt es.</span>'
+        : '<span class="v3-selhint">Tippe auf ＋ – oder lass die App wählen.</span>';
+    } else if(summary){
       summary.innerHTML = names.length
         ? 'Gewählt: <b>' + names.map(function(n){ return UI_V2 ? '<span class="v2-nowrap">' + escapeHtml(n) + '</span>' : escapeHtml(n); }).join(', ') + '</b>'
         : (UI_V2 ? 'Noch nichts gewählt – dann wählt die App passende Themen.' : 'Noch nichts gewählt – Liste nach oben oder unten wischen.');
@@ -7896,6 +7923,16 @@ var scriptStartTime = Date.now();
   document.querySelectorAll('.chip input[type="checkbox"]').forEach(function(el){
     el.addEventListener('change', saveFormState);
   });
+  // v5.223: × an einem gewählten Thema entfernt es
+  var chipSelectionEl = document.getElementById('chip-selection');
+  if(chipSelectionEl){
+    chipSelectionEl.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.v3-selpill') : null;
+      if(!b){ return; }
+      var inp = document.querySelector('.chip input[type="checkbox"][value="' + b.getAttribute('data-key') + '"]');
+      if(inp && inp.checked){ inp.checked = false; inp.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+  }
   var chipsListEl = document.getElementById('chips-list');
   if(chipsListEl){
     chipsListEl.addEventListener('scroll', updateChipListUI, { passive: true });
