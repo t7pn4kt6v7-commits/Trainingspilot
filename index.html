@@ -3032,6 +3032,10 @@
   .ui-v2 .vote-send-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin-top:10px;min-height:46px;border:0;border-radius:10px;background:var(--pitch);color:#fff;font:700 15px 'Work Sans',sans-serif;cursor:pointer;}
   .ui-v2 .vote-send-btn[hidden],.ui-v2 .vote-pending[hidden]{display:none !important;}
   .ui-v2 .vote-pending{display:block;width:100%;box-sizing:border-box;margin:12px 0 14px;padding:11px 14px;min-height:44px;border-radius:12px;border:1px solid var(--sun);background:rgba(242,177,52,.18);color:#fff;font:700 14px 'Work Sans',sans-serif;text-align:left;cursor:pointer;}
+  .ui-v2 .ex-more-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:16px 0 4px;padding:10px 14px;border:1.5px solid #D9DED6;border-radius:12px;background:#F6F7F3;font:700 14.5px 'Work Sans',sans-serif;color:#2B4A33;text-align:left;cursor:pointer;}
+  .ui-v2 .ex-more-btn small{display:block;margin-top:2px;font-weight:500;font-size:12.5px;color:#5E6B60;}
+  .ui-v2 .ex-more{margin-top:10px;}
+  .ui-v2 .phase-goal + .diagram-wrap{margin-top:12px;}
   .ui-v2 .cf-label{margin:18px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B776D;}
   .ui-v2 .cf-label + .card-quick-row{margin-top:0;}
   .ui-v2 .cf-label + .troubleshoot-toggle-btn{margin-top:0;}
@@ -6597,10 +6601,14 @@ var scriptStartTime = Date.now();
     if(p.isCustomExercise){
       html += '<span class="custom-exercise-badge">👥 Von einem Trainer vorgeschlagen</span>';
     }
-    html += '<p class="phase-section-label phase-section-label-goal">Ziel</p>';
-    // v5.154: Die Ueberschrift "Ziel" steht schon darueber - der Text darf nicht nochmal mit
-    // "Ziel:" beginnen (kam bei JEDER Uebung doppelt vor).
-    html += '<p class="phase-goal">' + escapeHtml(stripGoalPrefix(p.goal)) + '</p>';
+    // v5.224 (UI_V2): Am Platz zählen Ziel, Bild, Aufbau und Ablauf – das Bild steht direkt unter dem Ziel,
+    // „Darauf achten“ und leichter/schwerer liegen hinter „Mehr zur Übung“ (unten).
+    // v5.154: Die Überschrift "Ziel" steht schon darüber - der Text darf nicht nochmal mit "Ziel:" beginnen.
+    var goalHtml = '<p class="phase-section-label phase-section-label-goal">Ziel</p>' +
+      '<p class="phase-goal">' + escapeHtml(stripGoalPrefix(p.goal)) + '</p>';
+    var diagramHtml = '<div class="diagram-wrap' + (String(p.diagramSvg || '').indexOf('class="scene3d"') >= 0 ? ' is-scene' : '') + '">' + p.diagramSvg + '</div>';
+    html += goalHtml;
+    if(UI_V2){ html += diagramHtml; }
     html += '<p class="phase-section-label">Aufbau</p>';
     html += '<p class="phase-dims">📐 ' + escapeHtml(p.dims) + '</p>';
     html += '<p class="phase-materials">🎒 <b>Material:</b> ' + escapeHtml(p.materials) + '</p>';
@@ -6609,7 +6617,7 @@ var scriptStartTime = Date.now();
       html += '<p class="material-warning">⚠️ Im Materialraum nicht bestätigt: ' + escapeHtml(missingMaterials.join(', ')) + ' – bitte vorher prüfen oder Übung anpassen.</p>';
     }
     html += exAufbauHTML(p.detail);
-    html += '<div class="diagram-wrap' + (String(p.diagramSvg || '').indexOf('class="scene3d"') >= 0 ? ' is-scene' : '') + '">' + p.diagramSvg + '</div>';
+    if(!UI_V2){ html += diagramHtml; }
     html += '<p class="phase-section-label">Ablauf</p>';
     html += p.detail ? exAblaufHTML(p.detail) : '<p class="phase-desc">' + escapeHtml(p.desc) + '</p>';
     if(p.steps && p.steps.length){
@@ -6621,6 +6629,7 @@ var scriptStartTime = Date.now();
     // die Sprechblase "Wenn es nicht klappt" (vorher ein eigenes Aufklapp-Feld). Die Blase
     // liegt UEBER dem Inhalt darunter und verschiebt nichts (gleiches Muster wie die
     // Info-Symbole unter den Eingabefeldern, v5.149).
+    var moreStart = html.length;
     html += '<div class="coach-tip-wrap">';
     html += '<p class="coach-tip"><b>' + (p.detail ? 'Darauf achten:' : 'Coaching-Tipp:') + '</b> ' + escapeHtml(p.coachTip) + '<button type="button" class="info-btn tip-lamp-btn" aria-label="Tipps anzeigen, wenn es nicht klappt" aria-expanded="false" aria-controls="tip-bubble-' + p.num + '">💡</button></p>';
     html += '<div class="info-bubble tip-bubble" id="tip-bubble-' + p.num + '" role="note" hidden>';
@@ -6634,6 +6643,12 @@ var scriptStartTime = Date.now();
     html += '</div>';
     html += '</div>'; // schließt .coach-tip-wrap
     html += exVaryHTML(p.detail);
+    if(UI_V2){
+      var moreInner = html.slice(moreStart);
+      html = html.slice(0, moreStart) +
+        '<button type="button" class="ex-more-btn" aria-expanded="false" aria-controls="ex-more-' + p.num + '"><span>Mehr zur Übung<small>Darauf achten · leichter/schwerer</small></span><span class="ex-more-chev" aria-hidden="true">▾</span></button>' +
+        '<div class="ex-more" id="ex-more-' + p.num + '" hidden>' + moreInner + '</div>';
+    }
 
     // Generischer Troubleshooting-Block, textgleich bei jeder Übung (siehe Chat-Abstimmung -
     // keine übungsspezifische Grundlage vorhanden, daher bewusst keine erfundenen fachlichen
@@ -7922,6 +7937,17 @@ var scriptStartTime = Date.now();
   });
   document.querySelectorAll('.chip input[type="checkbox"]').forEach(function(el){
     el.addEventListener('change', saveFormState);
+  });
+  // v5.224: „Mehr zur Übung“ auf- und zuklappen
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.ex-more-btn') : null;
+    if(!b){ return; }
+    var box = document.getElementById(b.getAttribute('aria-controls'));
+    if(!box){ return; }
+    var open = box.hidden;
+    box.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var ch = b.querySelector('.ex-more-chev'); if(ch){ ch.textContent = open ? '▴' : '▾'; }
   });
   // v5.223: × an einem gewählten Thema entfernt es
   var chipSelectionEl = document.getElementById('chip-selection');
