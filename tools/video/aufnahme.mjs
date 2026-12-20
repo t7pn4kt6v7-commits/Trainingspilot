@@ -111,7 +111,7 @@ const scrollToEl = async (p, sel, off = 20) => { const y = await p.evaluate(([s,
 const jc = (p, sel) => p.$eval(sel, e => e.click());
 const hideFinger = p => p.evaluate(() => { document.getElementById('vf').style.opacity = 0; });
 async function freshApp(p, chips = []) {
-  await p.goto(APP); await p.waitForTimeout(1300);
+  await p.goto(APP); await p.waitForTimeout(1300); await p.$eval('#v2-firststart-go', x => x.click()).catch(() => {}); // v5.224: Hilfe beim ersten Start schließen
   await p.$$eval('.chip input', (els, chips) => els.forEach(x => { if (chips.includes(x.value) && !x.checked) x.click(); }), chips);
 }
 async function makePlan(p, chips = ['passspiel', 'zweikampf']) { await freshApp(p, chips); await p.$eval('#generate-btn', x => x.click()); await p.waitForTimeout(1800); }

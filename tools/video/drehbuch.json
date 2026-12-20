@@ -101,10 +101,10 @@
     "c8"
    ]
   },
-  "neu erstellte plane lassen": {
+  "einen neuen plan den": {
    "szenen": [],
    "status": "bewusst nicht",
-   "notiz": "Nebensache"
+   "notiz": "Nebensache (v5.224: „Schließen“ statt „Verwerfen“)"
   },
   "als app auf dem home": {
    "szenen": [
@@ -117,6 +117,16 @@
     "c8",
     "c9"
    ]
+  },
+  "themen mit wahlen und": {
+   "szenen": [],
+   "status": "offen",
+   "notiz": "Seit v5.223 (＋ an freien Themen, × an gewählten); Video ist zurückgestellt, beim Wiederaufgreifen in die Themen-Szene."
+  },
+  "beim ersten offnen erklart": {
+   "szenen": [],
+   "status": "bewusst nicht",
+   "notiz": "Hilfe in der App selbst (v5.224), ersetzt teilweise das Video"
   }
  },
  "szenen": [

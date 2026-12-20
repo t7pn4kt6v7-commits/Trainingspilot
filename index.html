@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.223 · TSV Wetschen</title>
+<title>Trainingspilot v5.224 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.223 (Stand: siehe Chat-Verlauf)
+  Version: 5.224 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,12 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.224 - Übungskarte (UI_V2): Bild direkt unter dem Ziel, „Darauf achten“ und leichter/schwerer hinter „Mehr
+         zur Übung“ (ex-more-btn)
+         Plan-Kopf: „Verwerfen“ heißt jetzt „Schließen“ (Rückfrage „Plan schließen?“). Timer: lange Übungsnamen
+         brechen um (overflow-wrap, Silbentrennung, auf ≤360 px 25 px Schrift).
+         Hilfe beim ersten Start (showFirstStartV2, nur neue Nutzer*innen ohne App-Daten, nicht bei geteiltem
+         Link). Hinweis „Home-Bildschirm“ steht nicht mehr oben auf der Startseite, sondern unter dem Plan-Kopf.
   v5.223 - Themen auf dem Handy wieder als Walze (THEMEN_WALZE = true): die offene Liste war dem Nutzer zu groß
   v5.222 - Materialliste: einheitliche Namen (MATERIAL_CANON), Einzahl/Mehrzahl zusammengeführt, Zweckangaben
          entfernt, „a/b Leibchensätze“ wird mitgezählt
@@ -3032,6 +3038,10 @@
   .ui-v2 .vote-send-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin-top:10px;min-height:46px;border:0;border-radius:10px;background:var(--pitch);color:#fff;font:700 15px 'Work Sans',sans-serif;cursor:pointer;}
   .ui-v2 .vote-send-btn[hidden],.ui-v2 .vote-pending[hidden]{display:none !important;}
   .ui-v2 .vote-pending{display:block;width:100%;box-sizing:border-box;margin:12px 0 14px;padding:11px 14px;min-height:44px;border-radius:12px;border:1px solid var(--sun);background:rgba(242,177,52,.18);color:#fff;font:700 14px 'Work Sans',sans-serif;text-align:left;cursor:pointer;}
+  .ui-v2 .ex-more-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:16px 0 4px;padding:10px 14px;border:1.5px solid #D9DED6;border-radius:12px;background:#F6F7F3;font:700 14.5px 'Work Sans',sans-serif;color:#2B4A33;text-align:left;cursor:pointer;}
+  .ui-v2 .ex-more-btn small{display:block;margin-top:2px;font-weight:500;font-size:12.5px;color:#5E6B60;}
+  .ui-v2 .ex-more{margin-top:10px;}
+  .ui-v2 .phase-goal + .diagram-wrap{margin-top:12px;}
   .ui-v2 .cf-label{margin:18px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B776D;}
   .ui-v2 .cf-label + .card-quick-row{margin-top:0;}
   .ui-v2 .cf-label + .troubleshoot-toggle-btn{margin-top:0;}
@@ -3335,6 +3345,10 @@
   .v3-sheet p{margin:0 0 14px;color:#C9D7C4;font-size:14.5px;line-height:1.45;}
   .v3-sheet button{display:block;width:100%;min-height:48px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;margin-top:8px;cursor:pointer;}
   .v3-sheet-main{background:var(--cone);color:#fff;border:none;}
+  /* v5.224: Hilfe beim ersten Start */
+  .v2-fs-steps{list-style:none;margin:0 0 6px;padding:0;}
+  .v2-fs-steps li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;color:#E6EEE2;font-size:15px;line-height:1.35;}
+  .v2-fs-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#1B2A1F;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;}
   .v3-sheet-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);}
   .ui-v3 #result.v2-running .restored-plan-banner-actions{display:block !important;}
   .ui-v3 #result.v2-running .restored-plan-banner::before,.ui-v3 #result.v2-running .restored-plan-banner::after{display:none !important;}
@@ -3393,6 +3407,9 @@
   .ui-v3 .feedback-toggle-btn{display:flex !important;}
   /* --- Training --- */
   .ui-v3 .tmv2-title{font-weight:800 !important;font-size:30px !important;line-height:1.15 !important;}
+  /* v5.224: lange Übungsnamen im Timer brechen um statt an den Rand zu stoßen */
+  .ui-v2 .tmv2-title{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;}
+  @media (max-width:360px){ .ui-v3 .tmv2-title{font-size:25px !important;} }
   .ui-v3 .tmv2-cat{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:14px 0 2px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:700;font-size:13.5px;}
   .ui-v3 .tmv2-cat .cat-tile{width:24px;height:24px;border-radius:50%;}
   .ui-v3 .tmv2-cat .cat-tile .ic{width:14px;height:14px;}
@@ -3469,7 +3486,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.223</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.224</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3490,12 +3507,13 @@
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
           <li>✏️ Zeiten an einer Stelle anpassen, Übungen auslassen – und eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
-          <li>🧭 Übungsbilder in 3D-Ansicht mit nummerierten Schritten, passend zum Text – Bild antippen zum Vergrößern</li>
+          <li>🧭 Übungsbilder in 3D-Ansicht mit nummerierten Schritten, passend zum Text – Bild antippen zum Vergrößern. Ziel und Bild stehen oben, Tipps und leichter/schwerer unter „Mehr zur Übung“</li>
           <li>🤝 Plan zu zweit abstimmen: Plan teilen, die Mittrainer*in ändert Übungen und schickt ihn zurück – du siehst „Bisher / Vorschlag“ und entscheidest je Übung. Ohne Konto, nur über den Link</li>
           <li>✨ Nach einem Update zeigt ein kleines Fenster einmal, was neu ist</li>
           <li>☑️ Material zum Abhaken: in der Materialübersicht antippen, was schon eingepackt ist</li>
           <li>🎒 Materialübersicht auf einen Blick – direkt im Plankopf unter „Training starten“</li>
-          <li>✕ Neu erstellte Pläne lassen sich mit „Verwerfen“ wieder schließen, deine Eingaben bleiben erhalten</li>
+          <li>✕ Einen neuen Plan, den du nicht brauchst, machst du mit „Schließen“ wieder zu, deine Eingaben bleiben erhalten</li>
+          <li>👋 Beim ersten Öffnen erklärt die App in drei Schritten, wie es geht</li>
           <li>📲 Als App auf dem Home-Bildschirm nutzbar – und mit einem Tipp auf das Wappen oben rechts lässt sich der Link zur App weitergeben</li>
           <li>💾 Pläne speichern &amp; teilen <svg class="whatsapp-icon whatsapp-icon-inline" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M22.7 9.3a9 9 0 0 0-14.2 10.8L7 24l4-1.5a9 9 0 0 0 13.5-11.2zm-6.7 13a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.8 1 1-2.7-.2-.3a7.4 7.4 0 1 1 13.7-4 7.4 7.4 0 0 1-7.6 7.2zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1s-.6.7-.7.9-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.7 4.7 0 0 0 1 2.5 10.6 10.6 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5a3.3 3.3 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.1c.2-.3.2-.6.1-.8s-.2-.2-.4-.3z" fill="#fff"/></svg></li>
         </ul>
@@ -5433,19 +5451,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.223';
+  var APP_VERSION = '5.224';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Neu dabei? Beim ersten Öffnen zeigt die App in drei Schritten, wie es geht
+  // - Übungen kürzer: Ziel und Bild oben, Tipps und leichter/schwerer unter „Mehr zur Übung“; „Schließen“ statt „Verwerfen“
   // - Themen wählen ist klarer: ＋ an jedem Thema, gewählte Themen stehen klein darüber und gehen mit × wieder weg
   // - Klarere Begriffe: „Nicht gespeichert“ statt „Entwurf“, Tipps heißen nach der Altersklasse (z. B. „U8-Tipps“); Hilfetexte besser lesbar
   // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
   // - Kein Thema gewählt? Dann sucht die App passende Themen aus und sagt im Plan, welche
-  // - Übung wechseln: Themen mit Symbol und Farbe, Suche durchsucht alles
-  // - Übung wechseln: jetzt mit Suchfeld und Themen-Auswahl
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -5561,6 +5579,28 @@ var scriptStartTime = Date.now();
   // geladen wurde und deshalb kein Update-Hinweis kam). Nutzt dieselbe Liste wie der Update-Hinweis
   // (USER_CHANGELOG im Seitenquelltext). Neue Nutzer*innen sehen es nicht: ohne bisherige App-Daten
   // wird die Version nur still gemerkt.
+  // v5.224 (UI_V2): Kurze Hilfe beim allerersten Öffnen (neue Nutzer*innen ohne App-Daten, siehe
+  // showWhatsNewOnce). Unten ein Blatt mit drei Schritten; einmal geschlossen, kommt es nicht wieder,
+  // weil die Version dann gemerkt ist. Nicht, wenn die App über einen geteilten Plan geöffnet wurde.
+  function showFirstStartV2(){
+    if(/(^|[#&])(p|plan)=/.test(location.hash || '')){ return; }
+    if(document.getElementById('v2-firststart')){ return; }
+    var ov = document.createElement('div');
+    ov.className = 'v3-sheet-overlay'; ov.id = 'v2-firststart';
+    ov.innerHTML = '<div class="v3-sheet v2-firststart" role="dialog" aria-modal="true" aria-labelledby="v2-firststart-title">' +
+      '<h3 id="v2-firststart-title">So geht\'s – in drei Schritten</h3>' +
+      '<ol class="v2-fs-steps">' +
+      '<li><span class="v2-fs-n">1</span><span><b>Mannschaft einstellen</b>: Altersklasse, Dauer, Kinder</span></li>' +
+      '<li><span class="v2-fs-n">2</span><span><b>Themen antippen</b> – oder die App wählen lassen</span></li>' +
+      '<li><span class="v2-fs-n">3</span><span><b>Plan erstellen</b> und am Platz <b>„Training starten“</b></span></li>' +
+      '</ol><button type="button" class="v3-sheet-main" id="v2-firststart-go">Los geht\'s</button></div>';
+    var close = function(){ if(ov.parentNode){ ov.parentNode.removeChild(ov); } };
+    ov.addEventListener('click', function(e){ if(e.target === ov){ close(); } });
+    document.body.appendChild(ov);
+    var go = document.getElementById('v2-firststart-go');
+    go.addEventListener('click', close);
+    try{ go.focus(); }catch(e){}
+  }
   function showWhatsNewOnce(){
     var key = STORAGE_PREFIX + 'trainingspilot:seenVersion';
     try{
@@ -5574,7 +5614,7 @@ var scriptStartTime = Date.now();
         }
       }
       localStorage.setItem(key, APP_VERSION);
-      if(!seen && !hadData){ return; }
+      if(!seen && !hadData){ if(UI_V2){ showFirstStartV2(); } return; }
     }catch(e){ return; }
     var src = '';
     [].forEach.call(document.scripts, function(sc){ if(!src && sc.textContent.indexOf('USER_CHANGELOG_START') >= 0 && sc.textContent.indexOf('var APP_VERSION') >= 0){ src = sc.textContent; } });
@@ -6597,10 +6637,14 @@ var scriptStartTime = Date.now();
     if(p.isCustomExercise){
       html += '<span class="custom-exercise-badge">👥 Von einem Trainer vorgeschlagen</span>';
     }
-    html += '<p class="phase-section-label phase-section-label-goal">Ziel</p>';
-    // v5.154: Die Ueberschrift "Ziel" steht schon darueber - der Text darf nicht nochmal mit
-    // "Ziel:" beginnen (kam bei JEDER Uebung doppelt vor).
-    html += '<p class="phase-goal">' + escapeHtml(stripGoalPrefix(p.goal)) + '</p>';
+    // v5.224 (UI_V2): Am Platz zählen Ziel, Bild, Aufbau und Ablauf – das Bild steht direkt unter dem Ziel,
+    // „Darauf achten“ und leichter/schwerer liegen hinter „Mehr zur Übung“ (unten).
+    // v5.154: Die Überschrift "Ziel" steht schon darüber - der Text darf nicht nochmal mit "Ziel:" beginnen.
+    var goalHtml = '<p class="phase-section-label phase-section-label-goal">Ziel</p>' +
+      '<p class="phase-goal">' + escapeHtml(stripGoalPrefix(p.goal)) + '</p>';
+    var diagramHtml = '<div class="diagram-wrap' + (String(p.diagramSvg || '').indexOf('class="scene3d"') >= 0 ? ' is-scene' : '') + '">' + p.diagramSvg + '</div>';
+    html += goalHtml;
+    if(UI_V2){ html += diagramHtml; }
     html += '<p class="phase-section-label">Aufbau</p>';
     html += '<p class="phase-dims">📐 ' + escapeHtml(p.dims) + '</p>';
     html += '<p class="phase-materials">🎒 <b>Material:</b> ' + escapeHtml(p.materials) + '</p>';
@@ -6609,7 +6653,7 @@ var scriptStartTime = Date.now();
       html += '<p class="material-warning">⚠️ Im Materialraum nicht bestätigt: ' + escapeHtml(missingMaterials.join(', ')) + ' – bitte vorher prüfen oder Übung anpassen.</p>';
     }
     html += exAufbauHTML(p.detail);
-    html += '<div class="diagram-wrap' + (String(p.diagramSvg || '').indexOf('class="scene3d"') >= 0 ? ' is-scene' : '') + '">' + p.diagramSvg + '</div>';
+    if(!UI_V2){ html += diagramHtml; }
     html += '<p class="phase-section-label">Ablauf</p>';
     html += p.detail ? exAblaufHTML(p.detail) : '<p class="phase-desc">' + escapeHtml(p.desc) + '</p>';
     if(p.steps && p.steps.length){
@@ -6621,6 +6665,7 @@ var scriptStartTime = Date.now();
     // die Sprechblase "Wenn es nicht klappt" (vorher ein eigenes Aufklapp-Feld). Die Blase
     // liegt UEBER dem Inhalt darunter und verschiebt nichts (gleiches Muster wie die
     // Info-Symbole unter den Eingabefeldern, v5.149).
+    var moreStart = html.length;
     html += '<div class="coach-tip-wrap">';
     html += '<p class="coach-tip"><b>' + (p.detail ? 'Darauf achten:' : 'Coaching-Tipp:') + '</b> ' + escapeHtml(p.coachTip) + '<button type="button" class="info-btn tip-lamp-btn" aria-label="Tipps anzeigen, wenn es nicht klappt" aria-expanded="false" aria-controls="tip-bubble-' + p.num + '">💡</button></p>';
     html += '<div class="info-bubble tip-bubble" id="tip-bubble-' + p.num + '" role="note" hidden>';
@@ -6634,6 +6679,12 @@ var scriptStartTime = Date.now();
     html += '</div>';
     html += '</div>'; // schließt .coach-tip-wrap
     html += exVaryHTML(p.detail);
+    if(UI_V2){
+      var moreInner = html.slice(moreStart);
+      html = html.slice(0, moreStart) +
+        '<button type="button" class="ex-more-btn" aria-expanded="false" aria-controls="ex-more-' + p.num + '"><span>Mehr zur Übung<small>Darauf achten · leichter/schwerer</small></span><span class="ex-more-chev" aria-hidden="true">▾</span></button>' +
+        '<div class="ex-more" id="ex-more-' + p.num + '" hidden>' + moreInner + '</div>';
+    }
 
     // Generischer Troubleshooting-Block, textgleich bei jeder Übung (siehe Chat-Abstimmung -
     // keine übungsspezifische Grundlage vorhanden, daher bewusst keine erfundenen fachlichen
@@ -6962,7 +7013,7 @@ var scriptStartTime = Date.now();
   function renderPlanHeadV3(plan, meta, quick, running, visibleCount){
     var html = '<div class="plan-header v2-head v3-head">';
     html += '<div class="v3-topbar" id="v3-topbar">';
-    if(quick){ html += '<button type="button" class="v3-back" id="v3-discard-btn">✕ Verwerfen</button><span class="v3-draft">Nicht gespeichert</span>'; }
+    if(quick){ html += '<button type="button" class="v3-back" id="v3-discard-btn">✕ Schließen</button><span class="v3-draft">Nicht gespeichert</span>'; }
     html += '</div>';
     html += '<p class="kicker">' + escapeHtml(String(meta.altersklasse).replace(/\s*\((.*)\)\s*$/, ' · $1')) + '</p>';
     var title = 'Dein Trainingsplan';
@@ -7379,10 +7430,10 @@ var scriptStartTime = Date.now();
     var ov = document.createElement('div');
     ov.className = 'v3-sheet-overlay'; ov.id = 'v3-discard-sheet';
     ov.innerHTML = '<div class="v3-sheet" role="dialog" aria-modal="true" aria-labelledby="v3-discard-title">' +
-      '<h3 id="v3-discard-title">Plan verwerfen?</h3>' +
-      '<p>Der Plan wird gelöscht. Deine Eingaben (Altersklasse, Kinder, Dauer, Schwerpunkte) bleiben erhalten – du kannst sie ändern und neu erstellen.</p>' +
-      '<button type="button" class="v3-sheet-main" id="v3-discard-yes">Verwerfen</button>' +
-      '<button type="button" class="v3-sheet-ghost" id="v3-discard-no">Abbrechen</button></div>';
+      '<h3 id="v3-discard-title">Plan schließen?</h3>' +
+      '<p>Der Plan wird nicht gespeichert. Deine Eingaben (Altersklasse, Kinder, Dauer, Schwerpunkte) bleiben erhalten – du kannst sie ändern und neu erstellen.</p>' +
+      '<button type="button" class="v3-sheet-main" id="v3-discard-yes">Schließen</button>' +
+      '<button type="button" class="v3-sheet-ghost" id="v3-discard-no">Zurück zum Plan</button></div>';
     var close = function(){ if(ov.parentNode){ ov.parentNode.removeChild(ov); } };
     ov.addEventListener('click', function(e){ if(e.target === ov){ close(); } });
     document.body.appendChild(ov);
@@ -7922,6 +7973,17 @@ var scriptStartTime = Date.now();
   });
   document.querySelectorAll('.chip input[type="checkbox"]').forEach(function(el){
     el.addEventListener('change', saveFormState);
+  });
+  // v5.224: „Mehr zur Übung“ auf- und zuklappen
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.ex-more-btn') : null;
+    if(!b){ return; }
+    var box = document.getElementById(b.getAttribute('aria-controls'));
+    if(!box){ return; }
+    var open = box.hidden;
+    box.hidden = !open;
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var ch = b.querySelector('.ex-more-chev'); if(ch){ ch.textContent = open ? '▴' : '▾'; }
   });
   // v5.223: × an einem gewählten Thema entfernt es
   var chipSelectionEl = document.getElementById('chip-selection');
@@ -10890,6 +10952,7 @@ var scriptStartTime = Date.now();
       v2InstallPrompt = null;
       storageSet('ui-v2:install-hint-dismissed', '1');
       var h = document.getElementById('v2-install-hint');
+      if(h){ h.setAttribute('data-gone', '1'); }
       if(h && h.parentNode){ h.parentNode.removeChild(h); }
       v2Toast('✓ Trainingspilot ist installiert – du findest die App jetzt auf dem Startbildschirm.');
     });
@@ -11015,10 +11078,12 @@ var scriptStartTime = Date.now();
     var KEY = 'ui-v2:install-hint-dismissed';
     Promise.resolve(storageGet(KEY)).then(function(dismissed){
       if(dismissed || document.getElementById('v2-install-hint')){ return; }
-      var panel = document.querySelector('.form-panel');
-      // v5.176: direkt unter „Infos & App einrichten“ statt unter „Plan erstellen“ – sofort sichtbar
-      var row = document.getElementById('v2-info-row') || (panel && panel.querySelector('.submit-row'));
-      if(!row){ return; }
+      // v5.224: nicht mehr oben auf der Startseite (drückte die Eingaben nach unten), sondern unter dem
+      // Kopf des fertigen Plans – erst dann gibt es etwas, das Safari löschen könnte. Der Plan wird immer
+      // wieder neu gezeichnet; ein Beobachter hängt den Hinweis danach wieder an (nicht im laufenden Timer).
+      var res = document.getElementById('result');
+      if(!res){ return; }
+      var gone = false;
       var box = document.createElement('div');
       box.id = 'v2-install-hint'; box.className = 'v2-install-hint'; box.setAttribute('role', 'note');
       box.innerHTML = (plat === 'ios'
@@ -11026,16 +11091,23 @@ var scriptStartTime = Date.now();
         : '<p>📲 Tipp: Trainingspilot als App installieren – startet direkt vom Startbildschirm, ohne Browserleiste. ' +
           (v2InstallPrompt ? '<a href="#" id="v2-install-hint-open" class="v2-install-btn">Installieren</a>' : '<a href="#" id="v2-install-hint-open">Anleitung ›</a>') + '</p>') +
         '<button type="button" id="v2-install-hint-close" aria-label="Hinweis dauerhaft ausblenden">✕</button>';
-      row.parentNode.insertBefore(box, row.nextSibling);
-      document.getElementById('v2-install-hint-open').addEventListener('click', function(ev){
+      var place = function(){
+        if(gone || box.getAttribute('data-gone')){ return; }
+        var head = res.querySelector('.v2-head');
+        if(!head || res.querySelector('.tmv2')){ if(box.parentNode){ box.parentNode.removeChild(box); } return; }
+        if(box.previousElementSibling !== head){ head.parentNode.insertBefore(box, head.nextSibling); }
+      };
+      place();
+      if(window.MutationObserver){ new MutationObserver(place).observe(res, { childList: true, subtree: true }); }
+      box.querySelector('#v2-install-hint-open').addEventListener('click', function(ev){
         ev.preventDefault();
         v2StartInstall(function(){
           var b = document.getElementById('v2-install-hint-open');
           if(b){ b.textContent = 'Anleitung ›'; b.classList.remove('v2-install-btn'); }
         });
       });
-      document.getElementById('v2-install-hint-close').addEventListener('click', function(){
-        storageSet(KEY, '1');
+      box.querySelector('#v2-install-hint-close').addEventListener('click', function(){
+        storageSet(KEY, '1'); gone = true;
         if(box.parentNode){ box.parentNode.removeChild(box); }
       });
     }).catch(function(){});
