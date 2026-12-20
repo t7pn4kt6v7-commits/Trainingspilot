@@ -70,7 +70,7 @@
    "status": "offen",
    "notiz": "Seit v5.213/5.216 (Bolzplatz | Halle unter „Dauer und Ort“) noch nicht im Video; passt in Kapitel 3, Szene c4."
   },
-  "zeiten an einer stelle": {
+  "dauer wechseln und auslassen": {
    "szenen": [
     "c7",
     "c8"
@@ -260,7 +260,7 @@
     ".v2-skip-btn"
    ],
    "funktionen": [
-    "zeiten an einer stelle"
+    "dauer wechseln und auslassen"
    ],
    "caption": "Übung wechseln oder auslassen",
    "saetze": [
@@ -290,7 +290,7 @@
    "caption": "Material, Zeiten, Speichern",
    "saetze": [
     "Unter „Material“ setzt du Häkchen, damit nichts fehlt.",
-    "Über „Zeiten anpassen“ stellst du die Dauer der Übungen ein.",
+    "Oben in jeder Übung stellst du die Dauer ein oder lässt sie aus.",
     "Und mit „Speichern“ legst du den Plan für das nächste Mal ab."
    ]
   },
