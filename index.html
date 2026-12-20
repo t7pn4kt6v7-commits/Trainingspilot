@@ -39,6 +39,8 @@
   Changelog (letzte Versionen):
   v5.224 - Übungskarte (UI_V2): Bild direkt unter dem Ziel, „Darauf achten“ und leichter/schwerer hinter „Mehr
          zur Übung“ (ex-more-btn)
+         Plan-Kopf: „Verwerfen“ heißt jetzt „Schließen“ (Rückfrage „Plan schließen?“). Timer: lange Übungsnamen
+         brechen um (overflow-wrap, Silbentrennung, auf ≤360 px 25 px Schrift).
   v5.223 - Themen auf dem Handy wieder als Walze (THEMEN_WALZE = true): die offene Liste war dem Nutzer zu groß
   v5.222 - Materialliste: einheitliche Namen (MATERIAL_CANON), Einzahl/Mehrzahl zusammengeführt, Zweckangaben
          entfernt, „a/b Leibchensätze“ wird mitgezählt
@@ -3399,6 +3401,9 @@
   .ui-v3 .feedback-toggle-btn{display:flex !important;}
   /* --- Training --- */
   .ui-v3 .tmv2-title{font-weight:800 !important;font-size:30px !important;line-height:1.15 !important;}
+  /* v5.224: lange Übungsnamen im Timer brechen um statt an den Rand zu stoßen */
+  .ui-v2 .tmv2-title{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;}
+  @media (max-width:360px){ .ui-v3 .tmv2-title{font-size:25px !important;} }
   .ui-v3 .tmv2-cat{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:14px 0 2px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:700;font-size:13.5px;}
   .ui-v3 .tmv2-cat .cat-tile{width:24px;height:24px;border-radius:50%;}
   .ui-v3 .tmv2-cat .cat-tile .ic{width:14px;height:14px;}
@@ -3501,7 +3506,7 @@
           <li>✨ Nach einem Update zeigt ein kleines Fenster einmal, was neu ist</li>
           <li>☑️ Material zum Abhaken: in der Materialübersicht antippen, was schon eingepackt ist</li>
           <li>🎒 Materialübersicht auf einen Blick – direkt im Plankopf unter „Training starten“</li>
-          <li>✕ Neu erstellte Pläne lassen sich mit „Verwerfen“ wieder schließen, deine Eingaben bleiben erhalten</li>
+          <li>✕ Einen neuen Plan, den du nicht brauchst, machst du mit „Schließen“ wieder zu, deine Eingaben bleiben erhalten</li>
           <li>📲 Als App auf dem Home-Bildschirm nutzbar – und mit einem Tipp auf das Wappen oben rechts lässt sich der Link zur App weitergeben</li>
           <li>💾 Pläne speichern &amp; teilen <svg class="whatsapp-icon whatsapp-icon-inline" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M22.7 9.3a9 9 0 0 0-14.2 10.8L7 24l4-1.5a9 9 0 0 0 13.5-11.2zm-6.7 13a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.8 1 1-2.7-.2-.3a7.4 7.4 0 1 1 13.7-4 7.4 7.4 0 0 1-7.6 7.2zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1s-.6.7-.7.9-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.7 4.7 0 0 0 1 2.5 10.6 10.6 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5a3.3 3.3 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.1c.2-.3.2-.6.1-.8s-.2-.2-.4-.3z" fill="#fff"/></svg></li>
         </ul>
@@ -5446,7 +5451,7 @@ var scriptStartTime = Date.now();
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
-  // - Übungen kürzer: Ziel und Bild oben, Tipps und leichter/schwerer unter „Mehr zur Übung“
+  // - Übungen kürzer: Ziel und Bild oben, Tipps und leichter/schwerer unter „Mehr zur Übung“; „Schließen“ statt „Verwerfen“
   // - Themen wählen ist klarer: ＋ an jedem Thema, gewählte Themen stehen klein darüber und gehen mit × wieder weg
   // - Klarere Begriffe: „Nicht gespeichert“ statt „Entwurf“, Tipps heißen nach der Altersklasse (z. B. „U8-Tipps“); Hilfetexte besser lesbar
   // - Materialliste übersichtlicher: Gleiches steht nur noch einmal drin, ohne lange Zusätze
@@ -6979,7 +6984,7 @@ var scriptStartTime = Date.now();
   function renderPlanHeadV3(plan, meta, quick, running, visibleCount){
     var html = '<div class="plan-header v2-head v3-head">';
     html += '<div class="v3-topbar" id="v3-topbar">';
-    if(quick){ html += '<button type="button" class="v3-back" id="v3-discard-btn">✕ Verwerfen</button><span class="v3-draft">Nicht gespeichert</span>'; }
+    if(quick){ html += '<button type="button" class="v3-back" id="v3-discard-btn">✕ Schließen</button><span class="v3-draft">Nicht gespeichert</span>'; }
     html += '</div>';
     html += '<p class="kicker">' + escapeHtml(String(meta.altersklasse).replace(/\s*\((.*)\)\s*$/, ' · $1')) + '</p>';
     var title = 'Dein Trainingsplan';
@@ -7396,10 +7401,10 @@ var scriptStartTime = Date.now();
     var ov = document.createElement('div');
     ov.className = 'v3-sheet-overlay'; ov.id = 'v3-discard-sheet';
     ov.innerHTML = '<div class="v3-sheet" role="dialog" aria-modal="true" aria-labelledby="v3-discard-title">' +
-      '<h3 id="v3-discard-title">Plan verwerfen?</h3>' +
-      '<p>Der Plan wird gelöscht. Deine Eingaben (Altersklasse, Kinder, Dauer, Schwerpunkte) bleiben erhalten – du kannst sie ändern und neu erstellen.</p>' +
-      '<button type="button" class="v3-sheet-main" id="v3-discard-yes">Verwerfen</button>' +
-      '<button type="button" class="v3-sheet-ghost" id="v3-discard-no">Abbrechen</button></div>';
+      '<h3 id="v3-discard-title">Plan schließen?</h3>' +
+      '<p>Der Plan wird nicht gespeichert. Deine Eingaben (Altersklasse, Kinder, Dauer, Schwerpunkte) bleiben erhalten – du kannst sie ändern und neu erstellen.</p>' +
+      '<button type="button" class="v3-sheet-main" id="v3-discard-yes">Schließen</button>' +
+      '<button type="button" class="v3-sheet-ghost" id="v3-discard-no">Zurück zum Plan</button></div>';
     var close = function(){ if(ov.parentNode){ ov.parentNode.removeChild(ov); } };
     ov.addEventListener('click', function(e){ if(e.target === ov){ close(); } });
     document.body.appendChild(ov);
