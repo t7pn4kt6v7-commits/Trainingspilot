@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.228 · TSV Wetschen</title>
+<title>Trainingspilot v5.229 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.228 (Stand: siehe Chat-Verlauf)
+  Version: 5.229 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.229 - Übungskarte (UI_V2): Pfeil unter der Minutenzahl zeigt Auf-/Zuklappen, geöffnet „Zuklappen“; am Ende
+         der Übung Knopf „Übung zuklappen“; „Mehr zur Übung“ mit demselben Pfeil
   v5.228 - Übungskarte (UI_V2): Dauer (−/+ in 5-Min.-Schritten), Wechseln und Auslassen oben in der geöffneten
          Übung (.ex-ctl) mit „Plan gesamt“. Entfernt: „Übung ändern“ am Kartenende, Fenster „Zeiten anpassen“
          (Knopf unter der Liste) und Wischen zum Auslassen.
@@ -3081,6 +3083,16 @@
   .ui-v2 .vote-send-btn[hidden],.ui-v2 .vote-pending[hidden]{display:none !important;}
   .ui-v2 .vote-pending{display:block;width:100%;box-sizing:border-box;margin:12px 0 14px;padding:11px 14px;min-height:44px;border-radius:12px;border:1px solid var(--sun);background:rgba(242,177,52,.18);color:#fff;font:700 14px 'Work Sans',sans-serif;text-align:left;cursor:pointer;}
   .ui-v2 .ex-more-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:16px 0 4px;padding:10px 14px;border:1.5px solid #D9DED6;border-radius:12px;background:#F6F7F3;font:700 14.5px 'Work Sans',sans-serif;color:#2B4A33;text-align:left;cursor:pointer;}
+  /* v5.229: Auf-/Zuklappen erkennbar */
+  .ui-v2 .v2-sum-side{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .ui-v2 .v2-sum-chev{display:flex;align-items:center;gap:3px;color:#5D6B60;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;}
+  .ui-v2 .v2-sum-chev > span{display:none;}
+  .ui-v2 .phase.v2-open .v2-sum-chev > span{display:inline;}
+  .ui-v2 .v2-chev{flex:none;transition:transform .2s;}
+  .ui-v2 .phase.v2-open .v2-sum-chev .v2-chev,.ui-v2 .ex-more-btn[aria-expanded="true"] .v2-chev,.ui-v2 .v2-zu-btn .v2-chev{transform:rotate(180deg);}
+  .ui-v2 .ex-more-chev{display:flex;color:#2E5339;}
+  .ui-v2 .v2-zu-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin:12px 0 0;padding:8px;border:0;background:none;color:#2E5339;font:700 15px 'Work Sans',sans-serif;cursor:pointer;}
+  .ui-v2 .phase[class*="phase-session-"] .v2-zu-btn,.ui-v2 .phase[class*="phase-session-"] .v2-sum-chev{display:none;}
   .ui-v2 .ex-more-btn small{display:block;margin-top:2px;font-weight:500;font-size:12.5px;color:#5E6B60;}
   .ui-v2 .ex-more{margin-top:10px;}
   .ui-v2 .phase-goal + .diagram-wrap{margin-top:12px;}
@@ -3549,7 +3561,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.228</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.229</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3569,7 +3581,7 @@
           <li>🎯 Themen mit ＋ wählen und mit × wieder entfernen – oder keins wählen, dann sucht die App ein passendes Thema aus und sagt im Plan, welches. Je Thema eine Übung, dazu Aufwärmen und Abschlussspiel</li>
           <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
-          <li>✏️ Dauer, Wechseln und Auslassen stehen oben in jeder geöffneten Übung, mit der Gesamtzeit des Plans – eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
+          <li>✏️ Übung antippen zum Auf- und Zuklappen (Pfeil). Dauer, Wechseln und Auslassen stehen oben in jeder geöffneten Übung, mit der Gesamtzeit des Plans – eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
           <li>🧭 Übungsbilder in 3D-Ansicht mit nummerierten Schritten, passend zum Text – Bild antippen zum Vergrößern. Ziel und Bild stehen oben, Tipps und leichter/schwerer unter „Mehr zur Übung“</li>
           <li>🤝 Plan zu zweit abstimmen in drei Schritten (Du planst · Co-Trainer*in prüft · Beide speichern): Plan schicken, die Co-Trainer*in ändert Übungen und schickt ihn zurück – du siehst „Bisher / Vorschlag“ und entscheidest je Übung. Ohne Konto, nur über den Link</li>
           <li>✨ Nach einem Update zeigt ein kleines Fenster einmal, was neu ist</li>
@@ -5517,19 +5529,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.228';
+  var APP_VERSION = '5.229';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Übungen zeigen jetzt mit einem Pfeil, wie man sie auf- und wieder zuklappt – auch unten am Ende der Übung.
   // - Dauer, Wechseln und Auslassen stehen jetzt oben in jeder geöffneten Übung – mit der Gesamtzeit des Plans
   // - Eine Übung weniger: Ohne oder mit einem Thema hat der Plan jetzt 5 statt 6 Punkte, mit mehr Zeit je Übung
   // - Plan gemeinsam abstimmen: Nach dem Speichern zeigt die App in drei Schritten, wie du den Plan an deine Co-Trainer*in schickst und ihr euch einigt
   // - Neu dabei? Beim ersten Öffnen zeigt die App in drei Schritten, wie es geht
   // - Übungen kürzer: Ziel und Bild oben, Tipps und leichter/schwerer unter „Mehr zur Übung“; „Schließen“ statt „Verwerfen“
-  // - Themen wählen ist klarer: ＋ an jedem Thema, gewählte Themen stehen klein darüber und gehen mit × wieder weg
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6726,10 +6738,13 @@ var scriptStartTime = Date.now();
       '<span class="v2-sum-num">' + p.num + '</span>' +
       '<span class="v2-sum-main">' + (UI_V3 ? '<span class="v2-sum-cat">' + escapeHtml(v3CatLabel(v3k)) + '</span>' : '') + '<span class="v2-sum-title">' + escapeHtml(p.title) + (p.isNewExercise ? ' 🆕' : '') + '</span>' +
       '<span class="v2-sum-sub">' + escapeHtml(sub) + '</span></span>' +
-      '<span class="v2-sum-dur">' + (isHidden ? 'aus' : p.duration + ' Min.') + '</span>' +
+      '<span class="v2-sum-side"><span class="v2-sum-dur">' + (isHidden ? 'aus' : p.duration + ' Min.') + '</span>' +
+      '<span class="v2-sum-chev" aria-hidden="true"><span>Zuklappen</span>' + V2_CHEV_SVG + '</span></span>' +
       '</button></div>';
   }
 
+  // v5.229: Pfeil zeigt, dass die Übung auf- und zuklappt (Kopf, Ende der Übung, „Mehr zur Übung“)
+  var V2_CHEV_SVG = '<svg class="v2-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
   function renderPhaseHTML(p, tier, gesperrt){
     gesperrt = gesperrt || [];
     var html = UI_V2 ? renderV2SummaryHTML(p, false) : '';
@@ -6797,7 +6812,7 @@ var scriptStartTime = Date.now();
     if(UI_V2){
       var moreInner = html.slice(moreStart);
       html = html.slice(0, moreStart) +
-        '<button type="button" class="ex-more-btn" aria-expanded="false" aria-controls="ex-more-' + p.num + '"><span>Mehr zur Übung<small>Darauf achten · leichter/schwerer</small></span><span class="ex-more-chev" aria-hidden="true">▾</span></button>' +
+        '<button type="button" class="ex-more-btn" aria-expanded="false" aria-controls="ex-more-' + p.num + '"><span>Mehr zur Übung<small>Darauf achten · leichter/schwerer</small></span><span class="ex-more-chev" aria-hidden="true">' + V2_CHEV_SVG + '</span></button>' +
         '<div class="ex-more" id="ex-more-' + p.num + '" hidden>' + moreInner + '</div>';
     }
 
@@ -6910,6 +6925,7 @@ var scriptStartTime = Date.now();
     }
     html += '</div>'; // schließt #feedback-panel
     }
+    if(UI_V2){ html += '<button type="button" class="v2-zu-btn">' + V2_CHEV_SVG + 'Übung zuklappen</button>'; }
     html += '</div>'; // schließt .phase-body
     return html;
   }
@@ -7442,6 +7458,12 @@ var scriptStartTime = Date.now();
           var c = skip.closest('.phase');
           var hb = c && c.querySelector('.phase-hide-btn');
           if(hb && !hb.disabled){ hb.click(); }
+          return;
+        }
+        var zu = ev.target.closest && ev.target.closest('.v2-zu-btn');
+        if(zu){
+          var zc = zu.closest('.phase');
+          if(zc){ zc.classList.remove('v2-open'); var zs = zc.querySelector('.v2-sum'); if(zs){ zs.setAttribute('aria-expanded', 'false'); } zc.scrollIntoView({ block: 'nearest' }); }
           return;
         }
         var act = ev.target.closest && ev.target.closest('.v2-swipe-act');
@@ -8112,7 +8134,6 @@ var scriptStartTime = Date.now();
     var open = box.hidden;
     box.hidden = !open;
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    var ch = b.querySelector('.ex-more-chev'); if(ch){ ch.textContent = open ? '▴' : '▾'; }
   });
   // v5.228: Dauer oben in der geöffneten Übung (5-Minuten-Schritte wie zuvor im Fenster „Zeiten anpassen“)
   document.addEventListener('click', function(e){
