@@ -8,11 +8,11 @@
         "title": "Finte-Parcours",
         "goal": "Ziel: Enge Ballführung, Richtungswechsel, einfache Finten",
         "coachTip": "Tempo vor Perfektion – erst wenn der Ablauf sitzt, auf saubere Ausführung achten.",
-        "materials": "{k} Bälle · 6 Hütchen",
+        "materials": "{k} Bälle · {ceil(k/8)*8} Hütchen",
         "dims": "{fieldDims(14, 0.6, k)}",
         "diagram": {
           "scene": {
-            "w": 16,
+            "w": 13,
             "l": 7,
             "noField": true,
             "margin": 1.6,
@@ -58,16 +58,6 @@
                 "y": 5.5
               },
               {
-                "t": "cone",
-                "x": 15,
-                "y": 1.5
-              },
-              {
-                "t": "cone",
-                "x": 15,
-                "y": 2.5
-              },
-              {
                 "t": "p",
                 "x": 0.4,
                 "y": 2,
@@ -76,7 +66,7 @@
               },
               {
                 "t": "ball",
-                "x": 1.0,
+                "x": 1,
                 "y": 1.75
               },
               {
@@ -123,13 +113,25 @@
                   8.6,
                   2.2
                 ]
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  9.4,
+                  2.2
+                ],
+                "to": [
+                  11.6,
+                  4.8
+                ]
               }
             ],
             "caption": "Hütchentore (ca. 1 m) im Zickzack"
           }
         },
         "aufbau": [
-          "4–5 Hütchentore (je ca. 1 m breit) im Zickzack hintereinander.",
+          "Ein Parcours besteht aus 4 Hütchentoren (je ca. 1 m breit) im Zickzack hintereinander.",
+          "Ab 9 Kindern mehrere Parcours nebeneinander aufbauen, damit niemand lange wartet.",
           "Die Kinder stellen sich mit Ball am Start an."
         ],
         "ablauf": [
@@ -148,7 +150,7 @@
         "title": "Doppelkontakt-Slalom",
         "goal": "Ziel: Enge Ballführung unter Zeitdruck festigen",
         "coachTip": "Erst ohne Zeitdruck einüben, dann stoppen – sauberer Doppelkontakt geht vor Schnelligkeit.",
-        "materials": "{k} Bälle · 6 Hütchen · 1 Stoppuhr",
+        "materials": "{k} Bälle · {ceil(k/8)*6} Hütchen · 1 Stoppuhr",
         "dims": "{fieldDims(14, 0.6, k)}",
         "diagram": {
           "scene": {
@@ -247,12 +249,13 @@
           }
         },
         "aufbau": [
-          "5–6 Hütchen im Slalom mit ca. 2 m Abstand.",
+          "Ein Slalom besteht aus 6 Hütchen mit ca. 2 m Abstand.",
+          "Ab 9 Kindern mehrere Slaloms nebeneinander aufbauen, damit niemand lange wartet.",
           "Die Kinder stellen sich mit Ball am Start an."
         ],
         "ablauf": [
           "<b>A</b> dribbelt zum ersten Hütchen und berührt den Ball dort zweimal kurz hintereinander („Doppelkontakt“).",
-          "So weiter durch den ganzen Slalom. Trainer*in stoppt die Zeit."
+          "So weiter durch den ganzen Slalom. Trainer*in gibt das Startzeichen und stoppt die Zeit."
         ],
         "regeln": [
           "Zeit mit dem letzten eigenen Versuch vergleichen."
@@ -2182,7 +2185,7 @@
         "title": "Zahlenfußball",
         "goal": "Ziel: Ballannahme nach langem Zuspiel direkt ins 1-gegen-1 verbinden",
         "coachTip": "Auf einen sauberen ersten Kontakt aus der Luft achten, bevor das Laufduell beginnt.",
-        "materials": "{max(1,ceil(k/8))} Tore mit Netz · {max(1,ceil(k/8))} Bälle · {max(1,ceil(k/8))*2} Leibchen",
+        "materials": "2 Tore mit Netz · 4 Bälle · {ceil(k/2)} Leibchen",
         "dims": "{fieldDims(20, 0.5, k)} (doppelter Strafraum)",
         "diagram": {
           "scene": {
@@ -2364,7 +2367,7 @@
         },
         "aufbau": [
           "Feld mit zwei Toren und Torhüter*innen (ca. doppelter Strafraum).",
-          "Zwei Teams mit je 4 Kindern, jedes Team nummeriert sich von 1 bis 4."
+          "Zwei gleich große Teams, jedes Team nummeriert sich durch (im Bild von 1 bis 4)."
         ],
         "ablauf": [
           "Ein Kind von Blau spielt den Ball hoch ins Feld und ruft eine Nummer, z. B. „Drei!“.",
@@ -2372,10 +2375,11 @@
           "Abschluss aufs Tor."
         ],
         "regeln": [
-          "Danach eröffnet das andere Team."
+          "Danach eröffnet das andere Team.",
+          "Ab 10 Kindern immer zwei Nummern rufen und 2 gegen 2 spielen, damit niemand lange wartet."
         ],
         "leichter": "Flaches statt hohes Zuspiel.",
-        "schwerer": "Zwei Nummern rufen: 2 gegen 2."
+        "schwerer": "Der Abschluss muss innerhalb von 8 Sekunden fallen."
       },
       {
         "id": "abdraengen-zur-seitenlinie",
@@ -3840,7 +3844,7 @@
               },
               {
                 "t": "ball",
-                "x": 3.0,
+                "x": 3,
                 "y": 1.05
               },
               {
@@ -3864,7 +3868,7 @@
               },
               {
                 "t": "ball",
-                "x": 3.0,
+                "x": 3,
                 "y": 6.55
               }
             ],
@@ -4361,12 +4365,12 @@
               {
                 "t": "cone",
                 "x": 3,
-                "y": 1.0
+                "y": 1
               },
               {
                 "t": "cone",
                 "x": 3,
-                "y": 3.0
+                "y": 3
               },
               {
                 "t": "p",

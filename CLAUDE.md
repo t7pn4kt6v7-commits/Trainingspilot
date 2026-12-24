@@ -41,6 +41,13 @@
   `NODE_PATH=$(npm root -g) node tools/mobilpruefung.mjs` (Bericht und Fotos je Gerät und Ansicht).
   Dieselbe Prüfung läuft bei jedem Pull Request als GitHub Action „Mobil-Prüfung“ (Fotos als Download).
 
+## Gespeicherte Pläne, Abschlussspiel, Zeiten (seit v5.230)
+- **Speichern:** höchstens `SAVED_PLANS_MAX` (10) Pläne; `trimSavedPlans` entfernt nur vergangene Trainings, nie kommende, laufende oder gerade gespeicherte.
+- **Abschlussspiel:** Das Format `adapted` ist kein offizielles Format, es wird immer aus der Kinderzahl neu gebildet (`selectGameFormatForAttendance`).
+  „Anpassen“ rechnet es mit; ein von Hand gewähltes Format bleibt, solange genug Kinder da sind.
+- **Eigene Zeiten:** Jede Stelle, die eine Dauer von Hand ändert, ruft `markManualDuration` auf, sonst verteilt `recomputeVisibleDurations` sie neu.
+- Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
+
 ## Sicherheit
 - **Fremde Eingaben:** Alles aus einem geteilten Link (`#p=…`, `#plan=…`) läuft durch `sanitizeSkeleton` (Zahlen begrenzt, Texte ohne
   HTML-Zeichen, Muster für Datum/Kennung, Stufe aus fester Liste), bevor es angezeigt wird. Neue Felder im Link dort aufnehmen.

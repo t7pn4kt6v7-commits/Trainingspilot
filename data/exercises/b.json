@@ -298,22 +298,22 @@
               {
                 "t": "cone",
                 "x": 15,
-                "y": 2.0
+                "y": 2
               },
               {
                 "t": "cone",
                 "x": 15,
-                "y": 4.0
+                "y": 4
               },
               {
                 "t": "cone",
                 "x": 15,
-                "y": 8.0
+                "y": 8
               },
               {
                 "t": "cone",
                 "x": 15,
-                "y": 10.0
+                "y": 10
               },
               {
                 "t": "p",
@@ -2710,7 +2710,7 @@
         "title": "Zweikampf im Pressing-Kontext",
         "goal": "Ziel: Zweikampfverhalten als Teil eines koordinierten Anlaufens erleben",
         "coachTip": "Betonen, dass der Zweikampf nur der letzte Baustein ist – das gemeinsame Zustellen davor entscheidet oft schon.",
-        "materials": "{(parallelFields(k,6))} Bälle · {(parallelFields(k,6))*2} Tore mit Netz · {ceil(k/6)} Leibchensätze",
+        "materials": "{(parallelFields(k,6))} Bälle · {(parallelFields(k,6))*2} Minitore · {ceil(k/6)} Leibchensätze",
         "dims": "{fieldLabel(parallelFields(k,6))} à ca. 18 × 14 m",
         "diagram": {
           "scene": {
@@ -3510,13 +3510,13 @@
               {
                 "t": "cone",
                 "x": 40,
-                "y": 15.0,
+                "y": 15,
                 "color": "#2F7FC1"
               },
               {
                 "t": "cone",
                 "x": 40,
-                "y": 19.0,
+                "y": 19,
                 "color": "#2F7FC1"
               },
               {
@@ -4279,25 +4279,25 @@
             "items": [
               {
                 "t": "cone",
-                "x": 3.0,
+                "x": 3,
                 "y": 2,
                 "color": "#2F7FC1"
               },
               {
                 "t": "cone",
-                "x": 5.0,
+                "x": 5,
                 "y": 2,
                 "color": "#2F7FC1"
               },
               {
                 "t": "cone",
-                "x": 3.0,
+                "x": 3,
                 "y": 13,
                 "color": "#D0453A"
               },
               {
                 "t": "cone",
-                "x": 5.0,
+                "x": 5,
                 "y": 13,
                 "color": "#D0453A"
               },
