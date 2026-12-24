@@ -6714,6 +6714,968 @@
         ],
         "leichter": "Gehen statt sprinten.",
         "schwerer": "Richtung jede Runde wechseln."
+      },
+      {
+        "id": "in-vier-stufen-auf-touren",
+        "halle": true,
+        "title": "In vier Stufen auf Touren",
+        "goal": "Ziel: Vollständiges Aufwärmen zu zweit mit Ball – Puls hoch, Muskeln aktivieren, beweglich machen, antreiben",
+        "coachTip": "Die Reihenfolge ist wichtiger als die einzelne Übung: Erst wenn alle leicht schwitzen, folgen die Sprints – und die dann wirklich mit vollem Tempo.",
+        "materials": "{max(1, floor(k/2))} {max(1, floor(k/2)) === 1 ? 'Ball' : 'Bälle'} · 4 Hütchen",
+        "dims": "ca. 20 × {max(10, 2 * ceil(k/2))} m",
+        "diagram": {
+          "scene": {
+            "w": 20,
+            "l": 14,
+            "noField": true,
+            "objScale": 1.45,
+            "margin": 1,
+            "lines": [
+              {
+                "x1": 0,
+                "y1": 0,
+                "x2": 0,
+                "y2": 14,
+                "color": "#FFE29A"
+              },
+              {
+                "x1": 20,
+                "y1": 0,
+                "x2": 20,
+                "y2": 14,
+                "color": "#FFE29A"
+              }
+            ],
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 8.4,
+                "y": 12.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 9.1,
+                "y": 12.1
+              },
+              {
+                "t": "p",
+                "x": 11.4,
+                "y": 13.1,
+                "team": "r",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 2.6,
+                "y": 8.9,
+                "team": "b",
+                "label": "A",
+                "step": 2
+              },
+              {
+                "t": "p",
+                "x": 6.8,
+                "y": 8.9,
+                "team": "r",
+                "label": "B"
+              },
+              {
+                "t": "ball",
+                "x": 6.1,
+                "y": 8.6
+              },
+              {
+                "t": "p",
+                "x": 9,
+                "y": 5,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 11.8,
+                "y": 5.2,
+                "team": "r",
+                "label": "B"
+              },
+              {
+                "t": "ball",
+                "x": 0.5,
+                "y": 5
+              },
+              {
+                "t": "p",
+                "x": 2,
+                "y": 1,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 2.7,
+                "y": 0.7
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 1.6,
+                "team": "r",
+                "label": "B"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  12.2,
+                  12.7
+                ],
+                "to": [
+                  19,
+                  12.7
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  5.8,
+                  9.3
+                ],
+                "to": [
+                  3.3,
+                  9.3
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  12.6,
+                  4.9
+                ],
+                "to": [
+                  18.7,
+                  4.9
+                ],
+                "step": 3
+              },
+              {
+                "t": "pass",
+                "from": [
+                  3.2,
+                  0.4
+                ],
+                "to": [
+                  17.8,
+                  0.4
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  5.8,
+                  1.7
+                ],
+                "to": [
+                  17.4,
+                  1.7
+                ],
+                "step": 4
+              }
+            ],
+            "caption": "Vier Stufen nacheinander · alle Paare gleichzeitig"
+          }
+        },
+        "sources": [
+          "https://www.frontiersin.org/articles/10.3389/fphys.2025.1612611/full",
+          "https://bmcsportsscimedrehabil.biomedcentral.com/articles/10.1186/s13102-017-0083-z/tables/1"
+        ],
+        "added": "2026-12-24",
+        "aufbau": [
+          "Zwei Linien mit je zwei Hütchen markieren.",
+          "Zu zweit mit einem Ball nebeneinander aufstellen, jedes Paar hat seine eigene Bahn.",
+          "Bei ungerader Zahl bildet ihr eine Dreiergruppe. In der Halle bleibt genug Auslauf bis zur Wand."
+        ],
+        "ablauf": [
+          "Puls hoch: <b>A</b> und <b>B</b> traben hin und her und passen sich dabei den Ball zu, 3 Minuten.",
+          "Aktivieren: <b>B</b> wirft den Ball zu, <b>A</b> steht auf einem Bein und spielt mit der Innenseite zurück, sechsmal je Bein. Danach Rollen tauschen.",
+          "Beweglich machen: Beide gehen mit tiefen Ausfallschritten zur anderen Linie und drehen den Oberkörper zum vorderen Bein. Zurück geht es mit Hüftkreisen.",
+          "Antreiben: <b>A</b> spielt den Ball flach nach vorn, <b>B</b> sprintet hinterher und stoppt ihn vor der Linie."
+        ],
+        "regeln": [
+          "Die Stufen 2 und 3 dauern je etwa 3 Minuten. In Stufe 2 macht ihr nach jedem Rollentausch zusammen zehn Kniebeugen, in Stufe 3 liegt der Ball an der Linie.",
+          "In Stufe 4 macht jede*r vier Sprints und geht dazwischen locker zurück.",
+          "Kleiner Wettbewerb: Jeder Ball, der noch vor der Linie gestoppt wird, bringt dem Paar 1 Punkt."
+        ],
+        "leichter": "Die Sprints nur mit drei Viertel Tempo laufen.",
+        "schwerer": "B startet mit dem Rücken zum Ball und dreht sich erst beim Pass um."
+      },
+      {
+        "id": "kombination-ueber-die-dritte-person",
+        "halle": true,
+        "title": "Kombination über die dritte Person",
+        "goal": "Ziel: Aufwärmen mit scharfen Flachpässen, Klatschenlassen und dem Spiel über die dritte Person",
+        "coachTip": "Die dritte Person muss sich schon bewegen, während der erste Pass noch rollt. Wer erst auf den Klatschball wartet, kommt zu spät.",
+        "materials": "{max(1, min(ceil(k/6), floor(k/4)))} {max(1, min(ceil(k/6), floor(k/4))) === 1 ? 'Ball' : 'Bälle'} · {4 * max(1, min(ceil(k/6), floor(k/4)))} Hütchen",
+        "dims": "{fieldLabel(max(1, min(ceil(k/6), floor(k/4))))} à ca. 20 × 10 m",
+        "diagram": {
+          "scene": {
+            "w": 20,
+            "l": 10,
+            "noField": true,
+            "objScale": 1.7,
+            "margin": 1,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0.6,
+                "y": 4.6
+              },
+              {
+                "t": "cone",
+                "x": 19.4,
+                "y": 4.6
+              },
+              {
+                "t": "cone",
+                "x": 8.4,
+                "y": 2.8
+              },
+              {
+                "t": "cone",
+                "x": 11.6,
+                "y": 7.2
+              },
+              {
+                "t": "p",
+                "x": 1,
+                "y": 5.1,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 1.8,
+                "y": 4.7
+              },
+              {
+                "t": "p",
+                "x": -0.4,
+                "y": 6.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 3.3,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 12,
+                "y": 7.7,
+                "team": "b",
+                "label": "C"
+              },
+              {
+                "t": "p",
+                "x": 19,
+                "y": 5.1,
+                "team": "b",
+                "label": "D"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  2.2,
+                  4.5
+                ],
+                "to": [
+                  7.2,
+                  3.1
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  8.8,
+                  3.5
+                ],
+                "to": [
+                  11.4,
+                  6.9
+                ],
+                "step": 2,
+                "at": 0.55
+              },
+              {
+                "t": "pass",
+                "from": [
+                  12.6,
+                  7.3
+                ],
+                "to": [
+                  18.3,
+                  5.4
+                ],
+                "step": 3
+              },
+              {
+                "t": "run",
+                "from": [
+                  1.4,
+                  3.6
+                ],
+                "to": [
+                  18.6,
+                  3.4
+                ],
+                "step": 4,
+                "bend": -3,
+                "at": 0.6
+              }
+            ],
+            "caption": "Hin über B und C zu D · zurück über C und B zu A"
+          }
+        },
+        "sources": [
+          "https://dfb.de/fileadmin/_dfbdam/78614-371-ue20-te.pdf"
+        ],
+        "added": "2026-12-24",
+        "aufbau": [
+          "Je Gruppe zwei Endhütchen und dazwischen zwei Mittelhütchen aufstellen.",
+          "Gruppen zu viert bis sechst: <b>A</b> und <b>D</b> stehen an den Enden, <b>B</b> und <b>C</b> in der Mitte, alle anderen bei <b>A</b>.",
+          "Bei <b>A</b> liegt ein Ball."
+        ],
+        "ablauf": [
+          "<b>A</b> passt flach zu <b>B</b>.",
+          "<b>B</b> lässt den Ball zu <b>C</b> klatschen.",
+          "<b>C</b> spielt mit dem ersten Kontakt weiter zu <b>D</b>.",
+          "<b>A</b> läuft außen herum zum anderen Ende. <b>D</b> spielt zurück über <b>C</b> und <b>B</b>."
+        ],
+        "regeln": [
+          "In einer Vierergruppe umlaufen <b>A</b> und <b>D</b> nach dem Pass nur ihr eigenes Hütchen und bleiben an ihrem Ende.",
+          "Alle 90 Sekunden zwei neue Spieler*innen in die Mitte stellen.",
+          "Runde 1 locker mit zwei Kontakten, Runde 2 direkt, Runde 3 mit Sprint statt Trab.",
+          "Zum Schluss gewinnt die Gruppe, die zuerst zehn Kombinationen ohne Fehler schafft."
+        ],
+        "leichter": "B und C dürfen den Ball vor dem Weiterspielen stoppen.",
+        "schwerer": "A entscheidet frei, ob B oder C angespielt wird, die andere Person ist dann die dritte."
+      },
+      {
+        "id": "fuenf-gegen-zwei-mit-umschaltsprint",
+        "halle": true,
+        "title": "Fünf gegen zwei mit Umschaltsprint",
+        "goal": "Ziel: Aufwärmen mit schnellem Passspiel und sofortigem Umschalten nach Ballverlust",
+        "coachTip": "Die Außenspieler*innen sollen die Sekunden nach dem Ballgewinn nutzen: sofort Breite schaffen und den Ball schnell laufen lassen, bevor der Druck kommt.",
+        "materials": "{ceil(k/7)} {ceil(k/7) === 1 ? 'Ball' : 'Bälle'} · {6 * ceil(k/7)} Hütchen · {ceil(k/7) * (ceil(k/ceil(k/7)) >= 6 ? 2 : 1)} Leibchen",
+        "dims": "{fieldLabel(ceil(k/7))} à ca. 10 × 10 m, Wendehütchen ca. 3 m außerhalb",
+        "diagram": {
+          "scene": {
+            "w": 17,
+            "l": 11,
+            "noField": true,
+            "objScale": 1.5,
+            "margin": 0.6,
+            "lines": [
+              {
+                "x1": 3.5,
+                "y1": 0.5,
+                "x2": 13.5,
+                "y2": 0.5,
+                "color": "#FFE29A"
+              },
+              {
+                "x1": 13.5,
+                "y1": 0.5,
+                "x2": 13.5,
+                "y2": 10.5,
+                "color": "#FFE29A"
+              },
+              {
+                "x1": 13.5,
+                "y1": 10.5,
+                "x2": 3.5,
+                "y2": 10.5,
+                "color": "#FFE29A"
+              },
+              {
+                "x1": 3.5,
+                "y1": 10.5,
+                "x2": 3.5,
+                "y2": 0.5,
+                "color": "#FFE29A"
+              }
+            ],
+            "items": [
+              {
+                "t": "cone",
+                "x": 3.5,
+                "y": 0.5,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 13.5,
+                "y": 0.5,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 3.5,
+                "y": 10.5,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 13.5,
+                "y": 10.5,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0.5,
+                "y": 5
+              },
+              {
+                "t": "cone",
+                "x": 16.5,
+                "y": 5
+              },
+              {
+                "t": "p",
+                "x": 6,
+                "y": 0.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 12.6,
+                "y": 2.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 13.2,
+                "y": 7.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 8.5,
+                "y": 10.3,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 3.7,
+                "y": 5.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 8.4,
+                "y": 3.7,
+                "team": "r",
+                "label": "V"
+              },
+              {
+                "t": "p",
+                "x": 9.8,
+                "y": 6.6,
+                "team": "r",
+                "label": "V"
+              },
+              {
+                "t": "ball",
+                "x": 6.6,
+                "y": 0.4
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  7,
+                  0.5
+                ],
+                "to": [
+                  11.9,
+                  1.8
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  7.8,
+                  4
+                ],
+                "to": [
+                  4.4,
+                  5
+                ],
+                "step": 2
+              },
+              {
+                "t": "run",
+                "from": [
+                  13.2,
+                  2.4
+                ],
+                "to": [
+                  16.6,
+                  6.2
+                ],
+                "step": 3,
+                "bend": -1.2,
+                "at": 0.45
+              },
+              {
+                "t": "run",
+                "from": [
+                  16.2,
+                  6.3
+                ],
+                "to": [
+                  11.2,
+                  5.2
+                ]
+              }
+            ],
+            "caption": "A verliert den Ball: erst um das Wendehütchen, dann jagen"
+          }
+        },
+        "sources": [
+          "https://www.sportsessionplanner.com/s/aLHci/TRANSITION-5V2-RONDO-(ANIMATION).html",
+          "https://www.sportsessionplanner.com/s/yFgYh/5v2-Transfer-Rondo-warm-up..html"
+        ],
+        "added": "2026-12-24",
+        "aufbau": [
+          "Ein Quadrat abstecken. Links und rechts davon steht außerhalb je ein Wendehütchen.",
+          "Fünf Spieler*innen stehen am Rand, zwei jagen in der Mitte (<b>V</b>) und halten ein Leibchen in der Hand.",
+          "Zu viert spielt ihr 3 gegen 1, zu fünft 4 gegen 1, zu sechst 4 gegen 2."
+        ],
+        "ablauf": [
+          "Die Außenspieler*innen passen sich den Ball zu, die <b>V</b> versuchen ihn abzufangen.",
+          "<b>V</b> gewinnt den Ball und passt ihn sofort zu einer freien Außenspieler*in.",
+          "<b>A</b> hat den Ball verloren, sprintet mit einer Nachbar*in um ein Wendehütchen und jagt dann in der Mitte."
+        ],
+        "regeln": [
+          "Die beiden bisherigen <b>V</b> geben die Leibchen ab und besetzen die freien Plätze am Rand.",
+          "Alle zählen laut mit: Wie viele Pässe gelingen, bevor die Neuen wieder im Quadrat sind? Welche Gruppe schafft den Rekord?",
+          "Bei nur einer Person in der Mitte sprintet auch nur eine.",
+          "Erste 2 Minuten ohne Sprint und mit freien Kontakten, danach zwei Kontakte und volles Tempo."
+        ],
+        "leichter": "Das Quadrat um zwei Schritte je Seite vergrößern.",
+        "schwerer": "Nur noch Direktspiel, solange die Neuen unterwegs sind."
+      },
+      {
+        "id": "brems-duell",
+        "halle": true,
+        "title": "Brems-Duell",
+        "goal": "Ziel: Aufwärmen mit Antritt, kontrolliertem Abbremsen und schnellem Richtungswechsel im Duell",
+        "coachTip": "Gebremst wird mit mehreren kurzen Schritten und gebeugten Knien, nicht mit einem langen gestreckten Bein. Das Knie zeigt dabei in Richtung der Zehen.",
+        "materials": "6 Hütchen",
+        "dims": "ca. 15 × {max(8, ceil(2.5 * ceil(k/2)))} m",
+        "diagram": {
+          "scene": {
+            "w": 15,
+            "l": 12,
+            "noField": true,
+            "objScale": 1.45,
+            "margin": 1,
+            "lines": [
+              {
+                "x1": 0,
+                "y1": 0,
+                "x2": 0,
+                "y2": 12,
+                "color": "#FFE29A"
+              },
+              {
+                "x1": 7.5,
+                "y1": 0,
+                "x2": 7.5,
+                "y2": 12,
+                "color": "#FFE29A",
+                "dash": true
+              },
+              {
+                "x1": 15,
+                "y1": 0,
+                "x2": 15,
+                "y2": 12,
+                "color": "#FFE29A"
+              }
+            ],
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 12
+              },
+              {
+                "t": "cone",
+                "x": 7.5,
+                "y": 0
+              },
+              {
+                "t": "cone",
+                "x": 7.5,
+                "y": 12
+              },
+              {
+                "t": "cone",
+                "x": 15,
+                "y": 0
+              },
+              {
+                "t": "cone",
+                "x": 15,
+                "y": 12
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 4.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 1.4,
+                "team": "r",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 10.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 8,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 12.6,
+                "y": 4.4,
+                "team": "b",
+                "label": "A",
+                "step": 2
+              },
+              {
+                "t": "p",
+                "x": 9.6,
+                "y": 1.4,
+                "team": "r",
+                "label": "B"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  1.6,
+                  4
+                ],
+                "to": [
+                  11.2,
+                  4
+                ],
+                "step": 1,
+                "at": 0.35
+              },
+              {
+                "t": "run",
+                "from": [
+                  1.6,
+                  1.4
+                ],
+                "to": [
+                  8.6,
+                  1.4
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  12.2,
+                  5.9
+                ],
+                "to": [
+                  1.8,
+                  5.9
+                ],
+                "step": 3,
+                "at": 0.5
+              }
+            ],
+            "caption": "A bremst hinter der Mittellinie und sprintet zurück"
+          }
+        },
+        "sources": [
+          "https://hss.edu/article_deceleration-training.asp",
+          "https://ucalgary.ca/shred-injuries/all-sports/football/partner-plant-and-cut"
+        ],
+        "added": "2026-12-24",
+        "aufbau": [
+          "Startlinie, Mittellinie und Endlinie mit je zwei Hütchen markieren.",
+          "Alle stehen zu zweit nebeneinander an der Startlinie, mit einer Armlänge Abstand.",
+          "Bei ungerader Zahl reagieren in einer Gruppe zwei auf <b>A</b>. In der Halle bleibt Auslauf bis zur Wand."
+        ],
+        "ablauf": [
+          "<b>A</b> und <b>B</b> laufen nebeneinander los, <b>A</b> bestimmt das Tempo.",
+          "Nach der Mittellinie bremst <b>A</b> plötzlich ab und dreht um. <b>B</b> reagiert so schnell wie möglich.",
+          "Beide sprinten zurück über die Startlinie."
+        ],
+        "regeln": [
+          "Schlägt <b>B</b> auf dem Rückweg <b>A</b> ab, bekommt <b>B</b> 1 Punkt. Entkommt <b>A</b>, geht der Punkt an <b>A</b>.",
+          "Vorbereitung: vier lockere Läufe, bei denen alle an jeder Linie sauber abstoppen und zwei Sekunden stehen bleiben.",
+          "Danach zwei Duelle mit halbem und sechs mit vollem Tempo. Nach jedem Duell Rollen tauschen und 30 Sekunden locker gehen."
+        ],
+        "leichter": "A darf nur genau an der Endlinie umdrehen.",
+        "schwerer": "A darf vorher einmal antäuschen, also kurz abbremsen und dann weiterlaufen."
+      },
+      {
+        "id": "von-ziel-zu-ziel",
+        "halle": true,
+        "title": "Von Ziel zu Ziel",
+        "goal": "Ziel: Aufwärmen mit Ballbesitz, Freilaufen und Spielrichtung über Zielspieler*innen",
+        "coachTip": "Nach dem Pass auf die Zielspieler*in nicht stehen bleiben: Mindestens zwei Mitspieler*innen bieten sich sofort für den Rückpass an.",
+        "materials": "{2 * ceil(k/14)} Bälle · {4 * ceil(k/14)} Hütchen · {ceil(k/14) * max(1, floor((ceil(k/ceil(k/14)) - 2) / 2))} Leibchen",
+        "dims": "{fieldLabel(ceil(k/14))} à {fieldDims(16, 0.6, ceil(k/ceil(k/14)))}",
+        "diagram": {
+          "scene": {
+            "w": 24,
+            "l": 17,
+            "objScale": 1.8,
+            "margin": 1.4,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 24,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 17,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 24,
+                "y": 17,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": -0.6,
+                "y": 7.5,
+                "team": "w",
+                "label": "Z"
+              },
+              {
+                "t": "p",
+                "x": 24.6,
+                "y": 7.5,
+                "team": "w",
+                "label": "Z"
+              },
+              {
+                "t": "p",
+                "x": 5.6,
+                "y": 3.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 4.9,
+                "y": 3.4
+              },
+              {
+                "t": "p",
+                "x": 6.4,
+                "y": 11.8,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 13,
+                "y": 2.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 15.4,
+                "y": 9,
+                "team": "b",
+                "label": "C"
+              },
+              {
+                "t": "p",
+                "x": 19,
+                "y": 3.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 8.6,
+                "y": 4.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 6.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 12.6,
+                "y": 12.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 16,
+                "y": 4.8,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 19.4,
+                "y": 11.6,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  4.6,
+                  3.7
+                ],
+                "to": [
+                  0.4,
+                  6.8
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  0.4,
+                  8.2
+                ],
+                "to": [
+                  5.6,
+                  11.4
+                ],
+                "step": 2
+              },
+              {
+                "t": "pass",
+                "from": [
+                  7.2,
+                  11.4
+                ],
+                "to": [
+                  14.6,
+                  9.4
+                ],
+                "step": 3,
+                "at": 0.62
+              },
+              {
+                "t": "pass",
+                "from": [
+                  16.2,
+                  8.6
+                ],
+                "to": [
+                  23.7,
+                  7.6
+                ]
+              }
+            ],
+            "caption": "Z = Zielspieler*innen, spielen immer mit dem Team am Ball"
+          }
+        },
+        "sources": [
+          "https://dfb.de/fileadmin/_dfbdam/82295-373-ue20-au2-01.pdf",
+          "https://dfb.de/fileadmin/_dfbdam/67283-365-b-au1-01.pdf"
+        ],
+        "added": "2026-12-24",
+        "aufbau": [
+          "Ein Feld mit vier Hütchen abstecken. Ab 15 Spieler*innen spielt ihr auf zwei Feldern.",
+          "Zwei gleich große Teams bilden, eines trägt Leibchen. An beiden Enden steht je eine Zielspieler*in (<b>Z</b>). Beide spielen immer mit dem Team am Ball.",
+          "Bei ungerader Zahl spielt eine Person im Feld immer mit dem Team am Ball."
+        ],
+        "ablauf": [
+          "<b>A</b> passt zu einer der beiden Zielspieler*innen (<b>Z</b>).",
+          "<b>Z</b> passt zurück ins Feld zu <b>B</b>, <b>B</b> hat sich freigelaufen.",
+          "Über <b>C</b> geht der Ball zur <b>Z</b> auf der anderen Seite. Kommt er ohne Ballverlust an, zählt das 1 Punkt."
+        ],
+        "regeln": [
+          "Phase 1: Jedes Team hat einen eigenen Ball und spielt ohne Gegenwehr von Ziel zu Ziel, 3 Minuten.",
+          "Phase 2: Nur noch ein Ball, gegeneinander mit freien Kontakten, 3 Minuten.",
+          "Phase 3: höchstens zwei Kontakte und volles Tempo, 4 Minuten.",
+          "Alle 90 Sekunden gehen zwei andere auf die Zielpositionen. Wer ein Leibchen trägt, gibt es weiter."
+        ],
+        "leichter": "In Phase 3 drei Kontakte erlauben.",
+        "schwerer": "Der Rückpass der Zielspieler*in muss direkt gespielt werden."
       }
     ]
   }
