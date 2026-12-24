@@ -43,22 +43,22 @@
               {
                 "t": "cone",
                 "x": 0,
-                "y": 2.0
+                "y": 2
               },
               {
                 "t": "cone",
                 "x": 0,
-                "y": 4.0
+                "y": 4
               },
               {
                 "t": "cone",
                 "x": 10,
-                "y": 2.0
+                "y": 2
               },
               {
                 "t": "cone",
                 "x": 10,
-                "y": 4.0
+                "y": 4
               },
               {
                 "t": "p",
@@ -562,7 +562,7 @@
         ],
         "ablauf": [
           "Die Gruppe von <b>A</b> spielt sich kurz zu.",
-          "Auf Zuruf spielt ein Kind einen weiten Diagonalpass auf die andere Seite zu <b>B</b>.",
+          "Auf Zuruf spielt eine Spieler*in einen weiten Diagonalpass auf die andere Seite zu <b>B</b>.",
           "<b>B</b> nimmt kontrolliert an, die Gruppe spielt kurz weiter und verlagert dann zurück."
         ],
         "regeln": [
@@ -670,7 +670,7 @@
           }
         },
         "aufbau": [
-          "4–5 Kinder im Kreis (ca. 12 m Durchmesser), ein Kind presst in der Mitte (<b>P</b>)."
+          "4–5 Spieler*innen im Kreis (ca. 12 m Durchmesser), eine Spieler*in presst in der Mitte (<b>P</b>)."
         ],
         "ablauf": [
           "In ruhigem Tempo passen.",
@@ -680,7 +680,7 @@
           "Wer den Ball verliert, geht in die Mitte."
         ],
         "leichter": "Zwei Kontakte auch bei „Tempo!“.",
-        "schwerer": "Zwei Kinder pressen."
+        "schwerer": "Zwei Spieler*innen pressen."
       },
       {
         "id": "ueber-den-dritten-in-die-tiefe",
@@ -1890,7 +1890,7 @@
         "added": "2026-11-27",
         "aufbau": [
           "Ein Feld mit Hütchen, mit Abstand zur Hallenwand.",
-          "Blau (<b>A</b>, <b>B</b>, <b>C</b>, <b>D</b>) steht in einer Raute, zwei Kinder von Rot stören in der Mitte."
+          "Blau (<b>A</b>, <b>B</b>, <b>C</b>, <b>D</b>) steht in einer Raute, zwei Spieler*innen von Rot stören in der Mitte."
         ],
         "ablauf": [
           "<b>A</b> passt zu <b>B</b>.",
@@ -1900,8 +1900,8 @@
         ],
         "regeln": [
           "Nach jedem eigenen Pass wechselt man die Position: hinterlaufen, nachrücken oder kreuzen.",
-          "Pass zu einem Kind, das gerade die Position gewechselt hat = 1 Punkt. Höchstens zwei Kontakte, Ball flach.",
-          "Erobert Rot den Ball, tauscht das Kind mit dem Fehlpass mit einem roten Kind die Rolle."
+          "Pass zu einer Spieler*in, die gerade die Position gewechselt hat = 1 Punkt. Höchstens zwei Kontakte, Ball flach.",
+          "Erobert Rot den Ball, tauscht die Spieler*in mit dem Fehlpass die Rolle mit einer Spieler*in von Rot."
         ],
         "leichter": "Die Hallenwand darf als fünfte Mitspielerin genutzt werden (Pass gegen die Wand).",
         "schwerer": "Punkte gibt es nur für einen Direktpass in den Lauf."
@@ -2899,7 +2899,7 @@
         },
         "aufbau": [
           "Feld mit zwei Toren und Torhüter*innen, das eigene Drittel ist markiert.",
-          "Ein Kind pro Team ist feste Anspielstation im Rückraum (<b>R</b>)."
+          "Eine Spieler*in pro Team ist feste Anspielstation im Rückraum (<b>R</b>)."
         ],
         "ablauf": [
           "<b>A</b> erobert den Ball.",
@@ -3249,12 +3249,12 @@
         "added": "2026-11-27",
         "aufbau": [
           "Einkick-Punkt an der Seitenlinie, an der Stirnseite gegenüber zwei Hütchentore.",
-          "Blau: Einkicker*in <b>E</b>, <b>A</b> und <b>B</b>. Rot: zwei Kinder decken <b>A</b> und <b>B</b> eng."
+          "Blau: Einkicker*in <b>E</b>, <b>A</b> und <b>B</b>. Rot: zwei Spieler*innen decken <b>A</b> und <b>B</b> eng."
         ],
         "ablauf": [
           "<b>E</b> legt den Ball ruhig auf die Linie, Rot zählt laut bis vier.",
           "<b>A</b> und <b>B</b> kreuzen, um sich von Rot zu lösen.",
-          "<b>E</b> kickt flach zum freien Kind ein.",
+          "<b>E</b> kickt flach zur freien Spieler*in ein.",
           "Blau spielt 3 gegen 2 bis zu einem Hütchentor, <b>E</b> spielt mit."
         ],
         "regeln": [
@@ -3263,7 +3263,7 @@
           "Erobert Rot den Ball, bekommt Rot einen Punkt. Nach vier Einkicks wechseln die Rollen."
         ],
         "leichter": "Rot zählt bis sechs.",
-        "schwerer": "Ein drittes rotes Kind stört nach dem Einkick, dann heißt es 3 gegen 3."
+        "schwerer": "Eine dritte Spieler*in von Rot stört nach dem Einkick, dann heißt es 3 gegen 3."
       },
       {
         "id": "torhueter-als-anspielstation",
@@ -3441,7 +3441,7 @@
         "added": "2026-11-27",
         "aufbau": [
           "Ein Handballtor (ersatzweise Kleinfeldtor) an der Stirnseite, gegenüber eine Ziellinie (Hallenlinie oder Hütchen).",
-          "Blau: <b>TW</b>, <b>A</b>, <b>B</b>, <b>C</b>. Rot: drei Kinder, jedes deckt ein blaues Kind."
+          "Blau: <b>TW</b>, <b>A</b>, <b>B</b>, <b>C</b>. Rot: drei Spieler*innen, jede deckt eine Spieler*in von Blau."
         ],
         "ablauf": [
           "<b>TW</b> rollt zu <b>A</b>.",
@@ -3454,8 +3454,8 @@
           "<b>TW</b> hat am Ball höchstens vier Sekunden (Futsal-Regel), der Ball bleibt flach.",
           "Erobert Rot den Ball, schießt Rot sofort aufs Tor. Nach vier Angriffen wechseln die Rollen."
         ],
-        "leichter": "Nur zwei rote Kinder decken, ein blaues Kind ist frei.",
-        "schwerer": "Ein rotes Kind darf <b>TW</b> anlaufen, sobald <b>TW</b> den Ball am Fuß hat."
+        "leichter": "Nur zwei Spieler*innen von Rot decken, eine Spieler*in von Blau ist frei.",
+        "schwerer": "Eine Spieler*in von Rot darf <b>TW</b> anlaufen, sobald <b>TW</b> den Ball am Fuß hat."
       }
     ],
     "koordination": [
@@ -4049,7 +4049,7 @@
         },
         "aufbau": [
           "Torhüter*in im Tor, zwei Abwehrspieler*innen (<b>V1</b>, <b>V2</b>) davor.",
-          "Im Mittelfeld zwei Zielzonen, dort steht je ein Kind."
+          "Im Mittelfeld zwei Zielzonen, dort steht je eine Spieler*in."
         ],
         "ablauf": [
           "<b>TW</b> ruft laut eine Anweisung, z. B. „Links raus!“.",
@@ -4323,7 +4323,7 @@
         "added": "2026-11-27",
         "aufbau": [
           "Ein Handballtor (ersatzweise Kleinfeldtor) mit Torhüter*in (<b>TW</b>), davor ein Starthütchen.",
-          "Drei Kinder wechseln sich als Angreifer*in (<b>A</b>) ab. <b>TW</b> trägt lange Hose oder Knieschoner."
+          "Drei Spieler*innen wechseln sich als Angreifer*in (<b>A</b>) ab. <b>TW</b> trägt lange Hose oder Knieschoner."
         ],
         "ablauf": [
           "<b>A</b> dribbelt frontal auf das Tor zu.",
@@ -4344,7 +4344,7 @@
         "halle": true,
         "title": "Abwurf in vier Sekunden",
         "goal": "Ziel: Nach dem Halten den Ball schnell und genau abwerfen – Spieleröffnung wie im Futsal",
-        "coachTip": "Achte darauf, dass TW schon beim Aufstehen den Kopf hebt und das freie Kind sucht – der Blick kommt vor dem Wurf.",
+        "coachTip": "Achte darauf, dass TW schon beim Aufstehen den Kopf hebt und die freie Spieler*in sucht – der Blick kommt vor dem Wurf.",
         "materials": "{min(2, ceil(k/6)) === 1 ? '1 Tor mit Netz' : (min(2, ceil(k/6))) + ' Tore mit Netz'} · {4*min(2, ceil(k/6))} Hütchen · {5*min(2, ceil(k/6))} Bälle · {min(2, ceil(k/6)) === 1 ? '1 Torwarttrikot' : (min(2, ceil(k/6))) + ' Torwarttrikots'}",
         "dims": "{stationLabel(min(2, ceil(k/6)))} à ca. 20 × 14 m",
         "diagram": {
@@ -4496,7 +4496,7 @@
           "<b>S</b> schießt flach aufs Tor.",
           "<b>TW</b> hält oder fängt den Ball.",
           "<b>L</b> und <b>R</b> starten in Richtung ihrer Hütchentore.",
-          "<b>TW</b> wirft oder rollt flach zum freieren Kind, das den Ball durchs Hütchentor mitnimmt."
+          "<b>TW</b> wirft oder rollt flach zur freieren Spieler*in, die den Ball durchs Hütchentor mitnimmt."
         ],
         "regeln": [
           "Nur Abwurf oder Abrollen, kein Abschlag. Mehr als vier Sekunden = kein Punkt (Futsal-Regel).",
@@ -4600,7 +4600,7 @@
           "Höchstens 5–6 Kopfbälle pro Paar, dann Rollen tauschen.",
           "Arme nicht gegen den Gegner einsetzen."
         ],
-        "leichter": "Nur ein Kind springt, das andere steht still.",
+        "leichter": "Nur eine Spieler*in springt, die andere steht still.",
         "schwerer": "W wirft etwas ungenauer."
       },
       {
@@ -5027,7 +5027,7 @@
         "title": "Kontertor nach Balleroberung",
         "goal": "Ziel: Direktes Umschalten mit klarem Zielspiel nach Ballgewinn",
         "coachTip": "Bewusst laut mitzählen – der Zeitdruck erzeugt genau die Entscheidungsschnelligkeit, die im Umschaltmoment gebraucht wird.",
-        "materials": "{(teamSplit(k)).a}/{(teamSplit(k)).b} Leibchensätze · 2 Tore mit Netz · 1 Minitor (Kontertor) · {max(2, ceil(k/4))} Bälle",
+        "materials": "{(teamSplit(k)).a}/{(teamSplit(k)).b} Leibchensätze · 2 Tore mit Netz · 2 Minitore (Kontertore) · {max(2, ceil(k/4))} Bälle",
         "dims": "{fieldDims(38, 0.65, k)}",
         "diagram": {
           "scene": {
@@ -5420,7 +5420,7 @@
         "halle": true,
         "title": "Ballverlust – ab zur Bank",
         "goal": "Ziel: Eine kurze Überzahl nach Ballgewinn sofort und mit Tempo ausnutzen",
-        "coachTip": "Achte auf den ersten Pass nach dem Ballgewinn: Er soll nach vorn in den Raum gehen, den das rote Kind auf dem Weg zur Bank frei gemacht hat.",
+        "coachTip": "Achte auf den ersten Pass nach dem Ballgewinn: Er soll nach vorn in den Raum gehen, den die Spieler*in von Rot auf dem Weg zur Bank frei gemacht hat.",
         "materials": "2 Tore mit Netz · 1 Langbank · 6 Bälle · {ceil(k/2)} Leibchen · 2 Torwarttrikots",
         "dims": "ca. 26 × 16 m",
         "diagram": {
@@ -5607,7 +5607,7 @@
         "aufbau": [
           "Zwei Handballtore (ersatzweise Kleinfeldtore) an den Stirnseiten, mit Abstand zur Wand.",
           "In der Mitte einer Seitenlinie eine Langbank (ersatzweise ein Hütchen).",
-          "Zwei Teams zu viert mit Torhüter*in. Die übrigen Kinder warten als Wechselspieler*innen neben der Bank."
+          "Zwei Teams zu viert mit Torhüter*in. Die übrigen Spieler*innen warten als Wechselspieler*innen neben der Bank."
         ],
         "ablauf": [
           "<b>R</b> verliert den Ball an <b>A</b>.",
@@ -5795,7 +5795,7 @@
         "added": "2026-11-27",
         "aufbau": [
           "Zwei Handballtore (ersatzweise Kleinfeldtore) mit Torhüter*innen an den Stirnseiten.",
-          "Trainer*in (<b>T</b>) mit Ballvorrat an der Seitenlinie in der Mitte. Je zwei Kinder von Blau und Rot im Feld, die übrigen warten an der Seite."
+          "Trainer*in (<b>T</b>) mit Ballvorrat an der Seitenlinie in der Mitte. Je zwei Spieler*innen von Blau und Rot im Feld, die übrigen warten an der Seite."
         ],
         "ablauf": [
           "Blau greift 2 gegen 2 an, <b>A</b> schließt ab.",

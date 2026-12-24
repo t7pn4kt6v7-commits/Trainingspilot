@@ -4099,7 +4099,7 @@
               },
               {
                 "t": "ball",
-                "x": 1.0,
+                "x": 1,
                 "y": 2.35
               },
               {
@@ -5930,7 +5930,7 @@
         "ablauf": [
           "Trainer*in spielt zu <b>A</b> (simulierte Balleroberung).",
           "<b>A</b> dribbelt mit Tempo nach vorne.",
-          "Pass in den Lauf eines mitlaufenden Kindes.",
+          "Pass in den Lauf einer mitlaufenden Spieler*in.",
           "Schneller Abschluss, bevor sich die Abwehr sortiert."
         ],
         "regeln": [],

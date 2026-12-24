@@ -339,7 +339,7 @@
         "title": "Autorennen",
         "goal": "Ziel: Ballführung mit Tempowechseln spielerisch verpackt",
         "coachTip": "Die Fantasie der Kinder für eigene Fahrgeräusche nutzen – das steigert die Motivation deutlich.",
-        "materials": "{k} Bälle · 4 Hütchen als Straßenbegrenzung",
+        "materials": "{k} Bälle · {pylonCountForBoundary((fieldWidthMeters(10, 0.5, k)))} gelbe Pilonen zur Feldmarkierung · 4 Hütchen als Straßenbegrenzung",
         "dims": "{fieldDims(10, 0.5, k)}",
         "diagram": {
           "scene": {
@@ -2631,8 +2631,8 @@
           "<b>A</b> passt zu einem freien Kind. Wer den Ball bekommt, ist jetzt <b>A</b>."
         ],
         "regeln": [],
-        "leichter": "Zwei Bälle im Spiel.",
-        "schwerer": "Ein Kind stört als Fänger*in."
+        "leichter": "Das Feld größer machen.",
+        "schwerer": "Zwei Bälle im Spiel oder ein Kind stört als Fänger*in."
       },
       {
         "id": "verstecken-vorm-faenger",
@@ -2762,7 +2762,7 @@
         "title": "Spinne und Brücke",
         "goal": "Ziel: Freilaufen und Ausweichen spielerisch mit Fangspiel verbinden",
         "coachTip": "Fängerrolle regelmäßig wechseln – so bleibt die Motivation für alle hoch.",
-        "materials": "1–2 Bälle · {pylonCountForBoundary((fieldWidthMeters(12, 0.5, k)))} gelbe Pilonen zur Feldmarkierung · 4 Hütchen",
+        "materials": "{k} Bälle · {pylonCountForBoundary((fieldWidthMeters(12, 0.5, k)))} gelbe Pilonen zur Feldmarkierung · 4 Hütchen",
         "dims": "{fieldDims(12, 0.5, k)}",
         "diagram": {
           "scene": {
@@ -3529,7 +3529,7 @@
         "title": "Rettungsinsel",
         "goal": "Ziel: Zweikampfverhalten mit kurzer Verschnaufpause verbinden",
         "coachTip": "Zeit auf der Insel bewusst kurz halten, damit der Zweikampf im Fokus bleibt.",
-        "materials": "{(parallelFields(k,2))} Bälle · {(parallelFields(k,2))*4} gelbe Pilonen für Kleinfelder",
+        "materials": "{(parallelFields(k,2))} Bälle · {(parallelFields(k,2))*4} gelbe Pilonen für Kleinfelder · {(parallelFields(k,2))} Hütchen (Rettungsinsel)",
         "dims": "{fieldLabel(parallelFields(k,2))} à ca. 4 × 4 m",
         "diagram": {
           "scene": {
@@ -3745,7 +3745,7 @@
           "Nach ca. 20 Sekunden oder wenn der Hund den Ball hat: Rollen tauschen."
         ],
         "leichter": "Hund darf nur gehen, nicht rennen.",
-        "schwerer": "Hund ist auch mit Ball unterwegs."
+        "schwerer": "Das Feld kleiner machen."
       },
       {
         "id": "torjaeger-duell",
@@ -4153,7 +4153,7 @@
         "title": "Von Hütchen zu Hütchen",
         "goal": "Ziel: Ersten Pass mit Zielspiel verbinden",
         "coachTip": "Auf sauberen ersten Kontakt in Richtung des nächsten Passes achten.",
-        "materials": "{ceil(k/2)} Bälle · 6 Hütchen",
+        "materials": "{ceil(k/2)} Bälle · 8 Hütchen · 1 Minitor",
         "dims": "{fieldDims(10, 0.4, k)}",
         "diagram": {
           "scene": {
@@ -4555,8 +4555,8 @@
         "halle": true,
         "title": "Hindernis-Rallye",
         "goal": "Ziel: Allgemeine Bewegungsschule – Laufen, Springen, Balancieren",
-        "coachTip": "Zwei Parcours-Stationen parallel aufbauen, damit niemand lange in der Schlange steht.",
-        "materials": "2–4 Reifen · 1 Bank · 3 Hütchen (Slalom)",
+        "coachTip": "Zwei Parcours nebeneinander sorgen dafür, dass niemand lange in der Schlange steht.",
+        "materials": "{min(2, ceil(k/8))*3} Reifen · {min(2, ceil(k/8))} Bänke · {min(2, ceil(k/8))*4} Hütchen (Slalom)",
         "dims": "{fieldDims(12, 0.4, k)}",
         "diagram": {
           "scene": {
@@ -4673,8 +4673,8 @@
           }
         },
         "aufbau": [
-          "Ein Parcours: 3–4 Reifen hintereinander, eine Bank, 4–5 Hütchen im Slalom (ca. 1 m Abstand).",
-          "Am Ende steht die Trainer*in. Am besten zwei Parcours nebeneinander."
+          "Ein Parcours: 3 Reifen hintereinander, eine Bank, 4 Hütchen im Slalom (ca. 1 m Abstand).",
+          "Am Ende steht die Trainer*in. Ab 9 Kindern zwei Parcours nebeneinander aufbauen."
         ],
         "ablauf": [
           "<b>A</b> hüpft durch die Reifen.",
@@ -4692,7 +4692,7 @@
         "halle": true,
         "title": "Zahlen-Parcours",
         "goal": "Ziel: Reaktionsschnelligkeit und Orientierung im Raum",
-        "coachTip": "Mit zwei Zahlen gleichzeitig steigern („Erst zur 3, dann zur 7\"), sobald die Gruppe sicher ist.",
+        "coachTip": "Mit zwei Zahlen nacheinander steigern („Erst zur 3, dann zur 5“), sobald die Gruppe sicher ist.",
         "materials": "6 nummerierte Hütchen",
         "dims": "{fieldDims(12, 0.4, k)}",
         "diagram": {
@@ -5943,7 +5943,7 @@
         "title": "Ball-Tennis über die Stange",
         "goal": "Ziel: Spielerisches Zusammenspiel mit Flugbällen, ohne echten Kopfballkontakt",
         "coachTip": "Einen Ball bewusst etwas weicher pumpen – auch hier ist echtes Kopfballtraining in diesem Alter nicht sinnvoll.",
-        "materials": "{ceil(k/4)} Bälle (leicht entlüftet) · 1 Slalomstange · 4 Hütchen (als Ständer)",
+        "materials": "{ceil(k/6)} Bälle (leicht entlüftet) · {ceil(k/6)} Slalomstangen · {ceil(k/6)*6} Hütchen (als Ständer)",
         "dims": "{fieldDims(6, 0.2, k)} pro Gruppe",
         "diagram": {
           "scene": {
@@ -6021,7 +6021,7 @@
                   3.2
                 ],
                 "step": 2,
-                "arc": 1.0,
+                "arc": 1,
                 "z0": 1.4,
                 "z1": 1.4,
                 "at": 0.7
@@ -6031,8 +6031,8 @@
           }
         },
         "aufbau": [
-          "Zwei Hütchen-Türme (je 3–4 Hütchen) ca. 4 m auseinander, eine Slalomstange tief darauf als Netz.",
-          "Zwei kleine Gruppen auf beiden Seiten, ein leicht entlüfteter Ball."
+          "Zwei Hütchen-Türme (je 3 Hütchen) ca. 4 m auseinander, eine Slalomstange tief darauf als Netz.",
+          "Auf beiden Seiten stehen zwei bis drei Kinder, dazu ein leicht entlüfteter Ball. Ab 7 Kindern mehrere Netze aufbauen."
         ],
         "ablauf": [
           "<b>A</b> spielt den Ball über die Stange – mit Kopf, Schulter oder Hand.",
@@ -7556,8 +7556,8 @@
               },
               {
                 "t": "p",
-                "x": 6.0,
-                "y": 10.0,
+                "x": 6,
+                "y": 10,
                 "team": "b"
               },
               {
@@ -7580,7 +7580,7 @@
               },
               {
                 "t": "p",
-                "x": 6.0,
+                "x": 6,
                 "y": 2.8,
                 "team": "y"
               },
@@ -7629,7 +7629,7 @@
               {
                 "t": "run",
                 "from": [
-                  5.0,
+                  5,
                   2.5
                 ],
                 "to": [
@@ -8139,7 +8139,7 @@
               },
               {
                 "t": "p",
-                "x": 1.0,
+                "x": 1,
                 "y": 1.7000000000000002,
                 "team": "b",
                 "step": 2
@@ -8157,7 +8157,7 @@
               },
               {
                 "t": "p",
-                "x": 1.0,
+                "x": 1,
                 "y": 4.1,
                 "team": "r"
               },
@@ -8174,7 +8174,7 @@
               },
               {
                 "t": "p",
-                "x": 1.0,
+                "x": 1,
                 "y": 6.5,
                 "team": "b"
               },
@@ -8310,7 +8310,7 @@
               },
               {
                 "t": "p",
-                "x": 1.0,
+                "x": 1,
                 "y": 1.7000000000000002,
                 "team": "b"
               },
@@ -8352,7 +8352,7 @@
               },
               {
                 "t": "p",
-                "x": 1.0,
+                "x": 1,
                 "y": 4.1,
                 "team": "r"
               },
@@ -8394,7 +8394,7 @@
               },
               {
                 "t": "p",
-                "x": 1.0,
+                "x": 1,
                 "y": 6.5,
                 "team": "y"
               },
