@@ -5676,6 +5676,1033 @@
         ],
         "leichter": "Nur zwei Teams.",
         "schwerer": "Höchstens zwei Kontakte; auf „Wechsel!“ geht der Ball zur nächsten Farbe."
+      },
+      {
+        "id": "rettender-pass",
+        "halle": true,
+        "title": "Rettender Pass",
+        "goal": "Ziel: Aufwärmen mit Ausweichen, schnellem Passen und Hilfe für die Mitspieler*innen",
+        "coachTip": "Sprich vor allem die Kinder mit Ball an: Kopf hoch, wer wird gerade gejagt? Dorthin gehört der Pass.",
+        "materials": "{max(2, ceil(k/5))} Bälle · {ceil(k/7)} Leibchen · {pylonCountForBoundary(fieldWidthMeters(14, 0.5, k))} gelbe Pilonen zur Feldmarkierung",
+        "dims": "{fieldDims(14, 0.5, k)}",
+        "diagram": {
+          "scene": {
+            "w": 18,
+            "l": 12,
+            "objScale": 1.8,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 18,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 12,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 18,
+                "y": 12,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 3.4,
+                "y": 5,
+                "team": "r",
+                "label": "F"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 4.6,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 12.6,
+                "y": 2,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "ball",
+                "x": 13.35,
+                "y": 1.7
+              },
+              {
+                "t": "p",
+                "x": 14.6,
+                "y": 9.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 15.35,
+                "y": 9.1
+              },
+              {
+                "t": "p",
+                "x": 9.6,
+                "y": 10.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 9.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 16,
+                "y": 5.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 2.4,
+                "y": 1.2,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 3.15,
+                "y": 0.8999999999999999
+              },
+              {
+                "t": "p",
+                "x": 11.6,
+                "y": 7.4,
+                "team": "r",
+                "label": "F"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  4,
+                  5
+                ],
+                "to": [
+                  6.3,
+                  4.8
+                ],
+                "step": 1,
+                "at": 0.45
+              },
+              {
+                "t": "pass",
+                "from": [
+                  12.2,
+                  2
+                ],
+                "to": [
+                  7.7,
+                  4.2
+                ],
+                "step": 2,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  13.2,
+                  2.5
+                ],
+                "to": [
+                  15.3,
+                  4.2
+                ],
+                "step": 3,
+                "at": 0.5
+              }
+            ],
+            "caption": "F fängt · Wer den Ball hat, ist sicher"
+          }
+        },
+        "sources": [
+          "https://dfb.de/fileadmin/_dfbdam/42263-347-c-au2-01.pdf",
+          "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/E-Jugend/E-Jugend_Phase_1_Spiel_oder_Spielform_Fangspiele.pdf"
+        ],
+        "added": "2026-12-24",
+        "aufbau": [
+          "Auf etwa sieben Kinder kommt ein*e Fänger*in (<b>F</b>) mit einem Leibchen in der Hand.",
+          "Alle anderen laufen frei im Feld, einige von ihnen haben einen Ball am Fuß."
+        ],
+        "ablauf": [
+          "<b>F</b> jagt ein Kind ohne Ball (<b>A</b>) und versucht, es mit der Hand abzuschlagen.",
+          "<b>A</b> ruft und <b>B</b> passt den Ball schnell zu <b>A</b>. Mit Ball am Fuß ist <b>A</b> gerettet.",
+          "<b>B</b> hat jetzt keinen Ball mehr und läuft sich sofort frei."
+        ],
+        "regeln": [
+          "Wer den Ball am Fuß hat, darf nicht abgeschlagen werden, muss ihn aber nach spätestens drei Sekunden weiterspielen.",
+          "Wer abgeschlagen wird, übernimmt das Leibchen und fängt weiter.",
+          "Die erste Minute wird nur getrabt, danach wird das Tempo frei.",
+          "Wer am Ende am seltensten gefangen wurde, gewinnt."
+        ],
+        "leichter": "Ein Ball mehr im Spiel.",
+        "schwerer": "Ein Ball weniger, und gepasst wird nur mit dem schwächeren Fuß."
+      },
+      {
+        "id": "zahlen-passkette",
+        "halle": true,
+        "title": "Zahlen-Passkette",
+        "goal": "Ziel: Aufwärmen mit vielen Pässen in Bewegung, Freilaufen und Überblick",
+        "coachTip": "Achte auf den Blick vor der Ballannahme: Wer schon weiß, wo die nächste Nummer läuft, spielt ruhig weiter.",
+        "materials": "{2 * ceil(k/5)} Bälle · 6 Hütchen · {pylonCountForBoundary(fieldWidthMeters(16, 0.5, k))} gelbe Pilonen zur Feldmarkierung",
+        "dims": "{fieldDims(16, 0.5, k)}",
+        "diagram": {
+          "scene": {
+            "w": 20,
+            "l": 14,
+            "objScale": 1.9,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 3,
+                "y": 9.4
+              },
+              {
+                "t": "cone",
+                "x": 6.2,
+                "y": 5.6
+              },
+              {
+                "t": "cone",
+                "x": 10,
+                "y": 12.4
+              },
+              {
+                "t": "cone",
+                "x": 17.4,
+                "y": 2.4
+              },
+              {
+                "t": "cone",
+                "x": 12.5,
+                "y": 1
+              },
+              {
+                "t": "cone",
+                "x": 17.6,
+                "y": 9.6
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 1.6,
+                "team": "b",
+                "label": "1"
+              },
+              {
+                "t": "ball",
+                "x": 3.75,
+                "y": 1.3
+              },
+              {
+                "t": "p",
+                "x": 9.4,
+                "y": 3.6,
+                "team": "b",
+                "label": "2"
+              },
+              {
+                "t": "p",
+                "x": 15.4,
+                "y": 5.2,
+                "team": "b",
+                "label": "3"
+              },
+              {
+                "t": "p",
+                "x": 13.4,
+                "y": 9.6,
+                "team": "b",
+                "label": "4"
+              },
+              {
+                "t": "p",
+                "x": 6.6,
+                "y": 9.4,
+                "team": "b",
+                "label": "5"
+              },
+              {
+                "t": "p",
+                "x": 10,
+                "y": 8,
+                "team": "w"
+              },
+              {
+                "t": "p",
+                "x": 1.4,
+                "y": 6,
+                "team": "w"
+              },
+              {
+                "t": "p",
+                "x": 18.6,
+                "y": 12,
+                "team": "w"
+              },
+              {
+                "t": "p",
+                "x": 10,
+                "y": 14.9,
+                "team": "t",
+                "label": "T",
+                "say": "Zweiter Ball!",
+                "step": 3
+              },
+              {
+                "t": "ball",
+                "x": 11.2,
+                "y": 14.7
+              },
+              {
+                "t": "ball",
+                "x": 12,
+                "y": 14.7
+              },
+              {
+                "t": "ball",
+                "x": 0.5,
+                "y": 5.6
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  4.3,
+                  1.6
+                ],
+                "to": [
+                  8.7,
+                  3.3
+                ],
+                "step": 1,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  3,
+                  2.4
+                ],
+                "to": [
+                  6.4,
+                  6.9
+                ],
+                "bend": 0.9,
+                "step": 2,
+                "at": 0.5
+              },
+              {
+                "t": "pass",
+                "from": [
+                  10.1,
+                  3.7
+                ],
+                "to": [
+                  14.6,
+                  4.9
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  15.2,
+                  5.9
+                ],
+                "to": [
+                  13.9,
+                  8.9
+                ]
+              }
+            ],
+            "caption": "Blau = eine Gruppe · Pass immer zur nächsten Nummer"
+          }
+        },
+        "added": "2026-12-24",
+        "aufbau": [
+          "Gruppen mit vier oder fünf Kindern, jede Gruppe zählt durch und merkt sich die Nummern.",
+          "Alle Gruppen laufen im selben Feld, darin stehen sechs Hütchen verteilt.",
+          "Jede Gruppe startet mit einem Ball, der zweite Ball liegt am Feldrand bereit."
+        ],
+        "ablauf": [
+          "Alle traben durchs Feld. <b>1</b> passt zu <b>2</b>, <b>2</b> zu <b>3</b> und so weiter, die letzte Nummer wieder zu <b>1</b>.",
+          "Nach dem eigenen Pass sofort um ein Hütchen laufen und wieder anbieten.",
+          "Auf „Zweiter Ball!“ bringt <b>3</b> den zweiten Ball ins Spiel. Nun laufen zwei Bälle in derselben Reihenfolge."
+        ],
+        "regeln": [
+          "Auf „Rückwärts!“ dreht sich die Reihenfolge um.",
+          "Niemand bleibt stehen, auch nicht beim Warten auf den Ball.",
+          "Zum Schluss mit einem Ball: Welche Gruppe schafft zuerst 20 Pässe in der richtigen Reihenfolge?"
+        ],
+        "leichter": "Nur ein Ball, und jede Nummer wird vor dem Pass laut gerufen.",
+        "schwerer": "Höchstens zwei Kontakte und niemand darf rufen."
+      },
+      {
+        "id": "spiegelduell",
+        "halle": true,
+        "title": "Spiegelduell",
+        "goal": "Ziel: Aufwärmen ohne Ball – seitliche Schritte, Reagieren und Täuschen",
+        "coachTip": "Tiefe, leichte Schritte auf dem Vorfuß verlangen und die Füße nicht kreuzen lassen – so bewegt man sich später auch als Verteidiger*in.",
+        "materials": "{2 * max(1, floor(k/2))} Hütchen",
+        "dims": "{max(1, floor(k/2))} {floor(k/2) <= 1 ? 'Bahn' : 'Bahnen'} à ca. 5 × 4 m",
+        "diagram": {
+          "scene": {
+            "w": 10,
+            "l": 7,
+            "objScale": 1.35,
+            "margin": 0.8,
+            "noField": true,
+            "lines": [
+              {
+                "x1": 1,
+                "y1": 3.2,
+                "x2": 9,
+                "y2": 3.2,
+                "dash": true
+              }
+            ],
+            "items": [
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 3.2
+              },
+              {
+                "t": "cone",
+                "x": 9,
+                "y": 3.2
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 5,
+                "team": "b",
+                "label": "A",
+                "say": "Hampelmann!",
+                "step": 2,
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 1.2,
+                "team": "r",
+                "label": "B",
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 9.4,
+                "y": 7.3,
+                "team": "t",
+                "label": "T"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  4.3,
+                  4.7
+                ],
+                "to": [
+                  1.8,
+                  4.7
+                ],
+                "step": 1,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  4.3,
+                  1.2
+                ],
+                "to": [
+                  1.8,
+                  1.2
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  5.7,
+                  4.7
+                ],
+                "to": [
+                  8.7,
+                  3.5
+                ],
+                "step": 3,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  5.7,
+                  1.4
+                ],
+                "to": [
+                  8.7,
+                  2.9
+                ]
+              }
+            ],
+            "caption": "A führt · B spiegelt jede Bewegung"
+          }
+        },
+        "added": "2026-12-24",
+        "aufbau": [
+          "Paare stehen sich gegenüber, zwischen ihnen eine gedachte Linie mit einem Hütchen an jedem Ende.",
+          "<b>A</b> führt, <b>B</b> ist das Spiegelbild.",
+          "Geht es nicht auf, spiegeln in einer Dreiergruppe zwei Kinder nebeneinander."
+        ],
+        "ablauf": [
+          "<b>A</b> läuft in lockeren Seitschritten an der Linie hin und her, <b>B</b> bleibt immer genau gegenüber.",
+          "<b>A</b> baut Bewegungen ein, zum Beispiel Hampelmann, Knie hoch oder in die Hocke. <b>B</b> macht sie sofort nach.",
+          "Auf „Duell!“ täuscht <b>A</b> und tippt so schnell wie möglich ein Hütchen an. <b>B</b> will dasselbe Hütchen zuerst berühren."
+        ],
+        "regeln": [
+          "Beide bleiben auf ihrer Seite der Linie.",
+          "Wer im Duell zuerst am Hütchen ist, bekommt einen Punkt.",
+          "Nach jedem Duell die Rollen tauschen und wieder locker beginnen.",
+          "Nach fünf Duellen eine neue Partner*in suchen."
+        ],
+        "leichter": "Die Hütchen stehen enger zusammen.",
+        "schwerer": "<b>A</b> darf vor dem Antippen bis zu drei Täuschungen machen."
+      },
+      {
+        "id": "drei-gewinnt-dribbeln",
+        "halle": true,
+        "title": "Drei gewinnt im Dribbeln",
+        "goal": "Ziel: Aufwärmen mit Dribbling, Teamwettkampf und schnellem Mitdenken",
+        "coachTip": "Lass vor dem Losdribbeln schauen, welches Feld frei ist – die Entscheidung fällt mit Kopf hoch, nicht erst am Ziel.",
+        "materials": "{k} Bälle · {6 * ceil(k/8)} Hütchen · {6 * ceil(k/8)} Leibchen",
+        "dims": "{ceil(k/8)} {ceil(k/8) === 1 ? 'Spielfeld' : 'Spielfelder'} à ca. 15 × 8 m",
+        "diagram": {
+          "scene": {
+            "w": 16,
+            "l": 9,
+            "objScale": 1.6,
+            "noField": true,
+            "zones": [
+              {
+                "x": 7.8,
+                "y": 0.6,
+                "w": 2.6,
+                "h": 2.6,
+                "fill": "rgba(208,69,58,.75)"
+              },
+              {
+                "x": 10.4,
+                "y": 3.2,
+                "w": 2.6,
+                "h": 2.6,
+                "fill": "rgba(208,69,58,.75)"
+              },
+              {
+                "x": 13,
+                "y": 0.6,
+                "w": 2.6,
+                "h": 2.6,
+                "fill": "rgba(47,127,193,.8)"
+              }
+            ],
+            "lines": [
+              {
+                "x1": 10.4,
+                "y1": 0.6,
+                "x2": 10.4,
+                "y2": 8.4,
+                "dash": true
+              },
+              {
+                "x1": 13,
+                "y1": 0.6,
+                "x2": 13,
+                "y2": 8.4,
+                "dash": true
+              },
+              {
+                "x1": 7.8,
+                "y1": 3.2,
+                "x2": 15.6,
+                "y2": 3.2,
+                "dash": true
+              },
+              {
+                "x1": 7.8,
+                "y1": 5.8,
+                "x2": 15.6,
+                "y2": 5.8,
+                "dash": true
+              }
+            ],
+            "items": [
+              {
+                "t": "cone",
+                "x": 10.4,
+                "y": 3.2
+              },
+              {
+                "t": "cone",
+                "x": 13,
+                "y": 3.2
+              },
+              {
+                "t": "cone",
+                "x": 10.4,
+                "y": 5.8
+              },
+              {
+                "t": "cone",
+                "x": 13,
+                "y": 5.8
+              },
+              {
+                "t": "cone",
+                "x": 2.2,
+                "y": 1.2,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 2.2,
+                "y": 6.6,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 0.4,
+                "y": 1,
+                "team": "r"
+              },
+              {
+                "t": "ball",
+                "x": 1.15,
+                "y": 0.7
+              },
+              {
+                "t": "p",
+                "x": -1,
+                "y": 2.6,
+                "team": "r"
+              },
+              {
+                "t": "ball",
+                "x": -1.8,
+                "y": 2.3
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 1.6,
+                "team": "r"
+              },
+              {
+                "t": "ball",
+                "x": 5.75,
+                "y": 1.3
+              },
+              {
+                "t": "p",
+                "x": 0.4,
+                "y": 6.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 1.15,
+                "y": 6.1000000000000005
+              },
+              {
+                "t": "p",
+                "x": -1,
+                "y": 8,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": -1.8,
+                "y": 7.7
+              },
+              {
+                "t": "p",
+                "x": 3.4,
+                "y": 5.6,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 4.15,
+                "y": 5.3
+              },
+              {
+                "t": "p",
+                "x": 14,
+                "y": 6.7,
+                "team": "b",
+                "label": "B",
+                "say": "Hier!",
+                "step": 2
+              },
+              {
+                "t": "ball",
+                "x": 14.75,
+                "y": 6.4
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  4.7,
+                  5.4
+                ],
+                "to": [
+                  9.2,
+                  6.9
+                ],
+                "step": 1,
+                "at": 0.4
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  13.2,
+                  9
+                ],
+                "to": [
+                  5.2,
+                  9
+                ],
+                "step": 3,
+                "at": 0.5
+              }
+            ],
+            "caption": "Farbige Felder = dort liegt schon ein Leibchen",
+            "margin": 1.4
+          }
+        },
+        "added": "2026-12-24",
+        "aufbau": [
+          "Je Spielfeld zwei Teams mit höchstens vier Kindern, jedes Team an einem Starthütchen.",
+          "Gegenüber bilden vier Hütchen ein kleines Quadrat, die Kreuzungen im Drei-gewinnt-Gitter. So entstehen neun Felder, die Mitte liegt zwischen den Hütchen.",
+          "Jedes Kind hat einen Ball, jedes Team drei Leibchen in seiner Farbe."
+        ],
+        "ablauf": [
+          "Auf „Los!“ dribbelt aus jedem Team ein Kind mit einem Leibchen in der Hand zum Gitter.",
+          "Es legt das Leibchen in ein freies Feld.",
+          "Es dribbelt außen zurück und klatscht das nächste Kind ab, das sofort startet."
+        ],
+        "regeln": [
+          "Liegen alle drei Leibchen des Teams, dribbelt das nächste Kind ohne Leibchen hin und legt ein eigenes um.",
+          "Drei in einer Reihe – gerade oder schräg – sind ein Punkt. Danach das Gitter leeren und neu starten.",
+          "Wer wartet, tippt den eigenen Ball abwechselnd mit beiden Sohlen an.",
+          "Die erste Runde locker, erst danach im Wettkampftempo."
+        ],
+        "leichter": "Der Weg zum Gitter ist kürzer.",
+        "schwerer": "Hin nur mit dem schwächeren Fuß dribbeln oder unterwegs eine Finte zeigen."
+      },
+      {
+        "id": "zollstation",
+        "halle": true,
+        "title": "Zollstation",
+        "goal": "Ziel: Aufwärmen mit Dribbling, Kopf hoch und schnellem Richtungswechsel",
+        "coachTip": "Lobe Kinder, die vor einem besetzten Tor früh abdrehen – das zeigt, dass der Blick vom Ball weggeht.",
+        "materials": "{max(1, k - 2 * ceil(k/14))} Bälle · {2 * ceil(k/2)} Hütchen · {floor(k/2)} Leibchen · {pylonCountForBoundary(fieldWidthMeters(16, 0.5, k))} gelbe Pilonen zur Feldmarkierung",
+        "dims": "{fieldDims(16, 0.5, k)}",
+        "diagram": {
+          "scene": {
+            "w": 20,
+            "l": 14,
+            "objScale": 1.8,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 3.8499999999999996,
+                "y": 3.4
+              },
+              {
+                "t": "cone",
+                "x": 5.75,
+                "y": 3.4
+              },
+              {
+                "t": "cone",
+                "x": 8.05,
+                "y": 1.4
+              },
+              {
+                "t": "cone",
+                "x": 9.95,
+                "y": 1.4
+              },
+              {
+                "t": "cone",
+                "x": 15.05,
+                "y": 3.2
+              },
+              {
+                "t": "cone",
+                "x": 16.95,
+                "y": 3.2
+              },
+              {
+                "t": "cone",
+                "x": 10.05,
+                "y": 6.4
+              },
+              {
+                "t": "cone",
+                "x": 11.95,
+                "y": 6.4
+              },
+              {
+                "t": "cone",
+                "x": 2.45,
+                "y": 9.8
+              },
+              {
+                "t": "cone",
+                "x": 4.35,
+                "y": 9.8
+              },
+              {
+                "t": "cone",
+                "x": 17.05,
+                "y": 11.4
+              },
+              {
+                "t": "cone",
+                "x": 18.95,
+                "y": 11.4
+              },
+              {
+                "t": "cone",
+                "x": 8.65,
+                "y": 12
+              },
+              {
+                "t": "cone",
+                "x": 10.549999999999999,
+                "y": 12
+              },
+              {
+                "t": "p",
+                "x": 1.6,
+                "y": 0.9,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 2.35,
+                "y": 0.6000000000000001
+              },
+              {
+                "t": "p",
+                "x": 16,
+                "y": 6.8,
+                "team": "r",
+                "label": "Z"
+              },
+              {
+                "t": "p",
+                "x": 13.2,
+                "y": 0.6,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "ball",
+                "x": 13.95,
+                "y": 0.3
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 8.8,
+                "team": "r"
+              },
+              {
+                "t": "ball",
+                "x": 7.75,
+                "y": 8.5
+              },
+              {
+                "t": "p",
+                "x": 12.8,
+                "y": 10,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 13.55,
+                "y": 9.7
+              },
+              {
+                "t": "p",
+                "x": 1.2,
+                "y": 6.2,
+                "team": "r"
+              },
+              {
+                "t": "ball",
+                "x": 1.95,
+                "y": 5.9
+              },
+              {
+                "t": "p",
+                "x": 6.2,
+                "y": 12.4,
+                "team": "b",
+                "label": "Z"
+              },
+              {
+                "t": "p",
+                "x": 15,
+                "y": 12.6,
+                "team": "r"
+              },
+              {
+                "t": "ball",
+                "x": 15.75,
+                "y": 12.299999999999999
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  2.9,
+                  1.1
+                ],
+                "to": [
+                  6.4,
+                  5.4
+                ],
+                "step": 1,
+                "at": 0.25
+              },
+              {
+                "t": "run",
+                "from": [
+                  16,
+                  6.2
+                ],
+                "to": [
+                  16,
+                  3.5
+                ],
+                "step": 2,
+                "at": 0.45
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  14.3,
+                  1.2
+                ],
+                "to": [
+                  8.6,
+                  8.4
+                ],
+                "bend": -0.9,
+                "step": 3,
+                "at": 0.5
+              }
+            ],
+            "caption": "Z = Zöllner*in · sperrt Tore fürs andere Team"
+          }
+        },
+        "added": "2026-12-24",
+        "aufbau": [
+          "Im Feld stehen viele Hütchentore, ca. 1,5 m breit – ungefähr halb so viele Tore wie Kinder.",
+          "Zwei Teams, eines trägt Leibchen. Jedes Team stellt eine Zöllner*in (<b>Z</b>) ohne Ball, ab 15 Kindern sind es zwei je Team.",
+          "Alle anderen haben einen Ball."
+        ],
+        "ablauf": [
+          "Auf „Los!“ dribbelt <b>A</b> durch ein offenes Tor: ein Punkt fürs Team.",
+          "<b>Z</b> läuft zu einem Tor und stellt sich hinein. Dieses Tor ist jetzt fürs andere Team geschlossen.",
+          "<b>B</b> sieht das, dreht ab und sucht ein anderes Tor."
+        ],
+        "regeln": [
+          "Zöllner*innen sperren nur mit dem Körper, den Ball dürfen sie nicht wegspielen. Nach drei Sekunden müssen sie zu einem anderen Tor.",
+          "Niemand dribbelt zweimal hintereinander durch dasselbe Tor.",
+          "Eine Runde dauert eine Minute, danach zählen die Teams ihre Punkte zusammen und die Zöllner*innen wechseln.",
+          "Die erste Runde läuft ohne Zöllner*innen und in ruhigem Tempo."
+        ],
+        "leichter": "Nur eine Zöllner*in für beide Teams.",
+        "schwerer": "Der Punkt zählt nur, wenn das Kind vor dem Tor eine Finte macht."
       }
     ]
   }
