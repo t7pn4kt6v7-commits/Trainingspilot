@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.231 · TSV Wetschen</title>
+<title>Trainingspilot v5.232 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.231 (Stand: siehe Chat-Verlauf)
+  Version: 5.232 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,9 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.232 - Urheberhinweis als Zeile unter der Startseite (.start-copyright, ausgeblendet sobald ein Plan in
+         #result steht); Info-Panel: fehlende Symbole in V3_FEAT ergaenzt, Zeilen brachen sonst Wort fuer Wort
+         um
   v5.231 - 20 neue Aufwaermuebungen: je fuenf fuer D-, C-, B- und A-Jugend (vorher je drei), mit 3D-Bild, 19
          davon hallentauglich
   v5.230 - Fehler aus dem Komplett-Test: SAVED_PLANS_MAX 10 mit trimSavedPlans (nur vergangene Trainings fallen
@@ -2231,6 +2234,11 @@
   .intro-toggle-close:hover{background:rgba(255,255,255,0.18);}
   .intro-feature-list{margin:0;padding-left:20px;color:#E7EDE5;font-size:13.5px;line-height:1.7;}
   .intro-feature-list li{margin-bottom:4px;}
+  .start-copyright{margin:18px 0 6px;text-align:center;font-size:12px;line-height:1.5;color:#6B6656;}
+  .start-copyright span{white-space:nowrap;}
+  .start-copyright-dot{white-space:pre !important;}
+  @media (max-width:350px){.start-copyright span{display:block;}.start-copyright .start-copyright-dot{display:none;}}
+  #result:not(:empty) + .start-copyright{display:none;}
   .form-header-text{min-width:0;flex:1;}
   .club-logo{width:64px;height:auto;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.25));}
   @media (max-width:480px){
@@ -3446,6 +3454,7 @@
   .ui-v3 .intro-feature-list{list-style:none !important;padding:0 !important;display:grid;gap:10px;}
   .ui-v3 .intro-feature-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;}
   .ui-v3 .intro-feature-list li::before{content:none !important;}
+  .ui-v3 .intro-feature-list li:not(:has(.feat-ic)){display:block;} /* Emoji ohne Eintrag in V3_FEAT: normale Zeile statt schmaler Spalte */
   .ui-v3 .feat-ic{width:34px;height:34px;border-radius:10px;background:rgba(242,177,52,.16);color:var(--sun);display:flex;align-items:center;justify-content:center;}
   .ui-v3 .feat-ic .ic{width:19px;height:19px;margin:0 !important;}
   /* --- Plan --- */
@@ -3475,7 +3484,7 @@
   .ui-v3 .v2-new .ic{width:12px;height:12px;margin:0 !important;}
   .ui-v3 .v2-list-foot,.ui-v3 .v2-list-foot *{color:var(--on-bg-muted);}
   .ui-v3 .v2-list-foot button{color:var(--sun) !important;border-radius:var(--r-s) !important;display:inline-flex !important;align-items:center;}
-  .ui-v3 .plan-footer,.ui-v3 .footer-note,.ui-v3 .result-footer{color:var(--on-bg-muted) !important;}
+  .ui-v3 .plan-footer,.ui-v3 .footer-note,.ui-v3 .result-footer,.ui-v3 .start-copyright{color:var(--on-bg-muted) !important;}
   /* Übungskarte */
   .ui-v3 .phase-section-label{font-family:'Work Sans',sans-serif !important;font-size:12px !important;font-weight:700 !important;letter-spacing:.09em !important;text-transform:uppercase !important;color:var(--muted) !important;border:0 !important;padding:0 !important;margin:18px 0 6px !important;}
   .ui-v3 .phase-goal{color:var(--ink) !important;font-weight:600 !important;}
@@ -3570,7 +3579,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.231</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.232</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3719,6 +3728,8 @@
   </div>
 
   <div id="result"></div>
+  <!-- Nur auf der Startseite sichtbar: Sobald in #result ein Plan steht, blendet die CSS-Regel .start-copyright die Zeile aus. -->
+  <p class="start-copyright"><span>© 2026 Hennes Liethmann</span><span class="start-copyright-dot"> · </span><span>Alle Rechte vorbehalten</span></p>
 
 </div>
 
@@ -5541,7 +5552,7 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.231';
+  var APP_VERSION = '5.232';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
@@ -11538,7 +11549,8 @@ var scriptStartTime = Date.now();
     ['🧑‍✈️', 'info'], ['👍', 'thumbs-up'], ['👎', 'thumbs-down'], ['🔁', 'repeat-2'], ['✓', 'check'], ['✕', 'x'],
     ['‹', 'chevron-left'], ['⏱', 'timer'], ['👥', 'users-round'], ['📋', 'list-checks'], ['☀', 'sun'], ['🏠', 'house'], ['📘', 'book-open'], ['🔓', 'lock-open'], ['🔀', 'shuffle'], ['✏️', 'pencil'], ['⚽', 'goal']
   ];
-  var V3_FEAT = { '✕': 'x', '🧭': 'route', '🔓': 'lock-open', '⚽': 'goal', '🔀': 'shuffle', '⏱️': 'timer', '✏️': 'pencil', '🎒': 'backpack', '💬': 'message-circle', '📲': 'smartphone', '💾': 'save' };
+  var V3_FEAT = { '✕': 'x', '🧭': 'route', '🔓': 'lock-open', '⚽': 'goal', '🔀': 'shuffle', '⏱️': 'timer', '✏️': 'pencil', '🎒': 'backpack', '💬': 'message-circle', '📲': 'smartphone', '💾': 'save',
+    '🎯': 'goal', '🏠': 'house', '🤝': 'handshake', '✨': 'sparkles', '☑️': 'check', '👋': 'hand' };
   function v3SwapLead(el){
     if(!el || el.__v3){ return; }
     var first = el.firstChild;
