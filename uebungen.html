@@ -95,7 +95,7 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
     var a = html.indexOf('// EXERCISE_ENGINE_START'), b = html.indexOf('// EXERCISE_ENGINE_END');
     var m = html.match(/<script type="application\/json" id="exercise-data">([\s\S]*?)<\/script>/);
     if(a < 0 || b < a || !m){ fail('Die Übungen konnten in index.html nicht gefunden werden.'); return; }
-    eng = new Function(html.slice(a, b) + ';return { compileTemplate: compileTemplate, diagramScene: diagramScene, setTrainerCount: typeof setTrainerCount === "function" ? setTrainerCount : null };')();
+    eng = new Function(html.slice(a, b) + ';return { compileTemplate: compileTemplate, diagramScene: diagramScene, exerciseSourceLabel: typeof exerciseSourceLabel === "function" ? exerciseSourceLabel : null, setTrainerCount: typeof setTrainerCount === "function" ? setTrainerCount : null };')();
     var v = html.match(/var APP_VERSION = '([0-9.]+)'/);
     var data = JSON.parse(m[1]).tiers || {};
     TIERS.forEach(function(t){
@@ -127,7 +127,9 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
     if(e.leichter){ h += '<p><b>Leichter:</b> ' + rich(e.leichter) + '</p>'; }
     if(e.schwerer){ h += '<p><b>Schwerer:</b> ' + rich(e.schwerer) + '</p>'; }
     if(e.coachTip){ h += '<div class="tip"><b>Darauf achten:</b> ' + esc(e.coachTip) + '</div>'; }
-    if(e.sources && e.sources.length){ h += '<div class="src">Quellen (Anregung): ' + e.sources.map(function(u){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 44)) + '</a>'; }).join(' · ') + '</div>'; }
+    var quelle = eng.exerciseSourceLabel ? eng.exerciseSourceLabel(e) : '';
+    if(quelle){ h += '<div class="src"><b>Quelle:</b> ' + esc(quelle) + '</div>'; }
+    if(e.sources && e.sources.length){ h += '<div class="src">Zum Nachlesen: ' + e.sources.map(function(u){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 44)) + '</a>'; }).join(' · ') + '</div>'; }
     return h + '</div></article>';
   }
   function apply(){

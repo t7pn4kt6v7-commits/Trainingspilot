@@ -15,7 +15,7 @@ Der Agent ergänzt die Übungsbibliothek auf Knopfdruck um neue Übungen. Damit 
 - **Umfang „bedarf“:** nur Bereiche mit Rückmeldungen oder weniger als 4 Übungen.
 - **Internet-Recherche (Standard: an):** Vor jeder Übung sucht Claude im Internet nach passenden Übungsideen. Dafür nutzt er die serverseitige Websuche und den Seitenabruf der Claude API, mit Vorrang für DFB, Landesverbände, fussball.de und Trainerausbildung. Das Ergebnis ist eine kurze Ideenliste mit Quellen.
 - **Aus der Recherche wird eine eigene Übung.** Claude übernimmt die Spielidee, formuliert aber alles selbst neu und passt es an die Regeln der Bibliothek an: Alter, Sicherheit, vorhandenes Material, Formeln. Wörtliche Übernahmen sind ausgeschlossen, damit keine fremden Texte im Repository landen.
-- **Quellen:** Sie stehen im Pull Request und im Feld `sources` der Übung; die App zeigt sie nicht an. Übernommen werden nur Adressen, die tatsächlich in der Recherche vorkamen, erfundene Links verwirft der Agent.
+- **Quellen:** Sie stehen im Pull Request und im Feld `sources` der Übung; die App zeigt daraus den Namen der Quelle. Übernommen werden nur Adressen, die tatsächlich in der Recherche vorkamen, erfundene Links verwirft der Agent.
 - **Webinhalte sind nicht vertrauenswürdig.** Sie gelangen nur als gekennzeichnete Zitate zu Claude. Die Ausgabe bleibt auf das feste Schema beschränkt und wird geprüft; ein Mensch gibt frei.
 
 ## Ablauf

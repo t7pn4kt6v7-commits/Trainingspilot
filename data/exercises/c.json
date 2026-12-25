@@ -141,7 +141,8 @@
           "Finte vorgeben: Übersteiger, Ausfallschritt, Ball anziehen."
         ],
         "leichter": "Nur ein Ball: B verteidigt ohne Ball.",
-        "schwerer": "Wer zuerst durch das Tor ist, bekommt einen Punkt."
+        "schwerer": "Wer zuerst durch das Tor ist, bekommt einen Punkt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "doppelpass-dribbling-unter-zeitdruck",
@@ -295,7 +296,8 @@
           "Danach tauschen A und P die Rollen."
         ],
         "leichter": "Ohne Zeitmessung.",
-        "schwerer": "Doppelpass nur mit dem schwächeren Fuß."
+        "schwerer": "Doppelpass nur mit dem schwächeren Fuß.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ball-schneller-als-laeufer",
@@ -569,7 +571,8 @@
           "Langer Pass mit dem Spann in den Lauf, nicht einfach draufschießen."
         ],
         "leichter": "Abstand 20 m.",
-        "schwerer": "Ein*e Gegenspieler*in stört jede Gruppe."
+        "schwerer": "Ein*e Gegenspieler*in stört jede Gruppe.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "passfolge-mit-tempowechsel",
@@ -680,7 +683,8 @@
           "Wer den Ball verliert, geht in die Mitte."
         ],
         "leichter": "Zwei Kontakte auch bei „Tempo!“.",
-        "schwerer": "Zwei Spieler*innen pressen."
+        "schwerer": "Zwei Spieler*innen pressen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ueber-den-dritten-in-die-tiefe",
@@ -964,7 +968,8 @@
           "Nach jedem Versuch Zuspielpunkt wechseln."
         ],
         "leichter": "Ball erst stoppen, dann schießen.",
-        "schwerer": "Direkt schießen."
+        "schwerer": "Direkt schießen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "distanzschuss-nach-ballmitnahme",
@@ -1085,7 +1090,8 @@
           "Zuspielrichtung regelmäßig wechseln."
         ],
         "leichter": "Abstand 16 m.",
-        "schwerer": "Nur ein Kontakt vor dem Schuss."
+        "schwerer": "Nur ein Kontakt vor dem Schuss.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "schuss-und-nachschuss",
@@ -1408,7 +1414,8 @@
           "Trainer*in friert ab und zu ein: Welche Zone war frei?"
         ],
         "leichter": "Ein*e Joker*in spielt mit dem Team in Ballbesitz.",
-        "schwerer": "Höchstens zwei Kontakte."
+        "schwerer": "Höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "tiefenlaeufe-hinter-die-kette",
@@ -1551,7 +1558,8 @@
           "Startet A zu früh (vor dem Pass über der Linie), gilt das als „Abseits“."
         ],
         "leichter": "Z gibt ein Handzeichen vor dem Pass.",
-        "schwerer": "Ein*e Verteidiger*in läuft mit zurück."
+        "schwerer": "Ein*e Verteidiger*in läuft mit zurück.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "vier-tore-spiel-mit-verlagerung",
@@ -1884,7 +1892,7 @@
           }
         },
         "sources": [
-          "https://training-service.fussball.de/fileadmin/_dfbdam/87257-377-c-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/87257-377-c-te.pdf",
           "https://www.sportsessionplanner.com/s/fCd4i/3-1-Rotations.html"
         ],
         "added": "2026-11-27",
@@ -2016,7 +2024,8 @@
           "Nach Ballgewinn oder Tor neu starten, nach 4–5 Durchgängen Rollen tauschen."
         ],
         "leichter": "A dribbelt nur mit halbem Tempo.",
-        "schwerer": "V darf nach Ballgewinn auf ein zweites Tor kontern."
+        "schwerer": "V darf nach Ballgewinn auf ein zweites Tor kontern.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "2-gegen-2-auf-grossfeld-tore",
@@ -2163,7 +2172,8 @@
           "Nach jeder Aktion neu starten."
         ],
         "leichter": "A und B dürfen nur passen, nicht dribbeln.",
-        "schwerer": "Tor zählt nur nach Doppelpass."
+        "schwerer": "Tor zählt nur nach Doppelpass.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "verteidigen-und-kontern",
@@ -2724,7 +2734,8 @@
           "Tor zählt nur, wenn der Ball vorher mindestens einmal durch einen Korridor lief."
         ],
         "leichter": "Im Korridor darf nicht angegriffen werden.",
-        "schwerer": "Im Korridor höchstens zwei Kontakte."
+        "schwerer": "Im Korridor höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "anspielstation-im-rueckraum",
@@ -2911,7 +2922,8 @@
           "Rolle R regelmäßig wechseln."
         ],
         "leichter": "R darf nicht angegriffen werden.",
-        "schwerer": "R spielt mit höchstens zwei Kontakten."
+        "schwerer": "R spielt mit höchstens zwei Kontakten.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "durchs-erste-drittel",
@@ -3579,7 +3591,8 @@
           "Auf saubere Landungen achten: lieber ein Element weniger, aber korrekt."
         ],
         "leichter": "Hürden weglassen.",
-        "schwerer": "Sprint mit Ball."
+        "schwerer": "Sprint mit Ball.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "reaktionsparcours-mit-ball",
@@ -3671,7 +3684,8 @@
           "Nach 30 Sekunden Rollen tauschen."
         ],
         "leichter": "Nur „links“ und „rechts“.",
-        "schwerer": "R zeigt nur mit der Hand, ohne zu rufen."
+        "schwerer": "R zeigt nur mit der Hand, ohne zu rufen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "speed-technik-zirkel",
@@ -3932,7 +3946,8 @@
           "Nach 6–8 Schüssen TW wechseln."
         ],
         "leichter": "Werfen statt schießen.",
-        "schwerer": "Schusspunkt erst kurz vorher ansagen."
+        "schwerer": "Schusspunkt erst kurz vorher ansagen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "abschlag-und-kommunikation-mit-der-abwehr",
@@ -4060,7 +4075,8 @@
           "Erst coachen, dann abschlagen."
         ],
         "leichter": "Nur Abwurf.",
-        "schwerer": "Ein*e Gegenspieler*in stellt eine Zielzone zu."
+        "schwerer": "Ein*e Gegenspieler*in stellt eine Zielzone zu.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "allein-vor-dem-torwart",
@@ -4601,7 +4617,8 @@
           "Arme nicht gegen den Gegner einsetzen."
         ],
         "leichter": "Nur eine Spieler*in springt, die andere steht still.",
-        "schwerer": "W wirft etwas ungenauer."
+        "schwerer": "W wirft etwas ungenauer.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "kopfball-nach-flanke",
@@ -4714,7 +4731,8 @@
           "Wenige Wiederholungen, dann Rollen tauschen."
         ],
         "leichter": "F wirft statt zu flanken.",
-        "schwerer": "Ein*e Verteidiger*in springt mit."
+        "schwerer": "Ein*e Verteidiger*in springt mit.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "kopfball-mit-anlauf",
@@ -5020,7 +5038,8 @@
           "Nach Ballgewinn müssen mindestens drei Spieler*innen Richtung gegnerisches Tor laufen."
         ],
         "leichter": "Tor nach schnellem Umschalten zählt doppelt.",
-        "schwerer": "Tor zählt nur innerhalb von 10 Sekunden nach Ballgewinn."
+        "schwerer": "Tor zählt nur innerhalb von 10 Sekunden nach Ballgewinn.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "kontertor-nach-balleroberung",
@@ -5219,7 +5238,8 @@
           "Danach zählt nur noch das große Tor."
         ],
         "leichter": "10 Sekunden zählen.",
-        "schwerer": "6 Sekunden zählen."
+        "schwerer": "6 Sekunden zählen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "gegenpressing-zone",
@@ -5939,7 +5959,8 @@
           "Konsequent durchziehen – gerade im Wachstum senkt das das Verletzungsrisiko."
         ],
         "leichter": "Kürzere Bahnen.",
-        "schwerer": "Antritte nach Signal der Trainer*in."
+        "schwerer": "Antritte nach Signal der Trainer*in.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ballnahes-aufwaermen-mit-tempowechsel",
@@ -6086,7 +6107,8 @@
           "Tempowechsel unregelmäßig einstreuen."
         ],
         "leichter": "Nur „locker“ und „Stopp“.",
-        "schwerer": "Nach „Antritt“ eine Finte."
+        "schwerer": "Nach „Antritt“ eine Finte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "rondo-treppe",
@@ -6791,7 +6813,8 @@
           "Die ersten zwei Minuten nur mit der Hand und in lockerem Tempo spielen."
         ],
         "leichter": "Fünf Pässe reichen für einen Punkt.",
-        "schwerer": "Nach „Fuß!“ sind höchstens drei Kontakte erlaubt."
+        "schwerer": "Nach „Fuß!“ sind höchstens drei Kontakte erlaubt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "farben-verkehrt",

@@ -142,7 +142,8 @@
           "Das nächste Kind startet, wenn <b>A</b> am zweiten Tor ist."
         ],
         "leichter": "Nur Richtungswechsel, keine Finte.",
-        "schwerer": "Jede Runde eine andere Finte vorgeben."
+        "schwerer": "Jede Runde eine andere Finte vorgeben.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "doppelkontakt-slalom",
@@ -261,7 +262,8 @@
           "Zeit mit dem letzten eigenen Versuch vergleichen."
         ],
         "leichter": "Erst ohne Zeitmessung üben.",
-        "schwerer": "Doppelkontakt nur mit dem schwächeren Fuß."
+        "schwerer": "Doppelkontakt nur mit dem schwächeren Fuß.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "dribbel-torschuss-duell",
@@ -562,7 +564,8 @@
           "Danach Positionen im Uhrzeigersinn wechseln."
         ],
         "leichter": "Kind 2 darf den Ball vor dem Zurückspielen stoppen.",
-        "schwerer": "Alles mit höchstens einem Kontakt."
+        "schwerer": "Alles mit höchstens einem Kontakt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "doppelraute",
@@ -688,7 +691,8 @@
           "Nach ein paar Durchgängen die Laufrichtung umdrehen."
         ],
         "leichter": "Ohne Körpertäuschung.",
-        "schwerer": "Nur zwei Kontakte pro Kind."
+        "schwerer": "Nur zwei Kontakte pro Kind.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "zick-zack-rundlauf",
@@ -993,7 +997,8 @@
           "Nach jeder Aktion Rollen wechseln."
         ],
         "leichter": "V steht nur da und bewegt sich nicht.",
-        "schwerer": "V verteidigt richtig mit."
+        "schwerer": "V verteidigt richtig mit.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "konter-abschluss",
@@ -1165,7 +1170,8 @@
           "Schnell abschließen, bevor V Hilfe bekommt. Danach Rollen wechseln."
         ],
         "leichter": "V startet erst, wenn A den Ball hat.",
-        "schwerer": "Nach 8 Sekunden kommt ein*e zweite*r Verteidiger*in dazu."
+        "schwerer": "Nach 8 Sekunden kommt ein*e zweite*r Verteidiger*in dazu.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "diagonalpass-kombination-beidfuessig",
@@ -1294,7 +1300,8 @@
           "Danach auf der anderen Seite anstellen."
         ],
         "leichter": "Ball stoppen, dann schießen.",
-        "schwerer": "Direkt nach der Annahme schießen (zwei Kontakte)."
+        "schwerer": "Direkt nach der Annahme schießen (zwei Kontakte).",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "torschuss-raute",
@@ -1634,7 +1641,8 @@
           "Zehn Pässe in Folge = 1 Punkt. Doppelpässe laut mitzählen."
         ],
         "leichter": "Zwei Neutrale.",
-        "schwerer": "Höchstens zwei Kontakte, Neutrale nur einer."
+        "schwerer": "Höchstens zwei Kontakte, Neutrale nur einer.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "blindpass-vorbereitung",
@@ -1758,7 +1766,8 @@
           "Trainer*in fragt ab und zu: „Wo war der freie Mitspieler, bevor du den Ball bekommen hast?“"
         ],
         "leichter": "Ohne Störer*in.",
-        "schwerer": "Pass nur direkt (ein Kontakt)."
+        "schwerer": "Pass nur direkt (ein Kontakt).",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "neun-felder-spiel",
@@ -2054,7 +2063,8 @@
           "Reichen die Felder nicht, wechseln sich die Paare ab."
         ],
         "leichter": "Feld breiter machen.",
-        "schwerer": "Tor zählt nur nach einer Finte."
+        "schwerer": "Tor zählt nur nach einer Finte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "zangenzweikampf",
@@ -2178,7 +2188,8 @@
           "Reichen die Felder nicht, wechseln sich die Gruppen ab."
         ],
         "leichter": "Rot darf nur dribbeln, nicht passen.",
-        "schwerer": "Nach Ballgewinn darf Blau auf ein Tor gegenüber kontern."
+        "schwerer": "Nach Ballgewinn darf Blau auf ein Tor gegenüber kontern.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "zahlenfussball",
@@ -2379,7 +2390,8 @@
           "Ab 10 Kindern immer zwei Nummern rufen und 2 gegen 2 spielen, damit niemand lange wartet."
         ],
         "leichter": "Flaches statt hohes Zuspiel.",
-        "schwerer": "Der Abschluss muss innerhalb von 8 Sekunden fallen."
+        "schwerer": "Der Abschluss muss innerhalb von 8 Sekunden fallen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "abdraengen-zur-seitenlinie",
@@ -2762,7 +2774,8 @@
           "Ein langer Ball direkt von der Aufbau- in die Angriffszone zählt nicht."
         ],
         "leichter": "Ein Kind pro Team darf in der Mitte nicht angegriffen werden.",
-        "schwerer": "In der Aufbauzone höchstens zwei Kontakte."
+        "schwerer": "In der Aufbauzone höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "rautenaufbau",
@@ -2952,7 +2965,8 @@
           "Die zentrale Position regelmäßig wechseln."
         ],
         "leichter": "Z darf nicht angegriffen werden.",
-        "schwerer": "Z höchstens zwei Kontakte."
+        "schwerer": "Z höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "herausspielen-3-plus-1-gegen-2",
@@ -3440,7 +3454,8 @@
           "Schrittmuster jede Runde wechseln."
         ],
         "leichter": "Langsam und sauber, ohne Sprint.",
-        "schwerer": "Am Hütchen einen Ball annehmen und zurückdribbeln."
+        "schwerer": "Am Hütchen einen Ball annehmen und zurückdribbeln.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "reaktionslauf-mit-partner",
@@ -3526,7 +3541,8 @@
           "Reichen die Felder nicht, wechseln sich die Paare ab."
         ],
         "leichter": "Z sagt die Richtung zusätzlich laut an.",
-        "schwerer": "A läuft in die Gegenrichtung."
+        "schwerer": "A läuft in die Gegenrichtung.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "hasenjagd",
@@ -3786,7 +3802,8 @@
           "Nach 4–5 Würfen wechselt die Torwartrolle."
         ],
         "leichter": "Nur zuwerfen, kein Abrollen.",
-        "schwerer": "Bälle etwas seitlich werfen."
+        "schwerer": "Bälle etwas seitlich werfen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "reflexparcours",
@@ -3929,7 +3946,8 @@
           "Nach jeder Runde wechselt die Torwartrolle."
         ],
         "leichter": "Werfen statt schießen.",
-        "schwerer": "Die Reihenfolge der Schusspunkte ruft die Trainer*in spontan."
+        "schwerer": "Die Reihenfolge der Schusspunkte ruft die Trainer*in spontan.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "hohe-baelle-pfluecken",
@@ -4258,7 +4276,8 @@
           "Nach 3–4 Kopfbällen längere Pause, dann Rollen tauschen."
         ],
         "leichter": "Ball fangen statt köpfen, nur die Bewegung üben.",
-        "schwerer": "Abstand 3 m."
+        "schwerer": "Abstand 3 m.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "kopfball-nach-zuspiel-im-sprung",
@@ -4345,7 +4364,8 @@
           "Höchstens 4–5 Kopfbälle, dann lange Pause und Rollen tauschen."
         ],
         "leichter": "Ohne Sprung köpfen.",
-        "schwerer": "Mit kurzem Anlauf springen."
+        "schwerer": "Mit kurzem Anlauf springen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "kopfball-ins-huetchentor",
@@ -4647,7 +4667,8 @@
           "Kein Stopp beim Ballwechsel, direkt weiterspielen."
         ],
         "leichter": "Kontertore größer machen.",
-        "schwerer": "Kontertor zählt nur innerhalb von 5 Sekunden nach Ballgewinn."
+        "schwerer": "Kontertor zählt nur innerhalb von 5 Sekunden nach Ballgewinn.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "sechs-sekunden-gegenpressing",
@@ -4829,7 +4850,8 @@
           "Schafft Blau es in 6 Sekunden nicht, darf Rot ohne Pressing bis zum Abschluss spielen."
         ],
         "leichter": "8 Sekunden zählen.",
-        "schwerer": "Ballgewinn innerhalb der 6 Sekunden zählt einen Extrapunkt."
+        "schwerer": "Ballgewinn innerhalb der 6 Sekunden zählt einen Extrapunkt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "konter-auf-vier-dribbeltore",
@@ -5401,7 +5423,8 @@
           "Konsequent durchziehen – Aktivierung senkt das Verletzungsrisiko."
         ],
         "leichter": "Kürzere Bahnen.",
-        "schwerer": "Am Ende jeder Bahn ein kurzer Sprint."
+        "schwerer": "Am Ende jeder Bahn ein kurzer Sprint.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "partner-reaktionsstaffel",
@@ -5506,7 +5529,8 @@
           "Locker bleiben – es geht ums Warmwerden."
         ],
         "leichter": "Z startet erst eine Sekunde später.",
-        "schwerer": "Aus der Bauchlage starten."
+        "schwerer": "Aus der Bauchlage starten.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ballzirkulation-in-drei-farben",
@@ -6078,7 +6102,8 @@
           "Zum Schluss mit einem Ball: Welche Gruppe schafft zuerst 20 Pässe in der richtigen Reihenfolge?"
         ],
         "leichter": "Nur ein Ball, und jede Nummer wird vor dem Pass laut gerufen.",
-        "schwerer": "Höchstens zwei Kontakte und niemand darf rufen."
+        "schwerer": "Höchstens zwei Kontakte und niemand darf rufen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "spiegelduell",
@@ -6212,7 +6237,8 @@
           "Nach fünf Duellen eine neue Partner*in suchen."
         ],
         "leichter": "Die Hütchen stehen enger zusammen.",
-        "schwerer": "<b>A</b> darf vor dem Antippen bis zu drei Täuschungen machen."
+        "schwerer": "<b>A</b> darf vor dem Antippen bis zu drei Täuschungen machen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "drei-gewinnt-dribbeln",
@@ -6446,7 +6472,8 @@
           "Die erste Runde locker, erst danach im Wettkampftempo."
         ],
         "leichter": "Der Weg zum Gitter ist kürzer.",
-        "schwerer": "Hin nur mit dem schwächeren Fuß dribbeln oder unterwegs eine Finte zeigen."
+        "schwerer": "Hin nur mit dem schwächeren Fuß dribbeln oder unterwegs eine Finte zeigen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "zollstation",
@@ -6702,7 +6729,8 @@
           "Die erste Runde läuft ohne Zöllner*innen und in ruhigem Tempo."
         ],
         "leichter": "Nur eine Zöllner*in für beide Teams.",
-        "schwerer": "Der Punkt zählt nur, wenn das Kind vor dem Tor eine Finte macht."
+        "schwerer": "Der Punkt zählt nur, wenn das Kind vor dem Tor eine Finte macht.",
+        "quelle": "Eigene Übung"
       }
     ]
   }

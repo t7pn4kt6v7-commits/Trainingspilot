@@ -114,7 +114,8 @@
           "Nach jedem Durchgang Rollen tauschen."
         ],
         "leichter": "V startet zwei Meter weiter hinten.",
-        "schwerer": "V startet seitlich auf gleicher Höhe."
+        "schwerer": "V startet seitlich auf gleicher Höhe.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "spielnahe-isolationsuebung-mit-abschluss",
@@ -256,7 +257,8 @@
           "Danach stellen sich beide wieder an, Startpunkte wechseln."
         ],
         "leichter": "Ball näher bei A zuspielen.",
-        "schwerer": "Zuspiel hoch statt flach."
+        "schwerer": "Zuspiel hoch statt flach.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "aufdrehen-mit-gegner-im-ruecken",
@@ -570,7 +572,8 @@
           "Gelungene Kombinationen laut mitzählen."
         ],
         "leichter": "Neutrale ohne Kontaktbegrenzung.",
-        "schwerer": "Alle höchstens zwei Kontakte."
+        "schwerer": "Alle höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "verlagerungsspiel-mit-systemvorgabe",
@@ -749,7 +752,8 @@
         ],
         "regeln": [],
         "leichter": "Nach der Verlagerung darf Rot 3 Sekunden nicht angreifen.",
-        "schwerer": "Verlagerung in höchstens zwei Kontakten."
+        "schwerer": "Verlagerung in höchstens zwei Kontakten.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "flankenkreuz",
@@ -1189,7 +1193,7 @@
         },
         "sources": [
           "https://dfb.de/fileadmin/_dfbdam/48854-352-a-te.pdf",
-          "https://training-service.fussball.de/fileadmin/_dfbdam/125640-403-b-te.pdf"
+          "https://www.dfb.de/fileadmin/_dfbdam/125640-403-b-te.pdf"
         ],
         "halle": true,
         "added": "2026-11-27",
@@ -1341,7 +1345,8 @@
           "A entscheidet: schnell abschließen oder Tempo rausnehmen."
         ],
         "leichter": "V startet 2 Sekunden später.",
-        "schwerer": "V startet gleichzeitig."
+        "schwerer": "V startet gleichzeitig.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "standardsituationen-freistoss-abschluss",
@@ -1506,7 +1511,8 @@
           "Mehrere Varianten fest einstudieren, nicht nur den direkten Schuss."
         ],
         "leichter": "Ohne Mauer.",
-        "schwerer": "Zwei Verteidiger*innen im Strafraum."
+        "schwerer": "Zwei Verteidiger*innen im Strafraum.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "abschluss-im-2-gegen-1-plus-1",
@@ -1641,7 +1647,7 @@
           }
         },
         "sources": [
-          "https://training-service.fussball.de/fileadmin/_dfbdam/23903-106_ba_ha1.pdf"
+          "https://www.dfb.de/fileadmin/_dfbdam/23903-106_ba_ha1.pdf"
         ],
         "added": "2026-11-03",
         "aufbau": [
@@ -2026,7 +2032,8 @@
           "Danach wieder freier spielen lassen."
         ],
         "leichter": "Zonen größer.",
-        "schwerer": "Höchstens zwei Kontakte."
+        "schwerer": "Höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "freilaufen-gegen-organisierten-gegner",
@@ -2172,7 +2179,8 @@
           "Erobert die Kette den Ball, darf sie über die Mittellinie dribbeln = Punkt."
         ],
         "leichter": "Nur zwei Verteidiger*innen.",
-        "schwerer": "Vier Verteidiger*innen."
+        "schwerer": "Vier Verteidiger*innen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "von-wand-zu-wand",
@@ -2681,7 +2689,7 @@
         },
         "sources": [
           "https://dfb.de/fileadmin/_dfbdam/48854-352-a-te.pdf",
-          "https://training-service.fussball.de/fileadmin/_dfbdam/125640-403-b-te.pdf"
+          "https://www.dfb.de/fileadmin/_dfbdam/125640-403-b-te.pdf"
         ],
         "halle": true,
         "added": "2026-11-27",
@@ -2855,7 +2863,8 @@
           "Ballgewinn innerhalb von 5 Sekunden = „gewonnenes Pressing“ (laut mitzählen)."
         ],
         "leichter": "Rot darf nur passen, nicht dribbeln.",
-        "schwerer": "Ballgewinn innerhalb von 3 Sekunden."
+        "schwerer": "Ballgewinn innerhalb von 3 Sekunden.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "zweikampfintensitaet-im-direkten-duell",
@@ -2955,7 +2964,8 @@
           "Serien von 6–8 Duellen, dann längere Pause und Partnerwechsel."
         ],
         "leichter": "Mit Startabstand von 3 m.",
-        "schwerer": "Wer den Ball hat, muss über eine Linie dribbeln."
+        "schwerer": "Wer den Ball hat, muss über eine Linie dribbeln.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "duell-nach-trainersignal",
@@ -3072,7 +3082,7 @@
           }
         },
         "sources": [
-          "https://training-service.fussball.de/fileadmin/_dfbdam/23903-106_ba_ha1.pdf"
+          "https://www.dfb.de/fileadmin/_dfbdam/23903-106_ba_ha1.pdf"
         ],
         "added": "2026-11-03",
         "aufbau": [
@@ -3280,7 +3290,8 @@
           "Ein direkter Ball von der Abwehr in den Angriff ist verboten und wird zurückgepfiffen."
         ],
         "leichter": "Nur zwei Pressende.",
-        "schwerer": "Höchstens zwei Kontakte im Mittelfeld."
+        "schwerer": "Höchstens zwei Kontakte im Mittelfeld.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "aufbau-gegen-erstes-anlaufen",
@@ -3448,7 +3459,8 @@
           "Kein langes Klären unter Druck – ruhig bleiben und kurz spielen."
         ],
         "leichter": "Nur ein*e Anlaufende*r.",
-        "schwerer": "Drei Anlaufende."
+        "schwerer": "Drei Anlaufende.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "hochpressing-ueberspielen",
@@ -4173,7 +4185,8 @@
           "Saubere Rumpfspannung bei allen Übungen."
         ],
         "leichter": "20 Sekunden pro Station.",
-        "schwerer": "45 Sekunden pro Station."
+        "schwerer": "45 Sekunden pro Station.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "reaktionsschnelligkeit-unter-belastung",
@@ -4261,7 +4274,8 @@
           "Nach jedem Durchgang Rollen tauschen. Saubere Ausführung trotz Vorbelastung."
         ],
         "leichter": "Langsamer Antritt.",
-        "schwerer": "Zwei Richtungswechsel nacheinander."
+        "schwerer": "Zwei Richtungswechsel nacheinander.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "farbsignal-agility",
@@ -4540,7 +4554,8 @@
           "TW sagt laut an, wohin gespielt wird."
         ],
         "leichter": "Gegner läuft nicht an.",
-        "schwerer": "Zwei Gegner laufen an."
+        "schwerer": "Zwei Gegner laufen an.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "reflexparcours-mit-nachfassen",
@@ -4666,7 +4681,8 @@
           "Nach jeder Runde TW wechseln."
         ],
         "leichter": "Werfen statt schießen.",
-        "schwerer": "Schussreihenfolge spontan ansagen."
+        "schwerer": "Schussreihenfolge spontan ansagen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "flanken-abfangen-unter-druck",
@@ -5098,7 +5114,8 @@
           "Arme zum Freihalten des Raums, nicht zum Stoßen."
         ],
         "leichter": "Nur A springt, V steht still.",
-        "schwerer": "Zwei gegen zwei im Strafraum."
+        "schwerer": "Zwei gegen zwei im Strafraum.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "defensiv-kopfball-zur-befreiung",
@@ -5215,7 +5232,8 @@
           "Wenige Wiederholungen, dann Rollen tauschen."
         ],
         "leichter": "Zielzone größer.",
-        "schwerer": "Ein*e Angreifer*in springt mit."
+        "schwerer": "Ein*e Angreifer*in springt mit.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "kopfball-verlaengerung",
@@ -5641,7 +5659,8 @@
         ],
         "regeln": [],
         "leichter": "8 Sekunden.",
-        "schwerer": "Mindestens drei müssen pressen."
+        "schwerer": "Mindestens drei müssen pressen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "konter-ueber-die-spitze",
@@ -5830,7 +5849,8 @@
           "Kein Rückpass in der ersten Aktion. S darf nicht zu früh starten (Abseits im Kopf)."
         ],
         "leichter": "S darf nicht angegriffen werden.",
-        "schwerer": "Abschluss innerhalb von 8 Sekunden."
+        "schwerer": "Abschluss innerhalb von 8 Sekunden.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "sechs-gegen-drei-mit-konter",
@@ -6504,7 +6524,8 @@
           "Intensität wirklich bis auf Trainingsniveau steigern."
         ],
         "leichter": "Ohne Sprints am Ende.",
-        "schwerer": "Sprints mit Ball."
+        "schwerer": "Sprints mit Ball.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ballzirkulation-mit-pressing-einstieg",
@@ -6607,7 +6628,8 @@
           "Wer den Ball verliert, geht in die Mitte."
         ],
         "leichter": "Drei Kontakte erlaubt.",
-        "schwerer": "Zwei Presser*innen."
+        "schwerer": "Zwei Presser*innen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "rondo-mit-seitenwechsel",

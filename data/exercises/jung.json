@@ -174,7 +174,8 @@
           "Tiernamen oft wechseln, damit die Kinder ständig reagieren."
         ],
         "leichter": "Nur zwei Tiere verwenden.",
-        "schwerer": "Weitere Tiere ausdenken, z. B. „Frosch“ = Ball mit der Sohle stoppen und hüpfen."
+        "schwerer": "Weitere Tiere ausdenken, z. B. „Frosch“ = Ball mit der Sohle stoppen und hüpfen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ampel-dribbling",
@@ -331,7 +332,8 @@
           "Farbe zusätzlich mit Handzeichen zeigen."
         ],
         "leichter": "Nur „Rot“ und „Grün“.",
-        "schwerer": "Bei „Rot“ den Ball stoppen und sich einmal um den Ball drehen."
+        "schwerer": "Bei „Rot“ den Ball stoppen und sich einmal um den Ball drehen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "autorennen",
@@ -501,7 +503,8 @@
           "Modi oft und in beliebiger Reihenfolge wechseln."
         ],
         "leichter": "Nur „Vollgas“ und „Ampel rot“.",
-        "schwerer": "„Rückwärtsgang“: Ball mit der Sohle rückwärts ziehen."
+        "schwerer": "„Rückwärtsgang“: Ball mit der Sohle rückwärts ziehen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ab-in-die-garage",
@@ -673,7 +676,7 @@
           }
         },
         "sources": [
-          "https://training-service.fussball.de/fileadmin/_dfbdam/320-bam-sp3-01.pdf"
+          "https://www.dfb.de/fileadmin/_dfbdam/320-bam-sp3-01.pdf"
         ],
         "added": "2026-11-03",
         "aufbau": [
@@ -1114,7 +1117,8 @@
           "Gruppen nicht kleiner als 5 Kinder machen – dann lieber eine Gruppe mit 6."
         ],
         "leichter": "Ball vor dem Pass stoppen und hinlegen.",
-        "schwerer": "Richtung wechseln, sobald Trainer*in klatscht."
+        "schwerer": "Richtung wechseln, sobald Trainer*in klatscht.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "nummern-pass",
@@ -1215,7 +1219,8 @@
           "Am Ende der Reihe geht es rückwärts zurück."
         ],
         "leichter": "Ball vor jedem Pass stoppen und hinlegen.",
-        "schwerer": "Reihenfolge mischen: Trainer*in ruft die nächste Nummer."
+        "schwerer": "Reihenfolge mischen: Trainer*in ruft die nächste Nummer.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "durch-das-tor-zum-freund",
@@ -1704,7 +1709,7 @@
           }
         },
         "sources": [
-          "https://training-service.fussball.de/fileadmin/_dfbdam/51856-355-bam-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/51856-355-bam-te.pdf",
           "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/G-Jugend/G-Jugend_Phase_1_Spielerisches_UEben_Ballschule_0.pdf"
         ],
         "added": "2026-11-27",
@@ -1824,7 +1829,8 @@
           "Turm wieder aufbauen, das nächste Kind startet."
         ],
         "leichter": "Näher an den Turm.",
-        "schwerer": "Erst schießen, wenn der Ball hinter einer Linie liegt."
+        "schwerer": "Erst schießen, wenn der Ball hinter einer Linie liegt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "schatzsuche-im-tor",
@@ -1938,7 +1944,8 @@
           "Am Ende gemeinsam zählen, wer wie viele Schätze hat – ohne Rangliste."
         ],
         "leichter": "Näher ans Tor.",
-        "schwerer": "Nur mit dem schwächeren Fuß schießen."
+        "schwerer": "Nur mit dem schwächeren Fuß schießen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "tor-gewitter",
@@ -2472,7 +2479,7 @@
         },
         "sources": [
           "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/G-Jugend/G-Jugend_Phase_1_Spielerisches_UEben_Ballschule_0.pdf",
-          "https://training-service.fussball.de/fileadmin/_dfbdam/51856-355-bam-te.pdf"
+          "https://www.dfb.de/fileadmin/_dfbdam/51856-355-bam-te.pdf"
         ],
         "added": "2026-11-27",
         "aufbau": [
@@ -2632,7 +2639,8 @@
         ],
         "regeln": [],
         "leichter": "Das Feld größer machen.",
-        "schwerer": "Zwei Bälle im Spiel oder ein Kind stört als Fänger*in."
+        "schwerer": "Zwei Bälle im Spiel oder ein Kind stört als Fänger*in.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "verstecken-vorm-faenger",
@@ -2754,7 +2762,8 @@
           "Fängerrolle nach 1–2 Minuten wechseln."
         ],
         "leichter": "Zwei Bälle im Spiel.",
-        "schwerer": "Zwei Fänger*innen."
+        "schwerer": "Zwei Fänger*innen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "spinne-und-bruecke",
@@ -2897,7 +2906,8 @@
           "Fängerrolle regelmäßig wechseln."
         ],
         "leichter": "Ohne Ball spielen.",
-        "schwerer": "Zwei Fänger*innen."
+        "schwerer": "Zwei Fänger*innen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "burgball",
@@ -3521,7 +3531,8 @@
           "Reichen die Felder nicht, wechseln sich die Paare ab."
         ],
         "leichter": "V darf nur mit halbem Tempo verteidigen.",
-        "schwerer": "Wer den Ball 10 Sekunden behält, bekommt einen Punkt."
+        "schwerer": "Wer den Ball 10 Sekunden behält, bekommt einen Punkt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "rettungsinsel",
@@ -3642,7 +3653,8 @@
           "Wer den Ball erobert, wird Angreifer*in."
         ],
         "leichter": "Zwei Inseln in gegenüberliegenden Ecken.",
-        "schwerer": "Nur 1 Sekunde auf der Insel."
+        "schwerer": "Nur 1 Sekunde auf der Insel.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "hund-und-katze",
@@ -3745,7 +3757,8 @@
           "Nach ca. 20 Sekunden oder wenn der Hund den Ball hat: Rollen tauschen."
         ],
         "leichter": "Hund darf nur gehen, nicht rennen.",
-        "schwerer": "Das Feld kleiner machen."
+        "schwerer": "Das Feld kleiner machen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "torjaeger-duell",
@@ -3860,7 +3873,8 @@
           "Reichen die Felder nicht, wechseln sich die Paare ab."
         ],
         "leichter": "V verteidigt nur mit halbem Tempo.",
-        "schwerer": "Tore zählen nur mit dem schwächeren Fuß."
+        "schwerer": "Tore zählen nur mit dem schwächeren Fuß.",
+        "quelle": "DFB"
       },
       {
         "id": "linienritter",
@@ -4299,7 +4313,8 @@
           "Danach stellt sich die nächste Gruppe an."
         ],
         "leichter": "Tore 2 m breit.",
-        "schwerer": "Jeder Pass ohne vorher zu stoppen."
+        "schwerer": "Jeder Pass ohne vorher zu stoppen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "bruecken-bauen",
@@ -4374,7 +4389,8 @@
           "Nach jedem Versuch Rollen tauschen."
         ],
         "leichter": "Näher an die Brücken.",
-        "schwerer": "Abwechselnd durch beide Brücken passen."
+        "schwerer": "Abwechselnd durch beide Brücken passen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "fluss-fussball",
@@ -4526,7 +4542,7 @@
           }
         },
         "sources": [
-          "https://training-service.fussball.de/fileadmin/_dfbdam/51856-355-bam-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/51856-355-bam-te.pdf",
           "https://www.mobilesport.ch/wp-content/uploads/2016/05/Fussball_in_der_Schule_d.pdf"
         ],
         "added": "2026-11-27",
@@ -4685,7 +4701,8 @@
           "Ohne Ball. Das nächste Kind startet, sobald die Reifen frei sind."
         ],
         "leichter": "Über die Bank gehen statt balancieren.",
-        "schwerer": "Durch die Reifen auf einem Bein hüpfen."
+        "schwerer": "Durch die Reifen auf einem Bein hüpfen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "zahlen-parcours",
@@ -4822,7 +4839,8 @@
         ],
         "regeln": [],
         "leichter": "Trainer*in zeigt die Zahl zusätzlich mit den Fingern.",
-        "schwerer": "Zwei Zahlen nacheinander rufen: „Erst 3, dann 5!“"
+        "schwerer": "Zwei Zahlen nacheinander rufen: „Erst 3, dann 5!“",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "umschalt-fangen",
@@ -4953,7 +4971,8 @@
           "Pfiff in unregelmäßigen Abständen geben."
         ],
         "leichter": "Nur ein*e Fänger*in.",
-        "schwerer": "Alle mit Ball."
+        "schwerer": "Alle mit Ball.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "kaenguru-parcours",
@@ -5247,7 +5266,7 @@
         },
         "sources": [
           "https://www.vibss.de/fileadmin/co_theme/Default/Media/Sportpraxis/Sport_und_Praxis/KiJu/PH_2016_Kinder_Bewegungslandschaften_Drehen_Klettern_Rollen_Gymnastikreifen.pdf",
-          "https://training-service.fussball.de/fileadmin/_dfbdam/51856-355-bam-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/51856-355-bam-te.pdf",
           "https://www.htj.de/fileadmin/01_kinderturnen/04_aktuelle_angebote_und_aktionen/2023_kinderturnkarteikarten_hauptteil.pdf"
         ],
         "added": "2026-11-27",
@@ -5517,7 +5536,8 @@
           "Nach jedem Versuch die Torwartrolle weitergeben."
         ],
         "leichter": "Ball rollen statt schießen.",
-        "schwerer": "Halbhoch werfen statt schießen."
+        "schwerer": "Halbhoch werfen statt schießen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "zick-zack-faenger",
@@ -5622,7 +5642,8 @@
           "Nach 4–5 Bällen wechselt die Torwartrolle."
         ],
         "leichter": "Näher heranrollen.",
-        "schwerer": "Ball etwas fester rollen."
+        "schwerer": "Ball etwas fester rollen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "torwart-ruf",
@@ -5815,7 +5836,7 @@
           }
         },
         "sources": [
-          "https://training-service.fussball.de/fileadmin/_dfbdam/51856-355-bam-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/51856-355-bam-te.pdf",
           "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/G-Jugend/G-Jugend_Phase_1_Spielerisches_UEben_Ballschule_0.pdf"
         ],
         "added": "2026-11-27",
@@ -5935,7 +5956,8 @@
           "Mitzählen: Wie viele Berührungen schafft die Gruppe?"
         ],
         "leichter": "Ball darf einmal aufspringen.",
-        "schwerer": "Nur mit dem Fuß."
+        "schwerer": "Nur mit dem Fuß.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ball-tennis-ueber-die-stange",
@@ -6042,7 +6064,8 @@
           "Der Ball darf einmal aufspringen."
         ],
         "leichter": "Fangen und zurückwerfen erlaubt.",
-        "schwerer": "Ball darf nicht aufspringen."
+        "schwerer": "Ball darf nicht aufspringen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "stirn-tipp-im-reifen",
@@ -6321,7 +6344,8 @@
           "Feld klein halten, damit alle ständig in Aktion sind."
         ],
         "leichter": "Trainer*in ist die einzige Jägerin / der einzige Jäger.",
-        "schwerer": "Alle dribbeln dabei mit Ball."
+        "schwerer": "Alle dribbeln dabei mit Ball.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "feuer-wasser-blitz",
@@ -6471,7 +6495,8 @@
           "Signale selbst vormachen und ruhig übertreiben."
         ],
         "leichter": "Nur zwei Signale.",
-        "schwerer": "Neues Signal ausdenken, z. B. „Wind“ = im Kreis drehen."
+        "schwerer": "Neues Signal ausdenken, z. B. „Wind“ = im Kreis drehen.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "balldiebe",
@@ -6782,7 +6807,8 @@
           "Wer als Letztes übrig bleibt, gewinnt und wird neue*r Fischer*in."
         ],
         "leichter": "Nur zwei Bewegungsarten zur Wahl stellen: laufen oder hüpfen.",
-        "schwerer": "Alle überqueren das Feld mit Ball am Fuß – der Fischer fängt ohne Ball."
+        "schwerer": "Alle überqueren das Feld mit Ball am Fuß – der Fischer fängt ohne Ball.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "eisfangen",
@@ -6937,7 +6963,8 @@
           "Dann neue Fänger*innen bestimmen – welches Fänger-Team schafft am meisten?"
         ],
         "leichter": "Befreien durch einfaches Abklatschen statt durch die Beine krabbeln.",
-        "schwerer": "Alle freien Kinder dribbeln einen Ball; befreit wird mit einem Pass durch die Beine."
+        "schwerer": "Alle freien Kinder dribbeln einen Ball; befreit wird mit einem Pass durch die Beine.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "huetchen-wirbel",
@@ -7165,7 +7192,8 @@
           "Beim Pfiff zählen: Stehen mehr Hütchen, gewinnt Blau; liegen mehr, gewinnt Rot. Dann Rollen tauschen."
         ],
         "leichter": "Mehr Hütchen und ein größeres Feld – dann kommt jedes Kind öfter dran.",
-        "schwerer": "Jedes Kind dribbelt einen Ball und darf ein Hütchen nur anfassen, wenn der Ball daneben ruht."
+        "schwerer": "Jedes Kind dribbelt einen Ball und darf ein Hütchen nur anfassen, wenn der Ball daneben ruht.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "schatzraeuber",
@@ -7389,7 +7417,8 @@
           "Ist die Mitte leer, wird gezählt: Das Team mit den meisten Schätzen gewinnt."
         ],
         "leichter": "Nur zwei Teams und kürzere Wege.",
-        "schwerer": "Ist die Mitte leer, darf eine Minute lang bei den anderen Teams geklaut werden – das eigene Lager wird nicht bewacht."
+        "schwerer": "Ist die Mitte leer, darf eine Minute lang bei den anderen Teams geklaut werden – das eigene Lager wird nicht bewacht.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ochs-am-berg",
@@ -7532,7 +7561,8 @@
           "Wer den Ochs zuerst antippt, gewinnt und ist in der nächsten Runde der Ochs."
         ],
         "leichter": "Der Ochs ruft langsam und deutlich.",
-        "schwerer": "Alle dribbeln einen Ball – beim Umdrehen muss der Ball unter der Sohle ruhen."
+        "schwerer": "Alle dribbeln einen Ball – beim Umdrehen muss der Ball unter der Sohle ruhen.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "komm-mit-lauf-weg",
@@ -7671,7 +7701,8 @@
           "Beim Entgegenlaufen rechts aneinander vorbei."
         ],
         "leichter": "Nur „Komm mit!“ spielen.",
-        "schwerer": "Immer zwei Kinder stehen Hand in Hand – sie laufen gemeinsam und dürfen nicht loslassen."
+        "schwerer": "Immer zwei Kinder stehen Hand in Hand – sie laufen gemeinsam und dürfen nicht loslassen.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "haltet-das-feld-sauber",
@@ -7901,7 +7932,8 @@
           "Wer nach dem Pfiff noch schießt, bekommt den Ball doppelt angerechnet."
         ],
         "leichter": "Bälle mit der Hand rollen statt schießen.",
-        "schwerer": "Nur mit dem schwächeren Fuß schießen."
+        "schwerer": "Nur mit dem schwächeren Fuß schießen.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "brueckenwaechter",
@@ -8090,7 +8122,8 @@
           "Wer als Letztes frei ist, gewinnt."
         ],
         "leichter": "Brücke breiter machen und nur eine Wächter*in.",
-        "schwerer": "Alle überqueren die Brücke mit Ball am Fuß – die Wächter*innen müssen den Ball berühren."
+        "schwerer": "Alle überqueren die Brücke mit Ball am Fuß – die Wächter*innen müssen den Ball berühren.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "pferderennen",
@@ -8257,7 +8290,8 @@
           "Welches Gespann ist zuerst wieder hinter der Startlinie?"
         ],
         "leichter": "Ohne Zügel: Hand in Hand laufen.",
-        "schwerer": "Das Pferd dribbelt dabei einen Ball."
+        "schwerer": "Das Pferd dribbelt dabei einen Ball.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "feuerwehr-staffel",
@@ -8466,7 +8500,8 @@
           "Das Team, das zuerst alle Wassereimer beim Feuer hat und sitzt, gewinnt."
         ],
         "leichter": "Kürzere Strecke und weniger Hütchen.",
-        "schwerer": "Das Hütchen auf dem Kopf balancieren oder auf dem Rückweg rückwärts laufen."
+        "schwerer": "Das Hütchen auf dem Kopf balancieren oder auf dem Rückweg rückwärts laufen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "dribbel-wettlauf-um-die-welt",
@@ -8654,7 +8689,8 @@
           "Wer schafft drei Runden, ohne vom Sturm überholt zu werden?"
         ],
         "leichter": "Der Sturm geht nur, statt zu laufen.",
-        "schwerer": "Nur mit dem schwächeren Fuß dribbeln."
+        "schwerer": "Nur mit dem schwächeren Fuß dribbeln.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "tunnelball",
@@ -8808,7 +8844,8 @@
           "Das Team, bei dem zuerst wieder das Startkind vorn steht und alle sitzen, gewinnt."
         ],
         "leichter": "Den Ball mit der Hand durch den Tunnel rollen.",
-        "schwerer": "Nur mit dem schwächeren Fuß passen."
+        "schwerer": "Nur mit dem schwächeren Fuß passen.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "loewen-auf-den-linien",
@@ -9145,7 +9182,7 @@
         },
         "sources": [
           "https://www.vibss.de/fileadmin/co_theme/Default/Media/Sportpraxis/Sport_und_Praxis/KiJu/PH_2016_Kinder_Bewegungslandschaften_Drehen_Klettern_Rollen_Gymnastikreifen.pdf",
-          "https://training-service.fussball.de/fileadmin/_dfbdam/51856-355-bam-te.pdf"
+          "https://www.dfb.de/fileadmin/_dfbdam/51856-355-bam-te.pdf"
         ],
         "added": "2026-11-27",
         "aufbau": [
