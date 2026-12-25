@@ -87,16 +87,16 @@ const SCHRITTE = [
       const s = '#phase-card-2 .v2-sum'; if (!(await p.$(s))) return 'nicht gefunden';
       await p.$eval(s, x => x.click()); await p.waitForTimeout(500);
       await p.$eval('#phase-card-2', x => x.scrollIntoView({ block: 'start' })); await p.waitForTimeout(300); } },
-  { id: 'wechseln', titel: 'Übung ändern (Wechseln/Auslassen)', tu: async p => {
-      const s = '#phase-card-2 .card-quick-row'; if (!(await p.$(s))) return 'nicht gefunden';
+  { id: 'wechseln', titel: 'Übung oben: Dauer, Wechseln, Auslassen', tu: async p => {
+      const s = '#phase-card-2 .ex-ctl'; if (!(await p.$(s))) return 'nicht gefunden';
       await p.$eval(s, x => x.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); } },
   { id: 'material', titel: 'Material', tu: async p => {
       if (!(await p.$('#v2-material-btn'))) return 'nicht gefunden';
       await p.$eval('#v2-material-btn', x => { x.scrollIntoView({ block: 'start' }); x.click(); }); await p.waitForTimeout(600); } },
-  { id: 'zeiten', titel: 'Zeiten anpassen', tu: async p => {
-      if (!(await p.$('#v2-times-btn'))) return 'nicht gefunden';
-      await p.$eval('#v2-times-btn', x => x.click()); await p.waitForTimeout(700); },
-    danach: async p => { if (await p.$('#v2-times-done')) { await p.$eval('#v2-times-done', x => x.click()); await p.waitForTimeout(400); } } },
+  { id: 'zeiten', titel: 'Dauer in der Übung ändern (+5 Min.)', tu: async p => {
+      const s = '#phase-card-2 .ex-ctl-btn[data-ctl="plus"]'; if (!(await p.$(s))) return 'nicht gefunden';
+      await p.$eval(s, x => { x.scrollIntoView({ block: 'center' }); x.click(); }); await p.waitForTimeout(400); },
+    danach: async p => { const m = '#phase-card-2 .ex-ctl-btn[data-ctl="minus"]'; if (await p.$(m)) { await p.$eval(m, x => x.click()); await p.waitForTimeout(300); } } },
   { id: 'training', titel: 'Training gestartet', tu: async p => {
       if (!(await p.$('#quick-start-btn'))) return 'nicht gefunden';
       await p.$eval('#quick-start-btn', x => { x.scrollIntoView({ block: 'center' }); x.click(); }); await p.waitForTimeout(1200);
@@ -122,7 +122,7 @@ for (const g of opt.geraete) {
   p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::/.test(m.text())) jsFehler.push(m.text().slice(0, 160)); });
   p.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) jsFehler.push(`Datei fehlt (${r.status()}): ${r.url().replace(/^https?:\/\/[^/]+/, '')}`); });
-  await p.goto(opt.url); await p.waitForTimeout(1500);
+  await p.goto(opt.url); await p.waitForTimeout(1500); await p.$eval('#v2-firststart-go', x => x.click()).catch(() => {}); // v5.224: Hilfe beim ersten Start schließen
   for (const s of SCHRITTE) {
     let hinweis;
     try { hinweis = await s.tu(p); } catch (e) { hinweis = 'Schritt fehlgeschlagen: ' + e.message.split('\n')[0]; }
@@ -144,7 +144,7 @@ if (lokal) {
     fs.writeFileSync(tmp, src.replace('var UI_V2 = true;', 'var UI_V2 = false;'));
     const ctx = await br.newContext({ ...GERAETE.mini.ctx }); const p = await ctx.newPage(); const jsFehler = [];
     p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
-    await p.goto(opt.url.replace('index.html', path.basename(tmp))); await p.waitForTimeout(1500);
+    await p.goto(opt.url.replace('index.html', path.basename(tmp))); await p.waitForTimeout(1500); await p.$eval('#v2-firststart-go', x => x.click()).catch(() => {}); // v5.224: Hilfe beim ersten Start schließen
     let funde = [];
     try {
       await SCHRITTE[1].tu(p);

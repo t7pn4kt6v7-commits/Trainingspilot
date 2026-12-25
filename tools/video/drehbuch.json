@@ -70,7 +70,7 @@
    "status": "offen",
    "notiz": "Seit v5.213/5.216 (Bolzplatz | Halle unter „Dauer und Ort“) noch nicht im Video; passt in Kapitel 3, Szene c4."
   },
-  "zeiten an einer stelle": {
+  "dauer wechseln und auslassen": {
    "szenen": [
     "c7",
     "c8"
@@ -101,10 +101,10 @@
     "c8"
    ]
   },
-  "neu erstellte plane lassen": {
+  "einen neuen plan den": {
    "szenen": [],
    "status": "bewusst nicht",
-   "notiz": "Nebensache"
+   "notiz": "Nebensache (v5.224: „Schließen“ statt „Verwerfen“)"
   },
   "als app auf dem home": {
    "szenen": [
@@ -117,6 +117,16 @@
     "c8",
     "c9"
    ]
+  },
+  "themen mit wahlen und": {
+   "szenen": [],
+   "status": "offen",
+   "notiz": "Seit v5.223 (＋ an freien Themen, × an gewählten); Video ist zurückgestellt, beim Wiederaufgreifen in die Themen-Szene."
+  },
+  "beim ersten offnen erklart": {
+   "szenen": [],
+   "status": "bewusst nicht",
+   "notiz": "Hilfe in der App selbst (v5.224), ersetzt teilweise das Video"
   }
  },
  "szenen": [
@@ -235,7 +245,7 @@
    "saetze": [
     "Fertig! Dein Plan hat für jede Übung eine Ablaufzeit.",
     "Tippe eine Übung an: Du siehst ein Bild in 3D, den Aufbau und den Ablauf in einfachen Schritten.",
-    "Unter „DFB-Tipps“ findest du die Grundsätze für die Altersstufe."
+    "Unter „U8-Tipps“ findest du, wie man diese Altersstufe trainiert (Grundsätze des DFB)."
    ]
   },
   {
@@ -250,7 +260,7 @@
     ".v2-skip-btn"
    ],
    "funktionen": [
-    "zeiten an einer stelle"
+    "dauer wechseln und auslassen"
    ],
    "caption": "Übung wechseln oder auslassen",
    "saetze": [
@@ -280,7 +290,7 @@
    "caption": "Material, Zeiten, Speichern",
    "saetze": [
     "Unter „Material“ setzt du Häkchen, damit nichts fehlt.",
-    "Über „Zeiten anpassen“ stellst du die Dauer der Übungen ein.",
+    "Oben in jeder Übung stellst du die Dauer ein oder lässt sie aus.",
     "Und mit „Speichern“ legst du den Plan für das nächste Mal ab."
    ]
   },

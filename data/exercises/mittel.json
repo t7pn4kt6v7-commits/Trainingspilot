@@ -2316,7 +2316,7 @@
         "title": "2 gegen 2 um den Ball",
         "goal": "Ziel: Gemeinsames Verteidigen im größeren Spielformat erproben",
         "coachTip": "Nach Ballgewinn bewusst loben, wenn beide Kinder gemeinsam den Umschaltmoment nutzen.",
-        "materials": "{(parallelFields(k,4))*4} Minitore · {(parallelFields(k,4))} Bälle",
+        "materials": "{(parallelFields(k,4))*2} Minitore · {(parallelFields(k,4))*4} Hütchen (Hütchentore) · {(parallelFields(k,4))} Bälle",
         "dims": "{fieldLabel(parallelFields(k,4))} à ca. 12 × 10 m",
         "diagram": {
           "scene": {
@@ -2344,10 +2344,14 @@
                 "y": 10
               },
               {
-                "t": "goal",
+                "t": "cone",
                 "x": 0,
-                "y": 2.5,
-                "dir": "e"
+                "y": 1.75
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 3.25
               },
               {
                 "t": "goal",
@@ -2356,10 +2360,14 @@
                 "dir": "e"
               },
               {
-                "t": "goal",
+                "t": "cone",
                 "x": 12,
-                "y": 2.5,
-                "dir": "w"
+                "y": 1.75
+              },
+              {
+                "t": "cone",
+                "x": 12,
+                "y": 3.25
               },
               {
                 "t": "goal",
@@ -2458,14 +2466,14 @@
           }
         },
         "aufbau": [
-          "An jeder Grundlinie zwei Minitore.",
+          "An jeder Grundlinie ein Minitor und daneben ein Hütchentor (ca. 1,5 m breit).",
           "Zwei Teams mit je zwei Kindern. Weitere Gruppen auf eigenen Feldern oder im Wechsel."
         ],
         "ablauf": [
           "<b>A</b> erobert den Ball.",
           "<b>B</b> läuft sofort nach vorne.",
           "<b>A</b> passt in den Lauf von <b>B</b>.",
-          "<b>B</b> schießt auf eines der beiden Minitore."
+          "<b>B</b> schießt auf eines der beiden Tore."
         ],
         "regeln": [
           "Nach jedem Tor bekommt das andere Team den Ball an seiner Grundlinie."
@@ -5488,7 +5496,7 @@
               },
               {
                 "t": "ball",
-                "x": 2.0,
+                "x": 2,
                 "y": 2.9
               },
               {
@@ -5500,7 +5508,7 @@
               },
               {
                 "t": "ball",
-                "x": 2.0,
+                "x": 2,
                 "y": 7.9
               },
               {

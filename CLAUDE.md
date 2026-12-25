@@ -41,23 +41,33 @@
   `NODE_PATH=$(npm root -g) node tools/mobilpruefung.mjs` (Bericht und Fotos je Gerät und Ansicht).
   Dieselbe Prüfung läuft bei jedem Pull Request als GitHub Action „Mobil-Prüfung“ (Fotos als Download).
 
+## Gespeicherte Pläne, Abschlussspiel, Zeiten (seit v5.230)
+- **Speichern:** höchstens `SAVED_PLANS_MAX` (10) Pläne; `trimSavedPlans` entfernt nur vergangene Trainings, nie kommende, laufende oder gerade gespeicherte.
+- **Abschlussspiel:** Das Format `adapted` ist kein offizielles Format, es wird immer aus der Kinderzahl neu gebildet (`selectGameFormatForAttendance`).
+  „Anpassen“ rechnet es mit; ein von Hand gewähltes Format bleibt, solange genug Kinder da sind.
+- **Eigene Zeiten:** Jede Stelle, die eine Dauer von Hand ändert, ruft `markManualDuration` auf, sonst verteilt `recomputeVisibleDurations` sie neu.
+- Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
+
 ## Sicherheit
 - **Fremde Eingaben:** Alles aus einem geteilten Link (`#p=…`, `#plan=…`) läuft durch `sanitizeSkeleton` (Zahlen begrenzt, Texte ohne
   HTML-Zeichen, Muster für Datum/Kennung, Stufe aus fester Liste), bevor es angezeigt wird. Neue Felder im Link dort aufnehmen.
   Prüfung: `NODE_PATH=$(npm root -g) node tools/linkpruefung.mjs` (läuft auch in der Action „Mobil-Prüfung“).
 - **Content-Security-Policy** (Meta-Tag in `index.html`): nur die eigene Adresse; die Schriften (Anton, Work Sans) sind als Base64 in `index.html` eingebettet, es gibt keine Anfrage an Google. Kommt ein neuer externer Dienst
   (Skript, Schrift, Bild, Abruf) dazu, muss er dort eingetragen werden – sonst blockiert der Browser ihn.
-- Kopieren lässt sich eine öffentlich ausgelieferte Seite nicht verhindern (siehe Rückfrage zum Kopierschutz): Schutz nur rechtlich: `LICENSE` (alle Rechte vorbehalten, Rechteinhaber „Hennes Liethmann“) und Urheberhinweis im Info-Panel.
+- Kopieren lässt sich eine öffentlich ausgelieferte Seite nicht verhindern (siehe Rückfrage zum Kopierschutz): Schutz nur rechtlich: `LICENSE` (alle Rechte vorbehalten, Rechteinhaber „Hennes Liethmann“) und Urheberhinweis im Info-Panel, seit v5.232 zusätzlich als
+  ruhige Zeile unter der Startseite (`.start-copyright`; bewusst nicht unter dem Plan, dort stehen schon zwei Hinweise).
 
 ## Gestaltung (UI_V3, seit v5.177)
 - Schalter `UI_V3` in `index.html` (nur zusammen mit `UI_V2`); `false` = Gestaltung von v5.176.
 - **Symbole:** Linien-Symbole aus Lucide (ISC-Lizenz), eingebettet in `V3_ICONS`. Neue Knöpfe dürfen
   ein Emoji am Textanfang haben – `v3Decorate` ersetzt es über `V3_LEAD` durch das passende Symbol;
-  neue Emojis dort eintragen. In `<option>`-Texten keine Emojis (dort sind keine Symbole möglich).
+  neue Emojis dort eintragen (für Zeilen im Info-Panel in `V3_FEAT`). In `<option>`-Texten keine Emojis (dort sind keine Symbole möglich).
 - **Schwerpunkte:** Symbol und Farbe je Kategorie in `V3_CAT` bzw. `--c-…` (CSS). Ein neuer
   Schwerpunkt braucht dort einen Eintrag.
 - **Farben mit fester Rolle:** Orange nur für die Hauptaktion, Gelb für Auswahl/Hervorhebung,
   Grün für Flächen, Schwarz als Seitenhintergrund. Rundungen: 10 / 14 / 20 px und Pille.
+- **Auf-/Zuklappen der Übungskarte (seit v5.233):** nur ein Pfeil ohne Text, oben im Kopf waagerecht mittig wie der Pfeil am Ende der Übung, ohne eigene Zeile
+  (Wunsch des Nutzers). Bis 350 px Breite sitzt er etwas weiter rechts, weil „ABSCHLUSSSPIEL“ sonst anstößt.
 - **Schrift:** Blockschrift (Anton) nur für „Trainingspilot“, sonst Work Sans in normaler Schreibung.
 
 ## Zurückgestellte Ideen (bewusst nicht umgesetzt, Stand v5.212)
