@@ -66,6 +66,8 @@
   Schwerpunkt braucht dort einen Eintrag.
 - **Farben mit fester Rolle:** Orange nur für die Hauptaktion, Gelb für Auswahl/Hervorhebung,
   Grün für Flächen, Schwarz als Seitenhintergrund. Rundungen: 10 / 14 / 20 px und Pille.
+- **Auf-/Zuklappen der Übungskarte (seit v5.233):** nur ein Pfeil ohne Text, oben im Kopf waagerecht mittig wie der Pfeil am Ende der Übung, ohne eigene Zeile
+  (Wunsch des Nutzers). Bis 350 px Breite sitzt er etwas weiter rechts, weil „ABSCHLUSSSPIEL“ sonst anstößt.
 - **Schrift:** Blockschrift (Anton) nur für „Trainingspilot“, sonst Work Sans in normaler Schreibung.
 
 ## Zurückgestellte Ideen (bewusst nicht umgesetzt, Stand v5.212)
