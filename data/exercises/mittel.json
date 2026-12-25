@@ -165,7 +165,8 @@
           "Startpunkt reihum wechseln: so wird aus allen Winkeln geschossen."
         ],
         "leichter": "Ohne Torhüter*in oder Tor mit zwei Hütchen breiter machen.",
-        "schwerer": "Nur mit dem schwächeren Fuß schießen."
+        "schwerer": "Nur mit dem schwächeren Fuß schießen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "1-gegen-1-zum-abschluss",
@@ -314,7 +315,8 @@
           "Rollen danach weitergeben: A wird V, V wird TW, TW stellt sich bei A an."
         ],
         "leichter": "V verteidigt nur mit halbem Tempo („Schattenverteidiger“).",
-        "schwerer": "V startet erst, wenn A den Ball berührt – aber direkt von vorne."
+        "schwerer": "V startet erst, wenn A den Ball berührt – aber direkt von vorne.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "pass-pass-tor",
@@ -495,7 +497,7 @@
           }
         },
         "sources": [
-          "https://training-service.fussball.de/fileadmin/_dfbdam/98863-385-b-te.pdf"
+          "https://www.dfb.de/fileadmin/_dfbdam/98863-385-b-te.pdf"
         ],
         "added": "2026-11-03",
         "aufbau": [
@@ -961,7 +963,8 @@
           "Trainer*in ruft ab und zu „Stopp!“: Alle bleiben stehen. Wer war frei und wurde nicht gesehen?"
         ],
         "leichter": "Ein*e Joker*in spielt immer mit dem Team in Ballbesitz.",
-        "schwerer": "Höchstens drei Ballkontakte pro Kind."
+        "schwerer": "Höchstens drei Ballkontakte pro Kind.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "doppelpass-zur-uebergabe",
@@ -1085,7 +1088,8 @@
           "Ein gelungener Doppelpass zählt wie ein Tor."
         ],
         "leichter": "Gegenspieler*innen dürfen den Doppelpass nicht abfangen, nur stören.",
-        "schwerer": "Doppelpass nur mit direktem Rückpass."
+        "schwerer": "Doppelpass nur mit direktem Rückpass.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "pass-in-die-endzone",
@@ -1762,7 +1766,8 @@
           "Danach holt TW einen neuen Ball, die Kinder tauschen die Plätze. Nach einigen Runden neue*r TW."
         ],
         "leichter": "A darf den Ball erst in Ruhe stoppen.",
-        "schwerer": "Ein Kind aus Rot stört."
+        "schwerer": "Ein Kind aus Rot stört.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "dreieckspaesse-zum-aufbau",
@@ -1940,7 +1945,8 @@
           "Der Rückpass zu TW ist immer erlaubt und eine gute, sichere Lösung."
         ],
         "leichter": "Vor dem Aufdrehen mindestens zwei Pässe, kein Zeitdruck.",
-        "schwerer": "Ein Kind aus Rot stört im Dreieck."
+        "schwerer": "Ein Kind aus Rot stört im Dreieck.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "funino-mit-aufbauzone",
@@ -2479,7 +2485,8 @@
           "Nach jedem Tor bekommt das andere Team den Ball an seiner Grundlinie."
         ],
         "leichter": "Feld breiter machen (15 m).",
-        "schwerer": "Tor zählt nur, wenn beide Kinder seit dem Ballgewinn den Ball hatten."
+        "schwerer": "Tor zählt nur, wenn beide Kinder seit dem Ballgewinn den Ball hatten.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "verteidigen-mit-rueckendeckung",
@@ -2605,7 +2612,8 @@
           "Nach jeder Aktion Rollen tauschen: A wird V2, V2 wird V1, V1 greift an."
         ],
         "leichter": "A darf nur dribbeln, nicht schießen, bis sie/er an V1 vorbei ist.",
-        "schwerer": "V2 darf erst eingreifen, wenn V1 ausgespielt ist."
+        "schwerer": "V2 darf erst eingreifen, wenn V1 ausgespielt ist.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "torjaeger-duell",
@@ -2720,7 +2728,8 @@
           "Reichen die Felder nicht, wechseln sich die Paare ab."
         ],
         "leichter": "Feld 6 m breit.",
-        "schwerer": "Tor zählt nur nach einer Finte."
+        "schwerer": "Tor zählt nur nach einer Finte.",
+        "quelle": "DFB"
       },
       {
         "id": "drei-linien-duell",
@@ -3272,7 +3281,8 @@
           "Tor innerhalb der 6 Sekunden = 2 Punkte, später = 1 Punkt."
         ],
         "leichter": "8 Sekunden zählen.",
-        "schwerer": "4 Sekunden zählen."
+        "schwerer": "4 Sekunden zählen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "konter-ueber-die-mittellinie",
@@ -3492,7 +3502,8 @@
           "Nach Ballgewinn mindestens zwei Pässe bis zum Tor."
         ],
         "leichter": "Ein Pass reicht.",
-        "schwerer": "Tor zählt nur, wenn es innerhalb von 8 Sekunden fällt."
+        "schwerer": "Tor zählt nur, wenn es innerhalb von 8 Sekunden fällt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ballhalten-mit-konter-toren",
@@ -4004,7 +4015,8 @@
           "Nach ca. 20 Sekunden kurze Pause, dann neue Zahl rufen."
         ],
         "leichter": "Wer abgeschlagen wird, hilft beim Fangen.",
-        "schwerer": "Alle dribbeln dabei mit Ball."
+        "schwerer": "Alle dribbeln dabei mit Ball.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "dribbel-baendchenjagd",
@@ -4172,7 +4184,8 @@
           "Wer den Ball dabei liegen lässt, darf keinen Zipfel klauen."
         ],
         "leichter": "Ohne Ball spielen.",
-        "schwerer": "Nur mit dem schwächeren Fuß dribbeln."
+        "schwerer": "Nur mit dem schwächeren Fuß dribbeln.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "loewe-und-tiger",
@@ -4332,7 +4345,8 @@
           "Nach jedem Durchgang neu aufstellen. Startposition wechseln: sitzen, liegen, mit dem Rücken zueinander."
         ],
         "leichter": "Abstand zwischen den Gruppen größer (3 m).",
-        "schwerer": "Ruf mit ähnlichen Wörtern einleiten, z. B. „Löwen…zahn!“ – dann darf niemand loslaufen."
+        "schwerer": "Ruf mit ähnlichen Wörtern einleiten, z. B. „Löwen…zahn!“ – dann darf niemand loslaufen.",
+        "quelle": "Aus dem Trainerteam"
       },
       {
         "id": "dribbelfangen",
@@ -4672,7 +4686,8 @@
           "Wer als Letztes frei ist, gewinnt und beginnt die nächste Runde als Fänger*in."
         ],
         "leichter": "Kleineres Feld – dann haben es die Ketten leichter.",
-        "schwerer": "Die Ketten teilen sich nicht, sondern werden immer länger."
+        "schwerer": "Die Ketten teilen sich nicht, sondern werden immer länger.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "schnick-schnack-schnuck-rennen",
@@ -4843,7 +4858,8 @@
           "Einen Punkt gibt es, wenn ein Kind mit einem Fuß im Reifen des anderen Teams steht. Danach beginnt eine neue Runde."
         ],
         "leichter": "Kürzere Bahn – dann fallen schneller Punkte.",
-        "schwerer": "Die Bahn als Slalom legen oder mit Ball am Fuß laufen."
+        "schwerer": "Die Bahn als Slalom legen oder mit Ball am Fuß laufen.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "nummern-sprint-zum-ball",
@@ -5039,7 +5055,8 @@
           "Nach dem Abschluss oder nach 20 Sekunden zurück auf den Platz – nächste Nummer."
         ],
         "leichter": "Der Ball liegt näher am Tor, das angegriffen wird.",
-        "schwerer": "Zwei Nummern gleichzeitig rufen: 2 gegen 2."
+        "schwerer": "Zwei Nummern gleichzeitig rufen: 2 gegen 2.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "linienfangen",
@@ -5235,7 +5252,8 @@
           "Wer nach drei Minuten nie Fänger*in war, hat gewonnen."
         ],
         "leichter": "Zwei Fänger*innen – dann wechselt die Rolle schneller.",
-        "schwerer": "Niemand darf an einem anderen Kind vorbei: Wer in der Sackgasse steckt, ist gefangen."
+        "schwerer": "Niemand darf an einem anderen Kind vorbei: Wer in der Sackgasse steckt, ist gefangen.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "sanitaeter",
@@ -5446,7 +5464,8 @@
           "Wird die Sanitäter*in getroffen, kann niemand mehr geheilt werden. Nach drei Minuten gewinnt das Team mit mehr freien Kindern."
         ],
         "leichter": "Zwei Sanitäter*innen je Team.",
-        "schwerer": "Die Bälle werden nicht geworfen, sondern flach mit dem Fuß geschossen."
+        "schwerer": "Die Bälle werden nicht geworfen, sondern flach mit dem Fuß geschossen.",
+        "quelle": "Bekanntes Kinderspiel"
       },
       {
         "id": "tor-duell-auf-zuruf",
@@ -5607,7 +5626,8 @@
           "Nach dem Schuss den eigenen Ball holen und zurück an den Platz."
         ],
         "leichter": "Hütchen näher an die Startlinie stellen.",
-        "schwerer": "Mit Torhüter*in spielen oder je zwei Hütchen im Slalom umdribbeln."
+        "schwerer": "Mit Torhüter*in spielen oder je zwei Hütchen im Slalom umdribbeln.",
+        "quelle": "Eigene Übung"
       }
     ],
     "ballgewoehnung": [

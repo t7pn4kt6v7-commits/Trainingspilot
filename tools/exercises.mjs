@@ -28,13 +28,15 @@ const TEXT_FIELDS = ['title', 'goal', 'desc', 'coachTip', 'materials', 'dims'];
 // added (JJJJ-MM-TT) + origin ("agent"): von tools/agent vorgeschlagene Übungen. Die App zeigt
 // Übungen mit "added" in den ersten 60 Tagen als 🆕 und schlägt sie etwas häufiger vor.
 // sources: Internetseiten, die der Agent als Anregung genutzt hat (nur zur Nachvollziehbarkeit
-// bei der Freigabe; die App zeigt sie nicht an).
+// bei der Freigabe); die App leitet daraus den Namen der Quelle ab (exerciseSourceLabel in index.html).
+// quelle: fester Text für Übungen ohne sources. Jede Übung braucht sources oder quelle.
 // v5.182: gegliederter Text. aufbau/ablauf/regeln = Listen kurzer Sätze, leichter/schwerer = je ein Satz.
 // Mit "ablauf" ist "desc" (Fließtext) nicht mehr nötig. Erlaubtes HTML in diesen Feldern: nur <b>…</b>.
 const DETAIL_LISTS = ['aufbau', 'ablauf', 'regeln'];
 const DETAIL_TEXTS = ['leichter', 'schwerer'];
 // halle: true = funktioniert in der Sporthalle (kleines Feld, keine Flanken/langen Bälle). Bei „Halle“ nimmt die App nur solche Übungen.
-const ALLOWED_FIELDS = new Set(['id', ...TEXT_FIELDS, 'diagram', 'custom', 'added', 'origin', 'sources', 'halle', ...DETAIL_LISTS, ...DETAIL_TEXTS]);
+const ALLOWED_FIELDS = new Set(['id', ...TEXT_FIELDS, 'diagram', 'custom', 'added', 'origin', 'sources', 'quelle', 'halle', ...DETAIL_LISTS, ...DETAIL_TEXTS]);
+const QUELLEN = new Set(['Eigene Übung', 'Bekanntes Kinderspiel', 'Aus dem Trainerteam', 'DFB', 'NFV']);
 const SCENE_ITEM_TYPES = new Set(['p', 'cone', 'ball', 'goal', 'ladder', 'hoop', 'bench', 'pole']);
 const SCENE_MOVE_TYPES = new Set(['pass', 'dribble', 'run']);
 function onlyBoldTags(t) { return !/<(?!\/?b>)/.test(t); }
@@ -129,6 +131,8 @@ export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
         if ('added' in ex && !/^\d{4}-\d{2}-\d{2}$/.test(ex.added)) err(where, '"added" im Format JJJJ-MM-TT angeben');
         if ('origin' in ex && ex.origin !== 'agent') err(where, '"origin" ist nur als "agent" vorgesehen');
         if ('halle' in ex && ex.halle !== true) err(where, '"halle" ist entweder true oder fehlt');
+        if (!('sources' in ex) && !('quelle' in ex)) err(where, 'Quelle fehlt: "sources" (Adressen) oder "quelle" angeben (z. B. "Eigene Übung")');
+        if ('quelle' in ex && !QUELLEN.has(ex.quelle)) err(where, `"quelle" muss einer dieser Texte sein: ${[...QUELLEN].join(', ')}`);
         if ('sources' in ex && (!Array.isArray(ex.sources) || ex.sources.length > 5 || !ex.sources.every((u) => typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u)))) {
           err(where, '"sources" muss eine Liste von höchstens 5 https-Adressen sein');
         }

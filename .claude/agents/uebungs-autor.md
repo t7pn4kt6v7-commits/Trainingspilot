@@ -29,7 +29,8 @@ und alles, was dir unsicher vorkam.
 5. Wünsche des Nutzers: Kinder mögen **ein bisschen Wettbewerb** (Punkte, Rennen, Teams). Bildhafte Spiele wie
    „Löwe und Tiger“ kommen gut an. Für U6–U9 sind auch Aufwärmspiele **ohne Ball** willkommen.
 6. Internet-Recherche ist erlaubt (Vorrang: DFB, Landesverbände, fussball.de, Trainerausbildung). Übernimm nur die
-   Spielidee, formuliere alles selbst, nie wörtlich. Genutzte Seiten optional in `sources` (höchstens 5 https-Adressen).
+   Spielidee, formuliere alles selbst, nie wörtlich. Genutzte Seiten in `sources` (höchstens 5 https-Adressen),
+   ohne Seite stattdessen `quelle` (z. B. `Eigene Übung`). Eins von beiden ist Pflicht; nie einen Verband ohne Beleg nennen.
 
 ## Regeln für den Text
 

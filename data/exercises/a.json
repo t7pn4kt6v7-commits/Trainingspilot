@@ -121,7 +121,8 @@
           "Volle Intensität, kein Abbruch bei kleinen Fehlern. Serien mit ausreichend Pause."
         ],
         "leichter": "Tore breiter.",
-        "schwerer": "Tor zählt nur, wenn vorher eine Finte gelungen ist."
+        "schwerer": "Tor zählt nur, wenn vorher eine Finte gelungen ist.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "technik-unter-maximalem-gegnerdruck",
@@ -230,7 +231,8 @@
           "Danach Rollen tauschen."
         ],
         "leichter": "Nur ein Gegner greift an.",
-        "schwerer": "Beide Gegner greifen gleichzeitig an."
+        "schwerer": "Beide Gegner greifen gleichzeitig an.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "erster-kontakt-weg-vom-druck",
@@ -617,7 +619,8 @@
         ],
         "regeln": [],
         "leichter": "Drei Ballkontakte reichen.",
-        "schwerer": "Höchstens zwei Kontakte pro Spieler*in."
+        "schwerer": "Höchstens zwei Kontakte pro Spieler*in.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "passgenauigkeit-unter-wettkampftempo",
@@ -760,7 +763,8 @@
           "Höchstens 90 Sekunden am Stück, dann Pause."
         ],
         "leichter": "Quadrat 12 × 12 m.",
-        "schwerer": "Nur ein Kontakt."
+        "schwerer": "Nur ein Kontakt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "durch-die-mitte-kombinieren",
@@ -1294,7 +1298,8 @@
           "Kein Reset bei kleinen technischen Fehlern – direkt weiterspielen."
         ],
         "leichter": "V2 startet später.",
-        "schwerer": "2 gegen 3."
+        "schwerer": "2 gegen 3.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "variantenreicher-distanzabschluss",
@@ -1474,7 +1479,8 @@
           "Zonen und Techniken im Wechsel durchlaufen."
         ],
         "leichter": "Abstand 16–18 m.",
-        "schwerer": "Ein*e Verteidiger*in stört."
+        "schwerer": "Ein*e Verteidiger*in stört.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ballgewinn-und-abschluss",
@@ -1850,7 +1856,8 @@
           "Nach der Einheit gibt es zu jeder Position gezielt Feedback."
         ],
         "leichter": "Gegner presst nur passiv.",
-        "schwerer": "Höchstens zwei Kontakte."
+        "schwerer": "Höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "raumoeffnung-durch-rochade",
@@ -2018,7 +2025,8 @@
         ],
         "regeln": [],
         "leichter": "Rochade nur auf Zuruf der Trainer*in.",
-        "schwerer": "Spieler*innen entscheiden selbst, wann sie rochieren."
+        "schwerer": "Spieler*innen entscheiden selbst, wann sie rochieren.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "fluegelueberzahl",
@@ -2390,7 +2398,7 @@
         },
         "sources": [
           "https://www.sportsessionplanner.com/s/fCd4i/3-1-Rotations.html",
-          "https://training-service.fussball.de/fileadmin/_dfbdam/87257-377-c-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/87257-377-c-te.pdf",
           "https://www.edugroup.at/fileadmin/DAM/Gegenstandsportale/ARGE_BSP/D2_Futsal_Trainingseinheit_dfb.pdf"
         ],
         "added": "2026-11-27",
@@ -2697,7 +2705,8 @@
           "Serien von 6–8 Duellen, danach ausreichend lange Pause."
         ],
         "leichter": "V startet erst, wenn A den Ball hat.",
-        "schwerer": "V darf nach Ballgewinn auf ein Minitor kontern."
+        "schwerer": "V darf nach Ballgewinn auf ein Minitor kontern.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "zweikampfintelligenz-im-kollektiv",
@@ -2850,7 +2859,8 @@
           "Nicht jeder Zweikampf muss sofort geführt werden – auch Zeit gewinnen ist gutes Verteidigen."
         ],
         "leichter": "Rot darf nur dribbeln.",
-        "schwerer": "3 gegen 4 in Unterzahl verteidigen."
+        "schwerer": "3 gegen 4 in Unterzahl verteidigen.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "doppeln-und-sichern",
@@ -3215,7 +3225,8 @@
           "Rochaden, Rückpässe und kluge erste Kontakte statt langer Bälle."
         ],
         "leichter": "Pressing nur mit halber Mannschaft.",
-        "schwerer": "Höchstens zwei Kontakte."
+        "schwerer": "Höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "ueberspielen-der-ersten-pressinglinie",
@@ -3377,7 +3388,8 @@
           "Ein langer Ball direkt über die Linie zählt nicht."
         ],
         "leichter": "Nur zwei Angreifer*innen an der Linie.",
-        "schwerer": "Vier Angreifer*innen an der Linie."
+        "schwerer": "Vier Angreifer*innen an der Linie.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "verlagern-ueber-den-torwart",
@@ -4048,7 +4060,8 @@
           "Station 4: Landetraining nach Sprüngen – kontrolliert landen, Knie stabil über dem Fuß."
         ],
         "leichter": "30 Sekunden pro Station.",
-        "schwerer": "50 Sekunden pro Station."
+        "schwerer": "50 Sekunden pro Station.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "spielnahe-schnelligkeitsschulung",
@@ -4178,7 +4191,8 @@
           "Zeit stoppen und die eigene Bestzeit im Blick behalten."
         ],
         "leichter": "Ohne Ball.",
-        "schwerer": "Am Ende Torabschluss."
+        "schwerer": "Am Ende Torabschluss.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "startsignal-duell",
@@ -4460,7 +4474,8 @@
         ],
         "regeln": [],
         "leichter": "Nur ein*e Anlaufende*r.",
-        "schwerer": "Drei Anlaufende."
+        "schwerer": "Drei Anlaufende.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "reflex-und-antizipationstraining",
@@ -4584,7 +4599,8 @@
         ],
         "regeln": [],
         "leichter": "Alle Schüsse ankündigen.",
-        "schwerer": "Schütze wird erst kurz vorher gezeigt."
+        "schwerer": "Schütze wird erst kurz vorher gezeigt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "torwart-als-ausputzer",
@@ -5060,7 +5076,8 @@
           "Nach jeder Aktion Rollen und Strafraumseite wechseln."
         ],
         "leichter": "Nur A springt.",
-        "schwerer": "Zwei gegen zwei pro Strafraum."
+        "schwerer": "Zwei gegen zwei pro Strafraum.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "kopfball-nach-eckball-variante",
@@ -5212,7 +5229,8 @@
           "Laufwege vorher festlegen und mehrmals ohne Gegner üben."
         ],
         "leichter": "Ohne Verteidiger*innen.",
-        "schwerer": "Verteidiger*innen decken Mann gegen Mann."
+        "schwerer": "Verteidiger*innen decken Mann gegen Mann.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "lange-baelle-wegkoepfen",
@@ -5754,7 +5772,8 @@
           "Ohne zusätzliche Regeln. Danach gemeinsam auswerten: Was lief automatisch, was nicht?"
         ],
         "leichter": "Trainer*in ruft beim Umschalten „Jetzt!“.",
-        "schwerer": "Tor nach Umschalten in 10 Sekunden zählt doppelt."
+        "schwerer": "Tor nach Umschalten in 10 Sekunden zählt doppelt.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "konter-gegen-unsortierte-abwehr",
@@ -5935,7 +5954,8 @@
         ],
         "regeln": [],
         "leichter": "Abwehr startet später.",
-        "schwerer": "Ein*e Verteidiger*in läuft von hinten nach."
+        "schwerer": "Ein*e Verteidiger*in läuft von hinten nach.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "fuenf-sekunden-jagd",
@@ -6443,7 +6463,8 @@
         ],
         "regeln": [],
         "leichter": "Ohne Sprints.",
-        "schwerer": "Sprints auf Signal mit Richtungswechsel."
+        "schwerer": "Sprints auf Signal mit Richtungswechsel.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "taktische-aktivierung-mit-ball",
@@ -6577,7 +6598,8 @@
         ],
         "regeln": [],
         "leichter": "Ohne Gegenspieler*innen.",
-        "schwerer": "Höchstens zwei Kontakte."
+        "schwerer": "Höchstens zwei Kontakte.",
+        "quelle": "Eigene Übung"
       },
       {
         "id": "passdreieck-mit-anschlusssprint",
