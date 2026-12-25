@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.232 · TSV Wetschen</title>
+<title>Trainingspilot v5.233 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.232 (Stand: siehe Chat-Verlauf)
+  Version: 5.233 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.233 - Übungskarte (UI_V2/V3): Auf-/Zuklappen nur noch als Pfeil, im Kopf mittig auf Höhe der Kategorie
+         statt „Zuklappen“ unter der Minutenzahl; am Ende der Übung ebenfalls nur der Pfeil
   v5.232 - Urheberhinweis als Zeile unter der Startseite (.start-copyright, ausgeblendet sobald ein Plan in
          #result steht); Info-Panel: fehlende Symbole in V3_FEAT ergaenzt, Zeilen brachen sonst Wort fuer Wort
          um
@@ -3014,7 +3016,7 @@
   .ui-v2 .v2-skip-btn:disabled{opacity:.4;cursor:not-allowed;}
   .ui-v2 .phase[class*="phase-session-"] .v2-skip-btn{display:none;}
   .ui-v2 .v2-list .phase .phase-hide-btn,.ui-v2 .v2-list .phase .phase-time{display:none !important;}
-  .ui-v2 .v2-sum{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:0;padding:12px 14px;cursor:pointer;font-family:'Work Sans',sans-serif;color:var(--ink);}
+  .ui-v2 .v2-sum{display:grid;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:0;padding:12px 14px;cursor:pointer;font-family:'Work Sans',sans-serif;color:var(--ink);}
   .ui-v2 .v2-sum-num{font-family:'Anton',sans-serif;font-size:22px;color:var(--pitch);line-height:1;}
   .ui-v2 .v2-sum-main{display:grid;gap:2px;min-width:0;}
   .ui-v2 .v2-sum-title{font-weight:700;font-size:15.5px;line-height:1.25;}
@@ -3098,13 +3100,15 @@
   .ui-v2 .vote-send-btn[hidden],.ui-v2 .vote-pending[hidden]{display:none !important;}
   .ui-v2 .vote-pending{display:block;width:100%;box-sizing:border-box;margin:12px 0 14px;padding:11px 14px;min-height:44px;border-radius:12px;border:1px solid var(--sun);background:rgba(242,177,52,.18);color:#fff;font:700 14px 'Work Sans',sans-serif;text-align:left;cursor:pointer;}
   .ui-v2 .ex-more-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:16px 0 4px;padding:10px 14px;border:1.5px solid #D9DED6;border-radius:12px;background:#F6F7F3;font:700 14.5px 'Work Sans',sans-serif;color:#2B4A33;text-align:left;cursor:pointer;}
-  /* v5.229: Auf-/Zuklappen erkennbar */
-  .ui-v2 .v2-sum-side{display:flex;flex-direction:column;align-items:center;gap:4px;}
-  .ui-v2 .v2-sum-chev{display:flex;align-items:center;gap:3px;color:#5D6B60;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;}
-  .ui-v2 .v2-sum-chev > span{display:none;}
-  .ui-v2 .phase.v2-open .v2-sum-chev > span{display:inline;}
+  /* v5.229: Auf-/Zuklappen erkennbar; v5.233: nur der Pfeil, im Kopf zwischen Titel und Minuten
+     (UI_V3: genau mittig auf Höhe der Kategorie, siehe unten) */
+  .ui-v2 .v2-sum{grid-template-columns:30px minmax(0,1fr) auto minmax(66px,auto);}
+  .ui-v2 .v2-sum-side{display:flex;justify-content:flex-end;grid-column:-2 / -1;}
+  .ui-v2 .v2-sum-chev{display:flex;align-items:center;color:#2E5339;}
+  .ui-v2 .v2-sum-chev .v2-chev{width:24px;height:24px;}
   .ui-v2 .v2-chev{flex:none;transition:transform .2s;}
   .ui-v2 .phase.v2-open .v2-sum-chev .v2-chev,.ui-v2 .ex-more-btn[aria-expanded="true"] .v2-chev,.ui-v2 .v2-zu-btn .v2-chev{transform:rotate(180deg);}
+  .ui-v2 .v2-zu-btn .v2-chev{width:24px;height:24px;}
   .ui-v2 .ex-more-chev{display:flex;color:#2E5339;}
   .ui-v2 .v2-zu-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin:12px 0 0;padding:8px;border:0;background:none;color:#2E5339;font:700 15px 'Work Sans',sans-serif;cursor:pointer;}
   .ui-v2 .phase[class*="phase-session-"] .v2-zu-btn,.ui-v2 .phase[class*="phase-session-"] .v2-sum-chev{display:none;}
@@ -3501,8 +3505,13 @@
   /* v5.224: lange Übungsnamen im Timer brechen um statt an den Rand zu stoßen */
   .ui-v2 .tmv2-title{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;}
   @media (max-width:360px){ .ui-v3 .tmv2-title{font-size:25px !important;} }
-  /* v5.230: sehr schmale Handys – „Zuklappen“ überdeckte lange Titel wie „Abschlussspiel: …“; der Pfeil bleibt */
-  @media (max-width:350px){ .ui-v3 .phase.v2-open .v2-sum-chev > span{display:none;} .ui-v3 .v2-sum-title{font-size:14.5px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;} .ui-v3 .v2-sum{gap:6px;} }
+  /* v5.233: Pfeil mittig in der Karte wie der Pfeil am Ende der Übung, auf Höhe der Kategorie – so braucht er keine eigene Zeile
+     und der Titel behält die volle Breite. Lange Kategorien brechen auf dem Handy vor dem Pfeil um. */
+  .ui-v3 .v2-sum-chev{position:absolute;left:50%;top:9px;transform:translateX(-50%);}
+  @media (max-width:599px){ .ui-v3 .v2-sum-cat{max-width:calc(50vw - 72px);} }
+  @media (max-width:350px){ .ui-v3 .v2-sum-chev{left:60%;} }
+  /* v5.230: sehr schmale Handys – lange Titel wie „Abschlussspiel: …“ brauchen Platz */
+  @media (max-width:350px){ .ui-v3 .v2-sum-title{font-size:14.5px;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;} .ui-v3 .v2-sum{gap:6px;} }
   .ui-v3 .tmv2-cat{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:14px 0 2px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:700;font-size:13.5px;}
   .ui-v3 .tmv2-cat .cat-tile{width:24px;height:24px;border-radius:50%;}
   .ui-v3 .tmv2-cat .cat-tile .ic{width:14px;height:14px;}
@@ -3579,7 +3588,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.232</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.233</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -5552,7 +5561,7 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.232';
+  var APP_VERSION = '5.233';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
@@ -6771,8 +6780,8 @@ var scriptStartTime = Date.now();
       '<span class="v2-sum-num">' + p.num + '</span>' +
       '<span class="v2-sum-main">' + (UI_V3 ? '<span class="v2-sum-cat">' + escapeHtml(v3CatLabel(v3k)) + '</span>' : '') + '<span class="v2-sum-title">' + escapeHtml(p.title) + (p.isNewExercise ? ' 🆕' : '') + '</span>' +
       '<span class="v2-sum-sub">' + escapeHtml(sub) + '</span></span>' +
-      '<span class="v2-sum-side"><span class="v2-sum-dur">' + (isHidden ? 'aus' : p.duration + ' Min.') + '</span>' +
-      '<span class="v2-sum-chev" aria-hidden="true"><span>Zuklappen</span>' + V2_CHEV_SVG + '</span></span>' +
+      '<span class="v2-sum-chev" aria-hidden="true">' + V2_CHEV_SVG + '</span>' +
+      '<span class="v2-sum-side"><span class="v2-sum-dur">' + (isHidden ? 'aus' : p.duration + ' Min.') + '</span></span>' +
       '</button></div>';
   }
 
@@ -6961,7 +6970,7 @@ var scriptStartTime = Date.now();
     }
     html += '</div>'; // schließt #feedback-panel
     }
-    if(UI_V2){ html += '<button type="button" class="v2-zu-btn">' + V2_CHEV_SVG + 'Übung zuklappen</button>'; }
+    if(UI_V2){ html += '<button type="button" class="v2-zu-btn" aria-label="Übung zuklappen">' + V2_CHEV_SVG + '</button>'; }
     html += '</div>'; // schließt .phase-body
     return html;
   }
