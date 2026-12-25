@@ -203,6 +203,7 @@ export function toExercise(data, tier, cat, out, today, allowedSources = null) {
     .filter((u) => !allowedSources || allowedSources.some((a) => a === u || a.startsWith(u) || u.startsWith(a)))
     .slice(0, 5);
   if (sources.length) exercise.sources = [...new Set(sources)];
+  else exercise.quelle = 'Eigene Übung';
   const trial = structuredClone(data);
   trial.tiers[tier] = trial.tiers[tier] || {};
   trial.tiers[tier][cat] = trial.tiers[tier][cat] || [];
