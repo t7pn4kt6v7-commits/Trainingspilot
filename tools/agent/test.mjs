@@ -76,10 +76,12 @@ await test('F-/E-Jugend zählt den G-Jugend-Pool mit', () => {
 
 await test('Planung: Rückmeldungen priorisieren, Limit greift', () => {
   const fb = [1, 2, 3].map((n) => ({ number: n, art: 'zu-oft', tier: 'c', kategorie: 'torwart', bewertung: null, uebung: 'X', text: '' }));
-  const t = planTargets(data, fb, 3);
+  // Eigener kleiner Bestand: Der echte Katalog hat seit v5.245 kaum noch Themen mit unter 4 Übungen.
+  const klein = { ...data, tiers: { ...data.tiers, b: { ...data.tiers.b, torwart: data.tiers.b.torwart.slice(0, 2), kopfball: data.tiers.b.kopfball.slice(0, 1) } } };
+  const t = planTargets(klein, fb, 3);
   assert.equal(t.length, 3);
   assert.deepEqual([t[0].tier, t[0].cat], ['c', 'torwart']);
-  assert.equal(planTargets(data, fb, 0).length, 0);
+  assert.equal(planTargets(klein, fb, 0).length, 0);
   assert.equal(flaggedExercises(fb).length, 1);
 });
 
