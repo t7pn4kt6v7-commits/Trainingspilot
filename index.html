@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.243 · TSV Wetschen</title>
+<title>Trainingspilot v5.244 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.243 (Stand: siehe Chat-Verlauf)
+  Version: 5.244 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,9 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.244 - Fehler: Nach dem Wechseln einer Übung oder des Abschlussspiels blieb „Plan gesamt“ leer und die
+         Knöpfe zum Kürzen/Auslassen verloren ihren Zustand (recomputeDurationTotals und updateHideButtonStates
+         nach dem Tausch)
   v5.243 - Jede Übungsauswahl (neuer Plan, ergänztes Thema, „Wechseln“, „Anpassen“) berücksichtigt Kinderzahl
          (minKinder), Ort (neues Feld nurHalle für 12 Übungen mit Hallenwand oder Langbank) und Material
          (UNCONFIRMED_MATERIALS), Wunsch des Nutzers. Gemeinsame Funktion getSuitableExercises. Gibt es in einem
@@ -3734,7 +3737,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.243</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.244</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -5741,7 +5744,7 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.243';
+  var APP_VERSION = '5.244';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
@@ -8597,6 +8600,9 @@ var scriptStartTime = Date.now();
 
     card.innerHTML = renderPhaseHTML(newPhase, plan.tier, plan.gesperrt);
     bindPhaseCard(plan, newPhase);
+    // v5.244: „Plan gesamt“ und die Knöpfe zum Kürzen/Auslassen füllt renderPhaseHTML nicht
+    recomputeDurationTotals(plan);
+    updateHideButtonStates(plan);
 
     // Kurzes, sichtbares Aufblitzen als Bestätigung, dass der Tausch tatsächlich passiert ist -
     // auf dem Handy oft nicht offensichtlich, wenn sich nur Text weiter unten ändert.
@@ -8629,6 +8635,8 @@ var scriptStartTime = Date.now();
 
     card.innerHTML = renderPhaseHTML(newPhase, plan.tier, plan.gesperrt);
     bindPhaseCard(plan, newPhase);
+    recomputeDurationTotals(plan);
+    updateHideButtonStates(plan);
 
     card.classList.remove('just-swapped');
     void card.offsetWidth;
