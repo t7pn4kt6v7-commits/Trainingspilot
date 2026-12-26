@@ -72,6 +72,8 @@ jobs:
           if [ -f prod/moneypenny.html ]; then cp prod/moneypenny.html _site/; fi
           # Dateien für „Als App installieren“ (Android), sofern im jeweiligen Branch vorhanden
           if [ -d prod/pwa ]; then cp prod/pwa/manifest.webmanifest prod/pwa/sw.js prod/pwa/*.png _site/; fi
+          # Erklärvideo (Film, Startbild, Kapitel), sofern im jeweiligen Branch vorhanden
+          if [ -d prod/video ]; then cp -r prod/video _site/; fi
           if [ -d testenv ]; then
             if (cd testenv && node tools/exercises.mjs check); then
               mkdir -p _site/test
@@ -85,6 +87,7 @@ jobs:
                 # Eigener Name, damit Test- und Produktiv-App auf dem Handy unterscheidbar sind
                 sed -i 's/"name": "Trainingspilot"/"name": "Trainingspilot TEST"/; s/"short_name": "Trainingspilot"/"short_name": "TP TEST"/' _site/test/manifest.webmanifest
               fi
+              if [ -d testenv/video ]; then cp -r testenv/video _site/test/; fi
               [ -f testenv/sperrbildschirm-test.html ] && cp testenv/sperrbildschirm-test.html _site/test/
               echo "Test: $(grep -o "var APP_VERSION = '[0-9.]*'" testenv/index.html)" >> "$GITHUB_STEP_SUMMARY"
             else
