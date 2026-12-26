@@ -59,7 +59,8 @@ Wird `index.html` von Hand oder anderswo bearbeitet, darf der Block zwischen `EX
 | `sources` | Internetseiten, von denen die Idee stammt (höchstens 5 https-Adressen). Die App zeigt am Ende der Übung den Namen, z. B. „DFB, für uns angepasst“ (Namen in `SOURCE_NAMES`, `index.html`). |
 | `quelle` | Pflicht, wenn `sources` fehlt: `Eigene Übung`, `Bekanntes Kinderspiel`, `Aus dem Trainerteam`, `DFB` oder `NFV`. Verband nur eintragen, wenn die Herkunft belegt ist. |
 | `halle` | Optional `true`: Übung funktioniert in der Sporthalle (kompaktes Feld, keine Flanken, langen oder hohen Bälle, kein Großfeld). Bei „Halle“ nimmt die App nur solche Übungen. |
-| `minKinder` | Optional, ganze Zahl von 5 bis 14: So viele Kinder braucht die Übung, damit sie gut funktioniert (alle Rollen besetzt, Spiel mindestens 3 gegen 3, wo es ein Teamspiel ist). Kommen weniger, tauscht „Anpassen“ sie im selben Thema. Fehlt das Feld, geht sie ab 4 Kindern. |
+| `minKinder` | Optional, ganze Zahl von 5 bis 14: So viele Kinder braucht die Übung, damit sie gut funktioniert (alle Rollen besetzt, Spiel mindestens 3 gegen 3, wo es ein Teamspiel ist). Bei weniger Kindern bietet die App sie nicht an, und „Anpassen“ tauscht sie im selben Thema. Fehlt das Feld, geht sie ab 4 Kindern. |
+| `nurHalle` | Optional `true` (nur zusammen mit `halle`): Übung braucht Hallenwand oder Langbank, und der Text nennt keinen brauchbaren Ersatz für draußen. Auf dem Platz bietet die App sie nicht an. |
 | `aufbau`, `ablauf`, `regeln` | Gegliederter Text (seit v5.182, Listen kurzer Sätze). `ablauf` sind die nummerierten Schritte, die Nummern müssen zu den Schritten im Bild passen. Mit `ablauf` entfällt `desc`. Nur `<b>…</b>` als Auszeichnung (z. B. für Rollen **A**, **V**). Keine Feldgrößen hineinschreiben, die stehen schon in `dims`. |
 | `leichter`, `schwerer` | Je ein Satz, wie die Übung leichter bzw. schwerer wird. |
 

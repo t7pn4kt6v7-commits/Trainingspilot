@@ -982,6 +982,7 @@
       {
         "id": "rondo-mit-bande",
         "halle": true,
+        "nurHalle": true,
         "title": "Rondo mit Bande",
         "minKinder": 6,
         "goal": "Ziel: Die Hallenwand als zusätzliche Anspielstation nutzen und Pressing mit Doppelpässen auflösen",

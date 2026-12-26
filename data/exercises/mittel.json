@@ -520,6 +520,7 @@
       {
         "id": "huetchen-bank-bowling",
         "halle": true,
+        "nurHalle": true,
         "title": "Hütchen-Bank-Bowling",
         "goal": "Ziel: Flach und genau auf ein Ziel schießen, Tempo zwischen Schuss und Ballholen",
         "coachTip": "Mit der Innenseite genau, mit dem Spann kräftig: Die Kinder sagen lassen, womit sie getroffen haben. Der Ball bleibt flach, die Bank dahinter fängt ihn ab.",
@@ -2906,6 +2907,7 @@
       {
         "id": "banden-duell",
         "halle": true,
+        "nurHalle": true,
         "title": "Banden-Duell",
         "goal": "Ziel: Ball im 1 gegen 1 behaupten, mit der Bande spielen und zum Abschluss kommen",
         "coachTip": "Die Kinder sollen den Körper zwischen Ball und Gegner*in bringen. Prüfen: Bleibt der Kopf oben, wenn die Bande angespielt wird?",
@@ -5831,6 +5833,7 @@
       {
         "id": "wand-stopp-rennen",
         "halle": true,
+        "nurHalle": true,
         "title": "Wand-Stopp-Rennen",
         "goal": "Ziel: Ball gefühlvoll gegen die Wand spielen und den Rückprall mit der Sohle sicher stoppen",
         "coachTip": "Auf die Sohle achten: Fuß leicht über den Ball, Fußspitze nach oben, Ball „einklemmen“. Wer zu hart spielt, bekommt einen Ball zurück, der weit wegspringt – also lieber sanft.",
@@ -6330,6 +6333,7 @@
       {
         "id": "wand-doppelpass-duell",
         "halle": true,
+        "nurHalle": true,
         "title": "Wand-Doppelpass-Duell",
         "goal": "Ziel: Flach passen, Ball annehmen und im Wechsel mit dem Partner über die Wand spielen",
         "coachTip": "Auf den Standfuß achten: neben dem Ball, Fuß zeigt zum Ziel. Gute Paare spielen den Ball mit zwei Kontakten zurück, nicht mit Gewalt.",

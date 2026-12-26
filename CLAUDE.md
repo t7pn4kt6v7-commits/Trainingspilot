@@ -51,7 +51,9 @@
 - **„Anpassen“ tauscht Unpassendes (seit v5.239, Wahl des Nutzers):** Ändert sich die Kinderzahl, tauscht `recalcPlanForAttendance` Übungen, deren
   `minKinder` darüber liegt, im selben Thema (`fittingExerciseForCount`): keine Dopplung im Plan, in der Halle nur Hallenübungen, nie im laufenden Training.
   Gibt es nichts Passendes, bleibt die Übung. `swappedFrom` merkt sich die ursprüngliche; passt sie später wieder, kommt sie zurück. Das Feld geht nicht in geteilte Links.
-  Neue Pläne und „Wechseln“ beachten `minKinder` noch nicht.
+- **Nur passende Übungen (seit v5.242, Wunsch des Nutzers: gilt immer):** Jede Auswahl (neuer Plan, automatisch ergänztes Thema, „Wechseln“, „Anpassen“) läuft über
+  `getSuitableExercises`: Kinderzahl (`minKinder`), Ort (`halle`, `nurHalle`), Material (`UNCONFIRMED_MATERIALS`). Neue Auswahlstellen nie direkt über `getExercisePool` bauen.
+  Hat ein gewähltes Thema nichts Passendes, nimmt ein neuer Plan die Übung mit der kleinsten Mindestzahl, und der Plan weist darauf hin (`tooFewKidsNotes`).
 - **Eigene Zeiten:** Jede Stelle, die eine Dauer von Hand ändert, ruft `markManualDuration` auf, sonst verteilt `recomputeVisibleDurations` sie neu.
 - Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
 

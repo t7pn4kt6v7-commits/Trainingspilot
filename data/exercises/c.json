@@ -2334,6 +2334,7 @@
       {
         "id": "1-gegen-1-mit-bankpass",
         "halle": true,
+        "nurHalle": true,
         "title": "1 gegen 1 mit Bankpass",
         "goal": "Ziel: Im 1 gegen 1 die umgelegte Langbank als Doppelpass-Partner nutzen und fair verteidigen",
         "coachTip": "Achte auf das Timing: A spielt die Bank erst an, wenn V etwa zwei Meter entfernt ist – zu früh gespielt, dreht V einfach mit.",
