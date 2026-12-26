@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.234 · TSV Wetschen</title>
+<title>Trainingspilot v5.235 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.234 (Stand: siehe Chat-Verlauf)
+  Version: 5.235 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.235 - Erklärvideo: Knopf „Video“ neben „Infos & App einrichten“, Vollbild mit antippbaren Kapiteln
+         (video/), geladen erst beim Antippen
   v5.234 - Quelle am Ende jeder Uebung (exerciseSourceLabel aus sources/quelle), Pflichtangabe in exercises.mjs
          check, umgeleitete DFB-Adressen ersetzt
   v5.233 - Übungskarte (UI_V2/V3): Auf-/Zuklappen nur noch als Pfeil, im Kopf mittig auf Höhe der Kategorie
@@ -3446,6 +3448,29 @@
   .v2-fs-steps{list-style:none;margin:0 0 6px;padding:0;}
   .v2-fs-steps li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;color:#E6EEE2;font-size:15px;line-height:1.35;}
   .v2-fs-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--sun);color:#1B2A1F;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  /* v5.235: Erklärvideo im Vollbild (Dateien in video/, erst beim Antippen geladen) */
+  .ui-v2 .v2-info-row{display:flex;flex-wrap:wrap;gap:10px 8px;}
+  .ui-v2 .v2-video-btn::after{inset:-5px 0;}
+  .v2-video{position:fixed;inset:0;z-index:3000;background:#14301e;color:#fff;font-family:'Work Sans',sans-serif;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding:calc(8px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));}
+  .v2-video-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;}
+  .v2-video-head h3{margin:0;font-size:20px;}
+  .v2-video-close{width:44px;height:44px;margin-right:-8px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:22px;}
+  .v2-video-close svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;}
+  .v2-video-main{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px;}
+  .v2-video-film{flex:1 1 0;min-height:0;display:flex;justify-content:center;align-items:center;}
+  .v2-video-film video{display:block;height:100%;max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#0d2114;}
+  .v2-video-film p{margin:0;padding:0 20px;text-align:center;line-height:1.45;}
+  .v2-video-kap{flex:0 1 auto;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow-y:auto;overscroll-behavior:contain;}
+  .v2-video-kap button{width:100%;height:100%;min-height:44px;padding:5px 12px;border:0;border-radius:10px;background:#1f4d30;color:#fff;font:600 14px/1.2 'Work Sans',sans-serif;text-align:left;cursor:pointer;}
+  .v2-video-kap button[aria-current="true"]{background:var(--sun);color:#1B2A1F;}
+  @media (max-height:620px) and (orientation:portrait){.v2-video-kap{max-height:122px;}}
+  @media (min-width:700px),(orientation:landscape){
+    .v2-video-main{flex-direction:row;justify-content:center;align-items:center;gap:28px;}
+    .v2-video-film{flex:0 0 auto;height:100%;}
+    .v2-video-film video{height:min(100%, calc((100vw - 330px) * 16 / 9));}
+    .v2-video-kap{flex:0 1 300px;grid-template-columns:1fr;max-height:100%;}
+    .v2-video-kap button{font-size:16px;min-height:48px;}
+  }
   .v3-sheet-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);}
   .ui-v3 #result.v2-running .restored-plan-banner-actions{display:block !important;}
   .ui-v3 #result.v2-running .restored-plan-banner::before,.ui-v3 #result.v2-running .restored-plan-banner::after{display:none !important;}
@@ -3591,7 +3616,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.234</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.235</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3618,6 +3643,7 @@
           <li>☑️ Material zum Abhaken: in der Materialübersicht antippen, was schon eingepackt ist</li>
           <li>🎒 Materialübersicht auf einen Blick – direkt im Plankopf unter „Training starten“</li>
           <li>✕ Einen neuen Plan, den du nicht brauchst, machst du mit „Schließen“ wieder zu, deine Eingaben bleiben erhalten</li>
+          <li>🎬 Erklärvideo: Der Knopf „Video“ auf der Startseite zeigt in drei Minuten, wie alles geht – einzelne Themen lassen sich direkt antippen</li>
           <li>👋 Beim ersten Öffnen erklärt die App in drei Schritten, wie es geht</li>
           <li>📲 Als App auf dem Home-Bildschirm nutzbar – und mit einem Tipp auf das Wappen oben rechts lässt sich der Link zur App weitergeben</li>
           <li>💾 Pläne speichern (kommende Trainings bleiben immer erhalten, von vergangenen die letzten) &amp; teilen <svg class="whatsapp-icon whatsapp-icon-inline" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M22.7 9.3a9 9 0 0 0-14.2 10.8L7 24l4-1.5a9 9 0 0 0 13.5-11.2zm-6.7 13a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.8 1 1-2.7-.2-.3a7.4 7.4 0 1 1 13.7-4 7.4 7.4 0 0 1-7.6 7.2zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1s-.6.7-.7.9-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.7 4.7 0 0 0 1 2.5 10.6 10.6 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5a3.3 3.3 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.1c.2-.3.2-.6.1-.8s-.2-.2-.4-.3z" fill="#fff"/></svg></li>
@@ -5592,19 +5618,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.234';
+  var APP_VERSION = '5.235';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Neu: Erklärvideo auf der Startseite, einzelne Themen direkt antippbar
   // - Am Ende jeder Übung steht jetzt, woher sie kommt, zum Beispiel vom DFB oder als eigene Übung
   // - 20 neue Aufwärmübungen für D- bis A-Jugend, fast alle auch für die Halle
   // - Bis zu zehn Pläne bleiben gespeichert, kommende Trainings gehen nie verloren
   // - Geteilte Pläne kommen mit dem richtigen Abschlussspiel an
   // - „Anpassen“ ändert jetzt auch das Abschlussspiel
-  // - Eigene Zeiten bleiben, wenn du eine Übung auslässt
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -11422,6 +11448,66 @@ var scriptStartTime = Date.now();
     }).catch(function(){});
   }
 
+  // v5.235: Erklärvideo neben „Infos & App einrichten“. Film, Startbild und Kapitel liegen in video/ und lassen
+  // sich ohne Änderung an der App austauschen. Geladen wird erst beim Antippen.
+  function openVideoV2(opener){
+    if(document.getElementById('v2-video')){ return; }
+    var ov = document.createElement('div');
+    ov.id = 'v2-video'; ov.className = 'v2-video';
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v2-video-title');
+    ov.innerHTML = '<div class="v2-video-head"><h3 id="v2-video-title">So geht’s</h3>' +
+      '<button type="button" class="v2-video-close" aria-label="Video schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
+      '<div class="v2-video-main"><div class="v2-video-film"><video controls playsinline preload="metadata" poster="video/start.jpg" src="video/erklaervideo.mp4"></video></div>' +
+      '<ol class="v2-video-kap" aria-label="Themen im Video"></ol></div>';
+    var film = ov.querySelector('video'), list = ov.querySelector('.v2-video-kap'), kap = [], current = -1;
+    var oldOverflow = document.documentElement.style.overflow;
+    function close(){
+      document.removeEventListener('keydown', onKey);
+      film.pause(); film.removeAttribute('src'); film.load(); // Laden abbrechen
+      document.documentElement.style.overflow = oldOverflow;
+      ov.parentNode.removeChild(ov);
+      try{ opener.focus({ preventScroll: true }); }catch(e){}
+    }
+    function onKey(e){ if(e.key === 'Escape'){ close(); } }
+    function play(){ var p = film.play(); if(p && p.catch){ p.catch(function(){}); } }
+    function mark(){
+      var a = 0;
+      kap.forEach(function(k, i){ if(film.currentTime >= k.ab - .1){ a = i; } });
+      if(a === current){ return; }
+      current = a;
+      [].forEach.call(list.querySelectorAll('button'), function(b, i){ b.setAttribute('aria-current', i === a ? 'true' : 'false'); });
+      var li = list.children[a];
+      if(li && list.scrollHeight > list.clientHeight){ list.scrollTop = li.offsetTop - list.offsetTop; }
+    }
+    function jump(t){
+      if(film.readyState){ film.currentTime = t; }
+      else { film.addEventListener('loadedmetadata', function(){ film.currentTime = t; }, { once: true }); }
+      play();
+    }
+    film.addEventListener('timeupdate', mark);
+    film.addEventListener('error', function(){
+      if(!film.getAttribute('src')){ return; }
+      list.hidden = true;
+      ov.querySelector('.v2-video-film').innerHTML = '<p>Das Video lässt sich gerade nicht laden. Prüfe deine Internetverbindung und versuche es noch einmal.</p>';
+    });
+    ov.querySelector('.v2-video-close').addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.documentElement.style.overflow = 'hidden';
+    document.body.appendChild(ov);
+    try{ ov.querySelector('.v2-video-close').focus(); }catch(e){}
+    play(); // direkt im Antippen, sonst startet das iPhone den Ton nicht
+    fetch('video/kapitel.json', { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : []; }).then(function(d){
+      kap = d;
+      kap.forEach(function(k){
+        var li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.textContent = k.titel;
+        b.addEventListener('click', function(){ jump(k.ab); });
+        li.appendChild(b); list.appendChild(li);
+      });
+      mark();
+    }).catch(function(){});
+  }
+
   function setupStartV2(){
     var panel = document.querySelector('.form-panel');
     if(!panel){ return; }
@@ -11444,6 +11530,12 @@ var scriptStartTime = Date.now();
         panel.classList.toggle('v2-info-open', open);
         ib.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
+      var vb = document.createElement('button');
+      vb.type = 'button'; vb.id = 'v2-video-btn'; vb.className = 'v2-info-btn v2-video-btn';
+      vb.innerHTML = v3Svg('play') + 'Video';
+      vb.setAttribute('aria-label', 'Erklärvideo ansehen');
+      row.appendChild(vb);
+      vb.addEventListener('click', function(){ openVideoV2(vb); });
     }
     // Kurze Beschriftungen und −/+-Felder
     [['kinder', 'Kinder'], ['trainer', 'Trainer*innen'], ['dauer', 'Minuten']].forEach(function(d){
@@ -11605,7 +11697,7 @@ var scriptStartTime = Date.now();
     ['‹', 'chevron-left'], ['⏱', 'timer'], ['👥', 'users-round'], ['📋', 'list-checks'], ['☀', 'sun'], ['🏠', 'house'], ['📘', 'book-open'], ['🔓', 'lock-open'], ['🔀', 'shuffle'], ['✏️', 'pencil'], ['⚽', 'goal']
   ];
   var V3_FEAT = { '✕': 'x', '🧭': 'route', '🔓': 'lock-open', '⚽': 'goal', '🔀': 'shuffle', '⏱️': 'timer', '✏️': 'pencil', '🎒': 'backpack', '💬': 'message-circle', '📲': 'smartphone', '💾': 'save',
-    '🎯': 'goal', '🏠': 'house', '🤝': 'handshake', '✨': 'sparkles', '☑️': 'check', '👋': 'hand' };
+    '🎯': 'goal', '🏠': 'house', '🤝': 'handshake', '✨': 'sparkles', '☑️': 'check', '👋': 'hand', '🎬': 'play' };
   function v3SwapLead(el){
     if(!el || el.__v3){ return; }
     var first = el.firstChild;

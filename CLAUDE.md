@@ -28,7 +28,10 @@
 - **Erklärvideo** (Werkstatt `tools/video/`, Anleitung `tools/video/README.md`): Das Video entsteht aus `drehbuch.json` + der echten App.
   Agent `video-produzent` (`.claude/agents/video-produzent.md`, Skill `/erklaervideo`) hält es aktuell; `node tools/video/pruefung.mjs [--technik]`
   zeigt, was veraltet ist (läuft bei PRs auch als Action „Video-Aktualität“). **Bei Änderungen an Knöpfen, Beschriftungen oder neuen
-  Funktionen** den Hinweis der Prüfung beachten (Drehbuch anpassen oder „bewusst nicht“ eintragen). Das Video ist noch nicht in der App.
+  Funktionen** den Hinweis der Prüfung beachten (Drehbuch anpassen oder „bewusst nicht“ eintragen). 
+  **In der App (seit v5.235):** Knopf „Video“ neben „Infos & App einrichten“ (Wunsch des Nutzers, `openVideoV2`), Vollbild mit antippbaren Themen.
+  Austauschen ohne neue Version: `video/erklaervideo.mp4`, `video/start.jpg` und `video/kapitel.json` (Startzeit `ab` in Sekunden, `titel`) ersetzen.
+  Dieser Film stammt nicht aus `tools/video/`, sondern aus den Projektdateien (`erklaervideo/entwurf-5/`). `pages.yml` läuft immer in der Fassung von `main`.
 - Die vereinfachte Oberfläche hängt am Schalter `UI_V2` in `index.html`; mit `UI_V2 = false`
   muss die alte Oberfläche unverändert funktionieren.
 - **Prozesshaus** (`haus.html`, …/Trainingspilot/haus.html): Überblick über Systeme, Abläufe und Konten mit Links.
@@ -91,7 +94,7 @@ Der aktuelle Stand reicht dem Nutzer. Nur auf ausdrücklichen Wunsch wieder aufg
   Einstiegsseite je Altersklasse.
 - **Kein Begleittext beim Teilen:** Mit Text zeigt WhatsApp unter der Karte den ganzen Link (v5.208 → v5.209
   zurückgenommen). Nicht wieder einbauen.
-- **Erklärvideo für neue Trainer*innen (zurückgestellt im Nov. 2026):** Mehrere Entwürfe gebaut, Qualität reichte dem
+- **Erklärvideo, Vorgeschichte (Nov. 2026, inzwischen in der App, siehe Abläufe):** Mehrere Entwürfe gebaut, Qualität reichte dem
   Nutzer nicht für die App. Vorgaben: neutral (ohne Vereinsbezug), höchstens 3 Minuten, kostenlos, erst iPhone, dann
   Android; App-Einrichtung ausführlich (größte Hürde); DFB/NFV am Anfang nennen; Kapitel zum Überspringen.
   Erkenntnisse: Kostenlose KI-Stimmen (Piper, Chatterbox) klingen monoton oder nuscheln einzelne Wörter,
