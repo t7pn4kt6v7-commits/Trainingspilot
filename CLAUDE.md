@@ -69,6 +69,7 @@
 - Kopieren lässt sich eine öffentlich ausgelieferte Seite nicht verhindern (siehe Rückfrage zum Kopierschutz): Schutz nur rechtlich: `LICENSE` (alle Rechte vorbehalten, Rechteinhaber „Hennes Liethmann“) und Urheberhinweis im Info-Panel, seit v5.232 zusätzlich als
   ruhige Zeile unter der Startseite (`.start-copyright`; bewusst nicht unter dem Plan, dort stehen schon zwei Hinweise).
   Wortlaut in der App überall nur „© 2026 Hennes Liethmann. Alle Rechte vorbehalten.“ – kein Verbot der Weitergabe: Die App darf jede*r gern weitergeben, die Rechte bleiben allein bei Hennes Liethmann.
+  Das Kopieren der App bleibt verboten; beides steht ausdrücklich in `LICENSE`.
 
 ## Gestaltung (UI_V3, seit v5.177)
 - Schalter `UI_V3` in `index.html` (nur zusammen mit `UI_V2`); `false` = Gestaltung von v5.176.
