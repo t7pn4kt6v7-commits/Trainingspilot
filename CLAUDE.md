@@ -81,7 +81,7 @@
 - **Logo „Ball auf Kurs“ (seit v5.236, Wahl des Nutzers):** Fußball mit gelbem Kurspfeil, statt des TSV-Wappens. Quellen in `logo/`
   (welche Datei wofür: `logo/README.md`). In App-Symbol und Kopf immer ohne Flugzeug, weil es klein nicht erkennbar ist.
   Eine Änderung am Logo betrifft: beide `icon`-Links und `.club-logo` in `index.html`, `#startflug`, `pwa/icon-*.png`, `pwa/share-preview.png`.
-  Das Wappen auf der Fahne im Startfoto ist noch das alte (offen).
+  Auch auf der Fahne im Startfoto (`.hero-photo`, seit v5.241, Wahl des Nutzers: mit gelbem Pfeil). Das Foto ist sonst unverändert.
 - **Startflug (`#startflug`, seit v5.236):** Beim Öffnen fliegt das Flugzeug einmal um den Ball (knapp 3 s, Tipp überspringt). Entfällt bei
   geteilten Plänen, laufendem Training, reduzierter Bewegung und beim Neuladen im selben Fenster (`sessionStorage`
   `trainingspilot:startflug`; Prüfwerkzeuge setzen den Wert vorab). Er darf den Weg zurück ins laufende Training nie verzögern.
