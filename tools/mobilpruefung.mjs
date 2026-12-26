@@ -122,7 +122,8 @@ const bericht = []; let fehler = 0;
 
 for (const g of opt.geraete) {
   const dev = GERAETE[g]; if (!dev) { console.error('Unbekanntes Gerät: ' + g); continue; }
-  const ctx = await br.newContext({ ...dev.ctx }); const p = await ctx.newPage();
+  const ctx = await br.newContext({ ...dev.ctx }); await ctx.addInitScript(() => { try { sessionStorage.setItem('trainingspilot:startflug', '1'); } catch (e) {} }); // v5.236: ohne Startflug prüfen
+  const p = await ctx.newPage();
   const jsFehler = [];
   p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::/.test(m.text())) jsFehler.push(m.text().slice(0, 160)); });
@@ -147,7 +148,8 @@ if (lokal) {
   if (src.includes('var UI_V2 = true;')) {
     const tmp = path.join(ROOT, '.mobilpruefung-ui-v1.html');
     fs.writeFileSync(tmp, src.replace('var UI_V2 = true;', 'var UI_V2 = false;'));
-    const ctx = await br.newContext({ ...GERAETE.mini.ctx }); const p = await ctx.newPage(); const jsFehler = [];
+    const ctx = await br.newContext({ ...GERAETE.mini.ctx }); await ctx.addInitScript(() => { try { sessionStorage.setItem('trainingspilot:startflug', '1'); } catch (e) {} }); // v5.236: ohne Startflug prüfen
+    const p = await ctx.newPage(); const jsFehler = [];
     p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
     await p.goto(opt.url.replace('index.html', path.basename(tmp))); await p.waitForTimeout(1500); await p.$eval('#v2-firststart-go', x => x.click()).catch(() => {}); // v5.224: Hilfe beim ersten Start schließen
     let funde = [];

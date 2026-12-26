@@ -72,6 +72,13 @@
   neue Emojis dort eintragen (für Zeilen im Info-Panel in `V3_FEAT`). In `<option>`-Texten keine Emojis (dort sind keine Symbole möglich).
 - **Schwerpunkte:** Symbol und Farbe je Kategorie in `V3_CAT` bzw. `--c-…` (CSS). Ein neuer
   Schwerpunkt braucht dort einen Eintrag.
+- **Logo „Ball auf Kurs“ (seit v5.236, Wahl des Nutzers):** Fußball mit gelbem Kurspfeil, statt des TSV-Wappens. Quellen in `logo/`
+  (welche Datei wofür: `logo/README.md`). In App-Symbol und Kopf immer ohne Flugzeug, weil es klein nicht erkennbar ist.
+  Eine Änderung am Logo betrifft: beide `icon`-Links und `.club-logo` in `index.html`, `#startflug`, `pwa/icon-*.png`, `pwa/share-preview.png`.
+  Das Wappen auf der Fahne im Startfoto ist noch das alte (offen).
+- **Startflug (`#startflug`, seit v5.236):** Beim Öffnen fliegt das Flugzeug einmal um den Ball (knapp 3 s, Tipp überspringt). Entfällt bei
+  geteilten Plänen, laufendem Training, reduzierter Bewegung und beim Neuladen im selben Fenster (`sessionStorage`
+  `trainingspilot:startflug`; Prüfwerkzeuge setzen den Wert vorab). Er darf den Weg zurück ins laufende Training nie verzögern.
 - **Farben mit fester Rolle:** Orange nur für die Hauptaktion, Gelb für Auswahl/Hervorhebung,
   Grün für Flächen, Schwarz als Seitenhintergrund. Rundungen: 10 / 14 / 20 px und Pille.
 - **Auf-/Zuklappen der Übungskarte (seit v5.233):** nur ein Pfeil ohne Text, oben im Kopf waagerecht mittig wie der Pfeil am Ende der Übung, ohne eigene Zeile
@@ -85,8 +92,8 @@ Der aktuelle Stand reicht dem Nutzer. Nur auf ausdrücklichen Wunsch wieder aufg
   (z. B. `trainingspilot.github.io`) oder gekaufte Domain (ca. 10–15 € im Jahr; der Verein hat keine eigene).
   Folgen: Die App zieht um, alte Links und Home-Bildschirm-Symbole müssen neu eingerichtet werden (an der alten
   Adresse Hinweis mit Weiterleitung vorsehen); `og:image`/`og:url` in `index.html` und `plan.html` anpassen.
-  Stand Nov. 2026: Nutzer braucht weder eigene Adresse noch QR-Code zur App; der Link zur App wird über das Wappen (versteckter
-  Teilen-Knopf, v5.217) weitergegeben.
+  Stand Nov. 2026: Nutzer braucht weder eigene Adresse noch QR-Code zur App; der Link zur App wird über das Logo oben rechts (versteckter
+  Teilen-Knopf, v5.217; bis v5.235 das Vereinswappen) weitergegeben.
 - **Echter Kurzlink (`…/p/abc123`):** Geht nur mit einem kleinen Speicher/Server (z. B. kostenloses Konto bei
   Cloudflare). Abgelehnt, solange nichts Kosten oder Betriebsaufwand verursachen soll. Ohne Server bleibt der
   Plan im Link (rund 200 Zeichen, `encodeShareLink`).
