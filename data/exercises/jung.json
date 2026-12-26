@@ -1007,6 +1007,182 @@
         ],
         "leichter": "Der Ball darf mit der Hand in den Reifen gelegt werden, sobald man das Boot erreicht hat.",
         "schwerer": "Der Ball muss mit der schwächeren Fußseite geführt werden."
+      },
+      {
+        "id": "saftbar",
+        "halle": true,
+        "title": "Saftbar",
+        "goal": "Ziel: Den Ball sicher halten, anderen ausweichen und auf Wörter reagieren",
+        "coachTip": "Zeig mit den Armen, wo frei ist: Früchte dürfen nicht zusammenstoßen, sonst werden sie matschig.",
+        "materials": "{k} Bälle · 1 Tor mit Netz · 4 gelbe Pilonen zur Feldmarkierung",
+        "dims": "{fieldDims(12, 0.4, k)}",
+        "diagram": {
+          "scene": {
+            "w": 16,
+            "l": 11,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 11,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 11,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 16,
+                "y": 5.5,
+                "dir": "w",
+                "w": 3,
+                "h": 1.4,
+                "d": 1
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 3,
+                "team": "b",
+                "arms": true
+              },
+              {
+                "t": "ball",
+                "x": 3.5,
+                "y": 2.8,
+                "z": 1.4
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 8.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 5.8,
+                "y": 8.2
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 8.8,
+                "y": 2.8
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 10.2,
+                "y": 3.2
+              },
+              {
+                "t": "p",
+                "x": 11.4,
+                "y": 8,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 12.2,
+                "y": 7.8
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 11.4,
+                "team": "t",
+                "label": "T",
+                "step": 2,
+                "say": "Obst!"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  3.8,
+                  3.6
+                ],
+                "to": [
+                  5.6,
+                  6
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  9,
+                  2.4
+                ],
+                "to": [
+                  10.4,
+                  2.4
+                ],
+                "arc": 0.4
+              },
+              {
+                "t": "pass",
+                "from": [
+                  12.6,
+                  7.6
+                ],
+                "to": [
+                  15.8,
+                  6
+                ],
+                "step": 3,
+                "arc": 0.8,
+                "at": 0.5
+              }
+            ],
+            "caption": "„Obst!“ = tauschen · „Mixer!“ = ab ins Tor"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/263480-519-bam-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Alle Kinder stehen mit einem Ball im Feld. An einer Seite steht ein Tor, das ist der Mixer.",
+          "Die Bälle sind Früchte. Jedes Kind sagt kurz, welche Frucht es trägt."
+        ],
+        "ablauf": [
+          "Die Kinder tragen ihre Frucht in den Händen kreuz und quer durch das Feld.",
+          "Ruft die Trainer*in „Obst!“, tauschen zwei Kinder ihre Bälle.",
+          "Ruft die Trainer*in „Mixer!“, laufen alle los und werfen ihren Ball ins Tor."
+        ],
+        "regeln": [
+          "Danach holt jedes Kind seinen Ball wieder und die Saftbar öffnet neu.",
+          "In der zweiten Runde wird die Frucht mit dem Fuß geführt und in den Mixer geschossen."
+        ],
+        "leichter": "Nur das Wort „Mixer!“ benutzen.",
+        "schwerer": "Bei „Gemüse!“ setzen sich alle kurz auf ihren Ball."
       }
     ],
     "passspiel": [
@@ -1014,6 +1190,7 @@
         "id": "zupass-kreis",
         "halle": true,
         "title": "Zupass-Kreis",
+        "minKinder": 5,
         "goal": "Ziel: Erste Passtechnik, Innenseite, genaues Zuspiel",
         "coachTip": "Immer mit Blick zum Ball passen lassen, nicht einfach draufschießen.",
         "materials": "{max(1, ceil(k/5))} Bälle · keine weiteren Hilfsmittel",
@@ -1405,6 +1582,7 @@
       {
         "id": "wand-echo",
         "halle": true,
+        "nurHalle": true,
         "title": "Wand-Echo",
         "goal": "Ziel: Flach passen, den Ball annehmen und sicher zurückspielen, die Wand ist Mitspielerin",
         "coachTip": "Auf die Innenseite des Fußes achten und darauf, dass die Kinder den Ball vor dem nächsten Pass kurz stoppen. Wer zu hart schießt, geht einen Schritt weiter weg.",
@@ -2500,6 +2678,351 @@
         ],
         "leichter": "Der Reifen entfällt, der Schuss kommt direkt nach dem Dribbling.",
         "schwerer": "Das Tor wird schmaler gestellt oder man schießt mit dem schwächeren Fuß."
+      },
+      {
+        "id": "katapult",
+        "halle": true,
+        "title": "Katapult",
+        "goal": "Ziel: Mit Anlauf fest aufs Tor schießen und dabei Erfolg spüren",
+        "coachTip": "Bei mehr als fünf Kindern je Tor ein drittes Tor aufbauen, damit niemand lange wartet.",
+        "materials": "{k} Bälle · 2 Tore mit Netz · 6 Hütchen",
+        "dims": "2 Tore, Schusslinien bei 4, 6 und 8 m",
+        "diagram": {
+          "scene": {
+            "w": 17,
+            "l": 10,
+            "items": [
+              {
+                "t": "goal",
+                "x": 17,
+                "y": 5,
+                "dir": "w",
+                "w": 3,
+                "h": 1.4,
+                "d": 1
+              },
+              {
+                "t": "p",
+                "x": 11.4,
+                "y": 5.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 12.2,
+                "y": 5
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 8.7,
+                "y": 2.8
+              },
+              {
+                "t": "p",
+                "x": 4.8,
+                "y": 7.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 5.6,
+                "y": 7.2
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  12.6,
+                  4.9
+                ],
+                "to": [
+                  16.6,
+                  5
+                ],
+                "step": 1,
+                "at": 0.4
+              },
+              {
+                "t": "run",
+                "from": [
+                  11.4,
+                  6.2
+                ],
+                "to": [
+                  9.4,
+                  7.6
+                ],
+                "step": 2,
+                "bend": -0.6
+              },
+              {
+                "t": "run",
+                "from": [
+                  16,
+                  3.4
+                ],
+                "to": [
+                  10,
+                  1.2
+                ],
+                "step": 3,
+                "bend": 0.5
+              }
+            ],
+            "noField": true,
+            "caption": "Treffer? Dann eine Linie weiter weg",
+            "lines": [
+              {
+                "x1": 12,
+                "y1": 1,
+                "x2": 12,
+                "y2": 9,
+                "dash": true,
+                "color": "#FFE29A",
+                "labelAlign": "end"
+              },
+              {
+                "x1": 9,
+                "y1": 1,
+                "x2": 9,
+                "y2": 9,
+                "dash": true,
+                "color": "#FFE29A"
+              },
+              {
+                "x1": 6,
+                "y1": 1,
+                "x2": 6,
+                "y2": 9,
+                "dash": true,
+                "color": "#FFE29A"
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/184294-452-bam-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/263480-519-bam-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Vor jedem Tor (ersatzweise Hütchentor) sind drei Linien markiert: nah, mittel und weit.",
+          "Zwei Gruppen, je Tor eine. Alle Kinder haben einen Ball und stehen an der nahen Linie."
+        ],
+        "ablauf": [
+          "Das erste Kind legt den Ball auf die Linie und schießt.",
+          "Trifft es, darf es beim nächsten Mal eine Linie weiter hinten schießen.",
+          "Es holt seinen Ball und stellt sich wieder an."
+        ],
+        "regeln": [
+          "Trifft ein Kind nicht, bleibt es einfach auf seiner Linie.",
+          "Wer von der weiten Linie trifft, ruft „Burg erobert!“ und fängt vorne neu an."
+        ],
+        "leichter": "Näher heran und ein breiteres Tor.",
+        "schwerer": "Mit dem anderen Fuß oder aus dem Dribbling schießen."
+      },
+      {
+        "id": "den-drachen-besiegen",
+        "halle": true,
+        "title": "Den Drachen besiegen",
+        "goal": "Ziel: Den Ball dribbeln und im richtigen Moment schießen",
+        "coachTip": "Lenke die Kinder mit einem Ruf zur leeren Höhle, dann gibt es keine Schlangen.",
+        "materials": "{k} Bälle · 4 Minitore · 8 Hütchen",
+        "dims": "ca. 16 × 14 m",
+        "diagram": {
+          "scene": {
+            "w": 16,
+            "l": 13,
+            "items": [
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 6.5,
+                "dir": "e",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 16,
+                "y": 6.5,
+                "dir": "w",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 8,
+                "y": 0,
+                "dir": "n",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 8,
+                "y": 13,
+                "dir": "s",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "cone",
+                "x": 3.4,
+                "y": 5
+              },
+              {
+                "t": "cone",
+                "x": 3.4,
+                "y": 8
+              },
+              {
+                "t": "cone",
+                "x": 12.6,
+                "y": 5
+              },
+              {
+                "t": "cone",
+                "x": 12.6,
+                "y": 8
+              },
+              {
+                "t": "cone",
+                "x": 6.5,
+                "y": 3.2
+              },
+              {
+                "t": "cone",
+                "x": 9.5,
+                "y": 3.2
+              },
+              {
+                "t": "cone",
+                "x": 6.5,
+                "y": 9.8
+              },
+              {
+                "t": "cone",
+                "x": 9.5,
+                "y": 9.8
+              },
+              {
+                "t": "p",
+                "x": 5.6,
+                "y": 6.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 6.4,
+                "y": 6.2
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 1.6,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 11.8,
+                "y": 1.6
+              },
+              {
+                "t": "p",
+                "x": 13,
+                "y": 10.8,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 13.6,
+                "y": 10.4
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 11,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 3.8,
+                "y": 10.8
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  6.8,
+                  6.2
+                ],
+                "to": [
+                  12,
+                  6.4
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  12.4,
+                  6.6
+                ],
+                "to": [
+                  15.6,
+                  6.6
+                ],
+                "step": 2
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  14,
+                  9.8
+                ],
+                "to": [
+                  9.6,
+                  11.4
+                ],
+                "step": 3,
+                "bend": -0.4
+              }
+            ],
+            "caption": "Dribbeln, schießen, zur nächsten Höhle"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/142750-419-bam-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "An jeder Feldseite steht ein kleines Tor (ersatzweise Hütchentor). Das sind die Drachenhöhlen.",
+          "Vor jeder Höhle markieren zwei Hütchen den Schussplatz. Jedes Kind hat einen Ball."
+        ],
+        "ablauf": [
+          "Die Ritter*innen dribbeln frei durch das Land.",
+          "An einem freien Schussplatz stoppen sie kurz und schießen in die Höhle.",
+          "Sie holen den Ball und reiten zu einer anderen Höhle."
+        ],
+        "regeln": [
+          "Wer alle vier Höhlen getroffen hat, hat den Drachen besiegt.",
+          "Danach zählt die ganze Gruppe zusammen: Wie viele Treffer in zwei Minuten?"
+        ],
+        "leichter": "Ohne Schussplatz, von überall darf geschossen werden.",
+        "schwerer": "Die Trainer*in bewacht als Drache eine Höhle."
       }
     ],
     "bewegung": [
@@ -2646,6 +3169,7 @@
         "id": "verstecken-vorm-faenger",
         "halle": true,
         "title": "Verstecken vorm Fänger",
+        "minKinder": 5,
         "goal": "Ziel: Sich clever positionieren, um anspielbar zu bleiben",
         "coachTip": "Fängerrolle oft wechseln, damit jedes Kind beide Rollen erlebt.",
         "materials": "1–2 Bälle · {pylonCountForBoundary((fieldWidthMeters(12, 0.5, k)))} gelbe Pilonen zur Feldmarkierung · 4 Hütchen",
@@ -2769,6 +3293,7 @@
         "id": "spinne-und-bruecke",
         "halle": true,
         "title": "Spinne und Brücke",
+        "minKinder": 5,
         "goal": "Ziel: Freilaufen und Ausweichen spielerisch mit Fangspiel verbinden",
         "coachTip": "Fängerrolle regelmäßig wechseln – so bleibt die Motivation für alle hoch.",
         "materials": "{k} Bälle · {pylonCountForBoundary((fieldWidthMeters(12, 0.5, k)))} gelbe Pilonen zur Feldmarkierung · 4 Hütchen",
@@ -3426,6 +3951,216 @@
         ],
         "leichter": "Die Strecke wird kürzer oder die Schollen dürfen im Wasser abgelegt werden.",
         "schwerer": "Ein Softball wird auf dem Weg mitgetragen."
+      },
+      {
+        "id": "burgen-wechseln",
+        "halle": true,
+        "title": "Burgen wechseln",
+        "goal": "Ziel: Freie Wege sehen und schnell losrennen",
+        "coachTip": "Lass dem Drachen Zeit zum Brüllen. Die Spannung vorher ist der halbe Spaß.",
+        "materials": "12 Hütchen · 4 gelbe Pilonen zur Feldmarkierung",
+        "dims": "{fieldDims(14, 0.4, k)}",
+        "diagram": {
+          "scene": {
+            "w": 16,
+            "l": 13,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 13,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 13,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 1.4,
+                "y": 3.6
+              },
+              {
+                "t": "cone",
+                "x": 4.4,
+                "y": 3.6
+              },
+              {
+                "t": "cone",
+                "x": 2.9,
+                "y": 1.2
+              },
+              {
+                "t": "cone",
+                "x": 11.6,
+                "y": 3.6
+              },
+              {
+                "t": "cone",
+                "x": 14.6,
+                "y": 3.6
+              },
+              {
+                "t": "cone",
+                "x": 13.1,
+                "y": 1.2
+              },
+              {
+                "t": "cone",
+                "x": 1.4,
+                "y": 11.8
+              },
+              {
+                "t": "cone",
+                "x": 4.4,
+                "y": 11.8
+              },
+              {
+                "t": "cone",
+                "x": 2.9,
+                "y": 9.4
+              },
+              {
+                "t": "cone",
+                "x": 11.6,
+                "y": 11.8
+              },
+              {
+                "t": "cone",
+                "x": 14.6,
+                "y": 11.8
+              },
+              {
+                "t": "cone",
+                "x": 13.1,
+                "y": 9.4
+              },
+              {
+                "t": "p",
+                "x": 2.4,
+                "y": 2.9,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 3.4,
+                "y": 3.1,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 13.1,
+                "y": 2.9,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 11.2,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 13.1,
+                "y": 11.2,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 6.6,
+                "team": "t",
+                "label": "T",
+                "arms": true,
+                "step": 1,
+                "say": "Roaaar!"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  4.2,
+                  2.6
+                ],
+                "to": [
+                  11.4,
+                  2.4
+                ],
+                "step": 2,
+                "bend": -0.4
+              },
+              {
+                "t": "run",
+                "from": [
+                  13.4,
+                  4.2
+                ],
+                "to": [
+                  13.4,
+                  8.6
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  4.8,
+                  10.8
+                ],
+                "to": [
+                  11,
+                  10.8
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  9,
+                  7.2
+                ],
+                "to": [
+                  11.8,
+                  6.4
+                ],
+                "step": 3
+              }
+            ],
+            "caption": "Drache brüllt: ab in eine andere Burg!"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/266811-521-bam-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Vier Dreiecke aus Hütchen sind die Burgen. Die Kinder verteilen sich darauf.",
+          "Die Trainer*in steht als Drache in der Mitte."
+        ],
+        "ablauf": [
+          "Der Drache brüllt laut.",
+          "Alle Kinder rennen in eine andere Burg.",
+          "Wer unterwegs berührt wird, hilft dem Drachen in der nächsten Runde."
+        ],
+        "regeln": [
+          "In einer Burg ist jedes Kind sicher.",
+          "Nach drei Runden sind alle wieder frei. Wie viele Burgen haben wir gemeinsam erreicht?"
+        ],
+        "leichter": "Der Drache darf nur gehen.",
+        "schwerer": "Alle dribbeln einen Ball von Burg zu Burg."
       }
     ],
     "zweikampf": [
@@ -4158,6 +4893,173 @@
         ],
         "leichter": "Der Ball darf mit der Hand im Reifen abgelegt werden.",
         "schwerer": "Ein Punkt zählt nur, wenn der Ball 3 Sekunden ruhig im Reifen liegt."
+      },
+      {
+        "id": "reiter-am-burgtor",
+        "halle": true,
+        "title": "Reiter*innen am Burgtor",
+        "goal": "Ziel: Mutig an einem Kind vorbeidribbeln",
+        "coachTip": "Lob jede Finte, auch wenn sie misslingt. Mutig sein zählt hier mehr als Punkte.",
+        "materials": "{min(4, max(1, floor(k/4)))*2} Bälle · {min(4, max(1, floor(k/4)))*6} Hütchen",
+        "dims": "{fieldLabel(min(4, max(1, floor(k/4))))} à ca. 10 × 8 m",
+        "diagram": {
+          "scene": {
+            "w": 13,
+            "l": 9,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 13,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 9,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 13,
+                "y": 9,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 6.5,
+                "y": 1,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 6.5,
+                "y": 2.8,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 6.5,
+                "y": 3.7,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 6.5,
+                "y": 5.4,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 6.5,
+                "y": 6.3,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 6.5,
+                "y": 8.1,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "p",
+                "x": 1.4,
+                "y": 4.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 2.2,
+                "y": 4.2
+              },
+              {
+                "t": "p",
+                "x": 0.2,
+                "y": 6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 0.2,
+                "y": 2.8,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 7.8,
+                "y": 6.2,
+                "team": "r",
+                "label": "W"
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  2.6,
+                  4.2
+                ],
+                "to": [
+                  5,
+                  4.4
+                ],
+                "step": 1
+              },
+              {
+                "t": "run",
+                "from": [
+                  8.6,
+                  5.8
+                ],
+                "to": [
+                  8.8,
+                  3
+                ],
+                "step": 2
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  5.2,
+                  4
+                ],
+                "to": [
+                  12,
+                  1.8
+                ],
+                "step": 3,
+                "bend": 0.5,
+                "at": 0.6
+              }
+            ],
+            "caption": "W bewacht drei Tore: welches ist frei?"
+          }
+        },
+        "sources": [
+          "https://www.hsv.de/fileadmin/Fussballschule/Trainingsskript/Trainingsskript_2022.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Je Feld stehen drei kleine Hütchentore auf der Mittellinie.",
+          "Je Feld drei bis fünf Kinder. Ein Kind bewacht als Torwache (<b>W</b>) die Mitte, die anderen sind Reiter*innen mit Ball auf der Startseite."
+        ],
+        "ablauf": [
+          "Eine Reiter*in dribbelt los und sucht ein Tor.",
+          "<b>W</b> läuft auf der Linie mit und versucht, den Ball wegzutippen.",
+          "Die Reiter*in täuscht, dribbelt durch ein freies Tor und bis zur anderen Seite."
+        ],
+        "regeln": [
+          "Durch das Tor geritten ist ein Punkt für die Reiter*in, weggetippt ist ein Punkt für <b>W</b>.",
+          "Die Nächste startet sofort. Nach vier Versuchen neue Torwache."
+        ],
+        "leichter": "<b>W</b> darf nur Tore berühren, nicht den Ball.",
+        "schwerer": "<b>W</b> darf der Reiter*in entgegenlaufen."
       }
     ],
     "spielaufbau": [
@@ -4396,6 +5298,7 @@
         "id": "fluss-fussball",
         "halle": true,
         "title": "Fluss-Fußball",
+        "minKinder": 8,
         "goal": "Ziel: Den Ball sicher über den Fluss zu einer Mitspielerin passen (Aufbau aus der Abwehr)",
         "coachTip": "Auf den Blick der Verteidiger*innen achten: Wer vor dem Pass nach vorn schaut, findet sein Ziel besser. Auch einen Pass loben, der nicht ankommt.",
         "materials": "2 Bälle · 4 Hütchen · 1 Bank · {floor(k/2)} Leibchen",
@@ -4563,12 +5466,396 @@
         ],
         "leichter": "Der Ball darf mit der Hand zugerollt werden.",
         "schwerer": "Vor dem Pass über den Fluss muss jede V den Ball einmal berührt haben."
+      },
+      {
+        "id": "postboten-runde",
+        "halle": true,
+        "title": "Postboten-Runde",
+        "goal": "Ziel: Mit dem Ball selbst Wege planen und viele Ziele finden",
+        "coachTip": "Frag danach: Welches Haus war leer? Genau so suchen Fußballer*innen freie Räume.",
+        "materials": "{k} Bälle · 12 Hütchen · 4 gelbe Pilonen zur Feldmarkierung",
+        "dims": "{fieldDims(14, 0.4, k)}",
+        "diagram": {
+          "scene": {
+            "w": 16,
+            "l": 13,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 13,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 13,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 1.4,
+                "y": 3.6,
+                "color": "#D0453A"
+              },
+              {
+                "t": "cone",
+                "x": 4.4,
+                "y": 3.6,
+                "color": "#D0453A"
+              },
+              {
+                "t": "cone",
+                "x": 2.9,
+                "y": 1.2,
+                "color": "#D0453A"
+              },
+              {
+                "t": "cone",
+                "x": 11.6,
+                "y": 3.6,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 14.6,
+                "y": 3.6,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 13.1,
+                "y": 1.2,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 1.4,
+                "y": 11.8,
+                "color": "#ECEFF1"
+              },
+              {
+                "t": "cone",
+                "x": 4.4,
+                "y": 11.8,
+                "color": "#ECEFF1"
+              },
+              {
+                "t": "cone",
+                "x": 2.9,
+                "y": 9.4,
+                "color": "#ECEFF1"
+              },
+              {
+                "t": "cone",
+                "x": 11.6,
+                "y": 11.8,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 14.6,
+                "y": 11.8,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 13.1,
+                "y": 9.4,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 7,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 7.8,
+                "y": 6.8
+              },
+              {
+                "t": "p",
+                "x": 2.6,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 3.3,
+                "y": 2.8
+              },
+              {
+                "t": "p",
+                "x": 10,
+                "y": 11,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 9.2,
+                "y": 10.8
+              },
+              {
+                "t": "p",
+                "x": 13,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 12.4,
+                "y": 2.9
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  8,
+                  6.4
+                ],
+                "to": [
+                  11.4,
+                  2.6
+                ],
+                "step": 1
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  4,
+                  2.8
+                ],
+                "to": [
+                  9.6,
+                  1.6
+                ],
+                "step": 3,
+                "bend": -0.3
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  8.8,
+                  10.8
+                ],
+                "to": [
+                  4.4,
+                  10.6
+                ],
+                "step": 2
+              }
+            ],
+            "caption": "Vier Häuser, freie Reihenfolge"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/266811-521-bam-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Vier Häuser aus je drei Hütchen in verschiedenen Farben verteilen sich im Feld.",
+          "Jedes Kind ist eine Postbot*in mit einem Paket: dem Ball."
+        ],
+        "ablauf": [
+          "Auf Pfiff dribbelt jedes Kind los, die Reihenfolge der Häuser ist frei.",
+          "In jedem Haus wird der Ball kurz mit der Sohle gestoppt: Paket abgegeben!",
+          "Ist ein Haus voll, geht es zuerst zu einem anderen."
+        ],
+        "regeln": [
+          "Wer alle vier Häuser besucht hat, ruft „Feierabend!“.",
+          "Beim zweiten Mal soll jedes Kind schneller sein als beim ersten Mal."
+        ],
+        "leichter": "Nur zwei Häuser.",
+        "schwerer": "Die Trainer*in sagt die Reihenfolge der Farben an."
+      },
+      {
+        "id": "dreiecks-fussball",
+        "halle": true,
+        "title": "Dreiecks-Fußball",
+        "goal": "Ziel: In kleinen Teams von allen Seiten Tore finden",
+        "coachTip": "Nicht reinrufen, wohin es geht. Die Kinder merken selbst, dass hinter dem Tor oft Platz ist.",
+        "materials": "2 Bälle · 6 Hütchen · {ceil(k/2)} Leibchen · 4 gelbe Pilonen zur Feldmarkierung",
+        "dims": "ca. 15 × 10 m",
+        "diagram": {
+          "scene": {
+            "w": 17,
+            "l": 10,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 17,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 10,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 17,
+                "y": 10,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 2,
+                "y": 3.6,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 2,
+                "y": 6.4,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 4.4,
+                "y": 5,
+                "color": "#2F7FC1"
+              },
+              {
+                "t": "cone",
+                "x": 15,
+                "y": 3.6,
+                "color": "#D0453A"
+              },
+              {
+                "t": "cone",
+                "x": 15,
+                "y": 6.4,
+                "color": "#D0453A"
+              },
+              {
+                "t": "cone",
+                "x": 12.6,
+                "y": 5,
+                "color": "#D0453A"
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 8.8,
+                "y": 2.8
+              },
+              {
+                "t": "p",
+                "x": 7.4,
+                "y": 7.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 3.8,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 10.6,
+                "y": 7,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  9,
+                  2.6
+                ],
+                "to": [
+                  14.6,
+                  1.4
+                ],
+                "step": 1,
+                "bend": -0.5
+              },
+              {
+                "t": "pass",
+                "from": [
+                  15,
+                  1.6
+                ],
+                "to": [
+                  14,
+                  3.8
+                ],
+                "step": 2
+              },
+              {
+                "t": "run",
+                "from": [
+                  8,
+                  8.6
+                ],
+                "to": [
+                  13,
+                  9
+                ],
+                "step": 3,
+                "bend": 0.4,
+                "at": 0.75
+              }
+            ],
+            "caption": "Tore zählen von allen drei Seiten"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/266811-521-bam-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Im Feld stehen zwei Dreiecke aus Hütchen, etwa 2 m vor den kurzen Seiten. Das sind die Tore.",
+          "Zwei Teams spielen 2 gegen 2 oder 3 gegen 3. Mit mehr als acht Kindern ein zweites Feld aufbauen."
+        ],
+        "ablauf": [
+          "Das Team am Ball greift das andere Dreieck an.",
+          "Von jeder der drei Seiten darf ein Tor geschossen werden.",
+          "Ist eine Seite zu, dribbeln die Kinder um das Dreieck herum."
+        ],
+        "regeln": [
+          "Durch das Dreieck laufen ist verboten.",
+          "Nach drei Minuten neue Teams mischen."
+        ],
+        "leichter": "Ein Dreieck mit größeren Lücken bauen.",
+        "schwerer": "Jede Seite des Dreiecks muss einmal getroffen werden."
       }
     ],
     "koordination": [
       {
         "id": "hindernis-rallye",
         "halle": true,
+        "nurHalle": true,
         "title": "Hindernis-Rallye",
         "goal": "Ziel: Allgemeine Bewegungsschule – Laufen, Springen, Balancieren",
         "coachTip": "Zwei Parcours nebeneinander sorgen dafür, dass niemand lange in der Schlange steht.",
@@ -4846,6 +6133,7 @@
         "id": "umschalt-fangen",
         "halle": true,
         "title": "Umschalt-Fangen",
+        "minKinder": 6,
         "goal": "Ziel: Schnelles Reagieren und Umschalten spielerisch schulen",
         "coachTip": "Wirkungsvoller als Koordinationsleiter oder Hütchen-Sprünge, weil die Kinder auf echte Bewegungen reagieren statt ein festes Muster abzulaufen.",
         "materials": "{pylonCountForBoundary((fieldWidthMeters(10, 0.4, k)))} gelbe Pilonen zur Feldmarkierung",
@@ -5432,6 +6720,172 @@
         ],
         "leichter": "Zuerst ohne Ball mitlaufen, später mit Ball.",
         "schwerer": "Der Schatten dribbelt mit dem schwächeren Fuß."
+      },
+      {
+        "id": "ritter-gruss",
+        "halle": true,
+        "title": "Rittergruß",
+        "goal": "Ziel: Mit dem Ball in den Händen laufen, bremsen und ausweichen",
+        "coachTip": "Betone das Bremsen vor dem Gruß. Es geht um Mut und Rücksicht, nicht ums Rempeln.",
+        "materials": "{k} Bälle · 4 gelbe Pilonen zur Feldmarkierung",
+        "dims": "{fieldDims(12, 0.4, k)}",
+        "diagram": {
+          "scene": {
+            "w": 14,
+            "l": 10,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 14,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 10,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 14,
+                "y": 10,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 2.6,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 3.7,
+                "y": 2.6,
+                "z": 0.9
+              },
+              {
+                "t": "p",
+                "x": 6,
+                "y": 5,
+                "team": "b",
+                "step": 2
+              },
+              {
+                "t": "ball",
+                "x": 6.6,
+                "y": 5,
+                "z": 0.9
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 5,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 7.4,
+                "y": 5,
+                "z": 0.9
+              },
+              {
+                "t": "p",
+                "x": 11.6,
+                "y": 2.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 11.6,
+                "y": 3,
+                "z": 0.9
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 8,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 3.7,
+                "y": 7.8,
+                "z": 0.9
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 8.2,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 10.3,
+                "y": 8.2,
+                "z": 0.9
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 10.8,
+                "team": "t",
+                "label": "T"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  4.2,
+                  2.8
+                ],
+                "to": [
+                  6,
+                  3.6
+                ],
+                "step": 1
+              },
+              {
+                "t": "run",
+                "from": [
+                  8.4,
+                  5.6
+                ],
+                "to": [
+                  10.2,
+                  7.2
+                ],
+                "step": 3
+              }
+            ],
+            "caption": "Laufen, bremsen, Schilde antippen"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/142750-419-bam-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Die Kinder sind Ritter*innen, ihr Ball ist der Schild. Alle verteilen sich im Burghof."
+        ],
+        "ablauf": [
+          "Alle laufen durch den Burghof und halten den Schild vor dem Bauch.",
+          "Treffen sich zwei, bremsen sie und stupsen ihre Schilde sanft aneinander.",
+          "Sie rufen „Seid gegrüßt!“ und laufen weiter zum nächsten Kind."
+        ],
+        "regeln": [
+          "Wer hat in einer Minute alle anderen begrüßt?",
+          "Jede Runde ein neues Pferd: hüpfen, rückwärts gehen, Seitgalopp."
+        ],
+        "leichter": "Im Gehen und ohne Zeit.",
+        "schwerer": "Den Ball am Fuß führen und zum Gruß die Sohlen auf die Bälle stellen."
       }
     ],
     "torwart": [
@@ -5857,6 +7311,132 @@
         ],
         "leichter": "Das Tor schmaler machen, die Schützen rollen etwas langsamer.",
         "schwerer": "Die Schützen rollen abwechselnd, T bekommt den Ball ohne Vorwarnung."
+      },
+      {
+        "id": "pfeil-und-bogen",
+        "halle": true,
+        "title": "Pfeil und Bogen",
+        "goal": "Ziel: Einen fliegenden Ball beobachten und sicher fangen",
+        "coachTip": "Arme als Korb unter den Ball: So tut nichts weh und der Ball bleibt drin.",
+        "materials": "{k} Bälle · 4 gelbe Pilonen zur Feldmarkierung",
+        "dims": "{fieldDims(12, 0.4, k)}",
+        "diagram": {
+          "scene": {
+            "w": 13,
+            "l": 9,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 13,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 9,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 13,
+                "y": 9,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 2.6,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 3.2,
+                "y": 2.8,
+                "z": 0.5
+              },
+              {
+                "t": "p",
+                "x": 6.4,
+                "y": 3.4,
+                "team": "b",
+                "arms": true,
+                "step": 2
+              },
+              {
+                "t": "ball",
+                "x": 6.4,
+                "y": 3.4,
+                "z": 3
+              },
+              {
+                "t": "p",
+                "x": 10.4,
+                "y": 3.2,
+                "team": "b",
+                "step": 3
+              },
+              {
+                "t": "ball",
+                "x": 10.4,
+                "y": 3.8,
+                "z": 1
+              },
+              {
+                "t": "p",
+                "x": 3.6,
+                "y": 7.4,
+                "team": "b",
+                "step": 1
+              },
+              {
+                "t": "ball",
+                "x": 4.2,
+                "y": 7.4,
+                "z": 0.5
+              },
+              {
+                "t": "p",
+                "x": 9,
+                "y": 7.4,
+                "team": "b",
+                "arms": true
+              },
+              {
+                "t": "ball",
+                "x": 9,
+                "y": 7.4,
+                "z": 2.6
+              }
+            ],
+            "moves": [],
+            "caption": "Spannen, hoch damit, an den Bauch"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/184294-452-bam-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Jedes Kind steht mit einem Ball im Feld, mit genug Platz zu allen Seiten."
+        ],
+        "ablauf": [
+          "Das Kind geht in die Hocke und spannt den Bogen.",
+          "Es wirft den Ball mit beiden Händen senkrecht hoch.",
+          "Es fängt ihn vor dem Bauch und drückt ihn fest an sich."
+        ],
+        "regeln": [
+          "Erst niedrig werfen, dann höher. Wer schafft fünf Fänge hintereinander?",
+          "Danach zu zweit: Einmal aufprallen lassen, dann fängt das andere Kind."
+        ],
+        "leichter": "Der Ball darf vor dem Fangen einmal aufkommen.",
+        "schwerer": "Vor dem Fangen in die Hände klatschen oder sich einmal drehen."
       }
     ],
     "kopfball": [
@@ -6502,6 +8082,7 @@
         "id": "balldiebe",
         "halle": true,
         "title": "Balldiebe",
+        "minKinder": 6,
         "goal": "Ziel: Aufwärmen mit eigenem Ball, Ball abschirmen und wieder einfangen",
         "coachTip": "Die Kinder dürfen ihren Ball mit dem Körper schützen – zeigen, dass „Körper zwischen Dieb und Ball“ die beste Versteck-Idee ist.",
         "materials": "{k} Bälle · {pylonCountForBoundary(fieldWidthMeters(12, 0.4, k))} gelbe Pilonen zur Feldmarkierung · 2 Leibchen",
@@ -6662,6 +8243,7 @@
         "id": "fischer-fischer",
         "halle": true,
         "title": "Fischer, Fischer, wie tief ist das Wasser?",
+        "minKinder": 5,
         "goal": "Ziel: Aufwärmen mit vielen Bewegungsarten, Ausweichen und Antritt",
         "coachTip": "Bewegungsarten vorgeben lassen, die Kinder aus dem Fußball kennen: seitwärts, rückwärts, Hopserlauf, auf einem Bein. Der Fischer muss sich genauso bewegen wie alle anderen.",
         "materials": "4 gelbe Pilonen zur Feldmarkierung",
@@ -6814,6 +8396,7 @@
         "id": "eisfangen",
         "halle": true,
         "title": "Eisfangen",
+        "minKinder": 6,
         "goal": "Ziel: Aufwärmen mit Richtungswechseln, Ausweichen und gegenseitigem Helfen",
         "coachTip": "Kurze Runden von 60 bis 90 Sekunden spielen und laut mitzählen, wie viele Kinder am Ende eingefroren sind. So wird daraus ein Wettbewerb zwischen den Fänger-Teams.",
         "materials": "{max(2, ceil(k/6))} Leibchen · 4 gelbe Pilonen zur Feldmarkierung",
@@ -7568,6 +9151,7 @@
         "id": "komm-mit-lauf-weg",
         "halle": true,
         "title": "Komm mit, lauf weg",
+        "minKinder": 7,
         "goal": "Ziel: Aufwärmen mit Reaktion und kurzen Wettrennen",
         "coachTip": "Bei mehr als zehn Kindern zwei Kreise bilden, sonst warten die Kinder zu lange. Darauf achten, dass jedes Kind einmal antippen darf.",
         "materials": "1 Hütchen",
@@ -7939,6 +9523,7 @@
         "id": "brueckenwaechter",
         "halle": true,
         "title": "Brückenwächter",
+        "minKinder": 5,
         "goal": "Ziel: Aufwärmen mit Antritt, Täuschen und Ausweichen",
         "coachTip": "Die Brücke nicht zu schmal machen – sonst haben die Läufer keine Chance. Mutige Läufe loben: Wer zögert, wird leichter gefangen.",
         "materials": "4 Hütchen · {max(1, ceil(k/8))} Leibchen · 4 gelbe Pilonen zur Feldmarkierung",
@@ -8696,6 +10281,7 @@
         "id": "tunnelball",
         "halle": true,
         "title": "Tunnelball",
+        "minKinder": 8,
         "goal": "Ziel: Aufwärmen mit genauem Passen, Ballannahme und Dribbling im Team",
         "coachTip": "Die Reihe soll die Beine weit grätschen und eng zusammenstehen – dann rollt der Ball gerade durch. Bleibt er stecken, darf das nächste Kind ihn mit der Hand weiterrollen.",
         "materials": "{max(2, ceil(k/5))} Bälle · {max(2, ceil(k/5))} Hütchen",
@@ -8851,6 +10437,7 @@
         "id": "loewen-auf-den-linien",
         "halle": true,
         "title": "Löwen auf den Linien",
+        "minKinder": 5,
         "goal": "Ziel: Aufwärmen ohne Ball – Laufen, Ausweichen und Stoppen auf engem Raum",
         "coachTip": "Auf Kinder achten, die sich nur am Rand trauen: Ein Mutmacher-Zuruf („Du bist schnell!“) hilft. Nach jeder Runde neue Löwen bestimmen.",
         "materials": "{max(1, floor(k/6))} Leibchen · {pylonCountForBoundary(fieldWidthMeters(10, 0.4, k))} gelbe Pilonen zur Feldmarkierung",

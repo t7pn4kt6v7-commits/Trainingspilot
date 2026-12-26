@@ -28,7 +28,10 @@
 - **Erklärvideo** (Werkstatt `tools/video/`, Anleitung `tools/video/README.md`): Das Video entsteht aus `drehbuch.json` + der echten App.
   Agent `video-produzent` (`.claude/agents/video-produzent.md`, Skill `/erklaervideo`) hält es aktuell; `node tools/video/pruefung.mjs [--technik]`
   zeigt, was veraltet ist (läuft bei PRs auch als Action „Video-Aktualität“). **Bei Änderungen an Knöpfen, Beschriftungen oder neuen
-  Funktionen** den Hinweis der Prüfung beachten (Drehbuch anpassen oder „bewusst nicht“ eintragen). Das Video ist noch nicht in der App.
+  Funktionen** den Hinweis der Prüfung beachten (Drehbuch anpassen oder „bewusst nicht“ eintragen). 
+  **In der App (seit v5.235):** Knopf „Video“ neben „Infos & App einrichten“ (Wunsch des Nutzers, `openVideoV2`), Vollbild mit antippbaren Themen.
+  Austauschen ohne neue Version: `video/erklaervideo.mp4`, `video/start.jpg` und `video/kapitel.json` (Startzeit `ab` in Sekunden, `titel`) ersetzen.
+  Dieser Film stammt nicht aus `tools/video/`, sondern aus den Projektdateien (`erklaervideo/entwurf-7/`). `pages.yml` läuft immer in der Fassung von `main`.
 - Die vereinfachte Oberfläche hängt am Schalter `UI_V2` in `index.html`; mit `UI_V2 = false`
   muss die alte Oberfläche unverändert funktionieren.
 - **Prozesshaus** (`haus.html`, …/Trainingspilot/haus.html): Überblick über Systeme, Abläufe und Konten mit Links.
@@ -45,12 +48,21 @@
 - **Speichern:** höchstens `SAVED_PLANS_MAX` (10) Pläne; `trimSavedPlans` entfernt nur vergangene Trainings, nie kommende, laufende oder gerade gespeicherte.
 - **Abschlussspiel:** Das Format `adapted` ist kein offizielles Format, es wird immer aus der Kinderzahl neu gebildet (`selectGameFormatForAttendance`).
   „Anpassen“ rechnet es mit; ein von Hand gewähltes Format bleibt, solange genug Kinder da sind.
+- **„Anpassen“ tauscht Unpassendes (seit v5.239, Wahl des Nutzers):** Ändert sich die Kinderzahl, tauscht `recalcPlanForAttendance` Übungen, deren
+  `minKinder` darüber liegt, im selben Thema (`fittingExerciseForCount`): keine Dopplung im Plan, in der Halle nur Hallenübungen, nie im laufenden Training.
+  Gibt es nichts Passendes, bleibt die Übung. `swappedFrom` merkt sich die ursprüngliche; passt sie später wieder, kommt sie zurück. Das Feld geht nicht in geteilte Links.
+- **Nur passende Übungen (seit v5.243, Wunsch des Nutzers: gilt immer):** Jede Auswahl (neuer Plan, automatisch ergänztes Thema, „Wechseln“, „Anpassen“) läuft über
+  `getSuitableExercises`: Kinderzahl (`minKinder`), Ort (`halle`, `nurHalle`), Material (`UNCONFIRMED_MATERIALS`). Neue Auswahlstellen nie direkt über `getExercisePool` bauen.
+  Hat ein gewähltes Thema nichts Passendes, nimmt ein neuer Plan die Übung mit der kleinsten Mindestzahl, und der Plan weist darauf hin (`tooFewKidsNotes`).
 - **Eigene Zeiten:** Jede Stelle, die eine Dauer von Hand ändert, ruft `markManualDuration` auf, sonst verteilt `recomputeVisibleDurations` sie neu.
 - Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
 
 ## Quelle je Übung (seit v5.234)
 - Am Ende jeder geöffneten Übung steht „Quelle: …“, abgeleitet aus `sources` oder `quelle` (`exerciseSourceLabel`, `exerciseSourceFor`). `exercises.mjs check` verlangt eins von beiden.
 - Ohne Beleg nie nachträglich einen Verband eintragen. 149 ältere Übungen hatten keine Quelle und tragen „Eigene Übung“ oder „Bekanntes Kinderspiel“.
+- **Quellenlage beim Ausbau v5.245 (135 neue Übungen, Reihenfolge des Nutzers: DFB, Landesverbände, Sportschulen, Vereine):** ergiebig waren die DFB-Trainingseinheiten (`…-te.pdf`),
+  SBFV, FSA, BFV (dort liegen DFB-Einheiten), Magglingen/mobilesport.ch, HSV und SC Freiburg. Beim NFV und bei deutschen Sportschulen (Hennef, Kaiserau, Wedau, Barsinghausen) waren
+  keine frei zugänglichen, beschriebenen Übungen zu finden. Mindestzahlen sind eingeschätzt, nicht von Trainer*innen geprüft.
 - Adressen unter `training-service.fussball.de` leiten nur noch auf eine Startseite um; dieselbe Datei liegt unter `www.dfb.de/fileadmin/…`.
 
 ## Sicherheit
@@ -61,6 +73,8 @@
   (Skript, Schrift, Bild, Abruf) dazu, muss er dort eingetragen werden – sonst blockiert der Browser ihn.
 - Kopieren lässt sich eine öffentlich ausgelieferte Seite nicht verhindern (siehe Rückfrage zum Kopierschutz): Schutz nur rechtlich: `LICENSE` (alle Rechte vorbehalten, Rechteinhaber „Hennes Liethmann“) und Urheberhinweis im Info-Panel, seit v5.232 zusätzlich als
   ruhige Zeile unter der Startseite (`.start-copyright`; bewusst nicht unter dem Plan, dort stehen schon zwei Hinweise).
+  Wortlaut in der App überall nur „© 2026 Hennes Liethmann. Alle Rechte vorbehalten.“ – kein Verbot der Weitergabe: Die App darf jede*r gern weitergeben, die Rechte bleiben allein bei Hennes Liethmann.
+  Das Kopieren der App bleibt verboten; beides steht ausdrücklich in `LICENSE`.
 
 ## Gestaltung (UI_V3, seit v5.177)
 - Schalter `UI_V3` in `index.html` (nur zusammen mit `UI_V2`); `false` = Gestaltung von v5.176.
@@ -69,10 +83,26 @@
   neue Emojis dort eintragen (für Zeilen im Info-Panel in `V3_FEAT`). In `<option>`-Texten keine Emojis (dort sind keine Symbole möglich).
 - **Schwerpunkte:** Symbol und Farbe je Kategorie in `V3_CAT` bzw. `--c-…` (CSS). Ein neuer
   Schwerpunkt braucht dort einen Eintrag.
+- **Logo „Ball auf Kurs“ (seit v5.236, Wahl des Nutzers):** Fußball mit gelbem Kurspfeil, statt des TSV-Wappens. Quellen in `logo/`
+  (welche Datei wofür: `logo/README.md`). In App-Symbol und Kopf immer ohne Flugzeug, weil es klein nicht erkennbar ist.
+  Eine Änderung am Logo betrifft: beide `icon`-Links und `.club-logo` in `index.html`, `#startflug`, `pwa/icon-*.png`, `pwa/share-preview.png`.
+  Auch auf der Fahne im Startfoto (`.hero-photo`, seit v5.241, Wahl des Nutzers: mit gelbem Pfeil). Das Foto ist sonst unverändert.
+- **Startflug (`#startflug`, seit v5.236):** Beim Öffnen fliegt das Flugzeug einmal um den Ball (knapp 3 s, Tipp überspringt). Entfällt bei
+  geteilten Plänen, laufendem Training, reduzierter Bewegung und beim Neuladen im selben Fenster (`sessionStorage`
+  `trainingspilot:startflug`; Prüfwerkzeuge setzen den Wert vorab). Er darf den Weg zurück ins laufende Training nie verzögern.
 - **Farben mit fester Rolle:** Orange nur für die Hauptaktion, Gelb für Auswahl/Hervorhebung,
   Grün für Flächen, Schwarz als Seitenhintergrund. Rundungen: 10 / 14 / 20 px und Pille.
 - **Auf-/Zuklappen der Übungskarte (seit v5.233):** nur ein Pfeil ohne Text, oben im Kopf waagerecht mittig wie der Pfeil am Ende der Übung, ohne eigene Zeile
   (Wunsch des Nutzers). Bis 350 px Breite sitzt er etwas weiter rechts, weil „ABSCHLUSSSPIEL“ sonst anstößt.
+- **Laufendes Training (seit v5.237):** Zeit links, „Weiter“ rechts, kein Uhrkreis: Die nächste Übung mit Bild muss ohne Scrollen sichtbar sein.
+  Startfoto, Eingaben und gespeicherte Pläne sind so lange ausgeblendet (`.wrap:has(#result .tmv2)`). Der Signalhinweis steht nur bei der ersten Übung, Warnungen immer.
+- **Signal im Training (seit v5.240, Entscheidung des Nutzers):** Nebelhorn (`tools/nebelhorn/README.md`), nur solange die App offen ist; der Bildschirm bleibt
+  immer an (Wake Lock). Beim Verlassen, Sperren oder Schließen sofort Ruhe (`silenceSignal`), beim Zurückkommen stimmt die Uhr, ein verpasster Wechsel steht
+  ohne Ton da. Keine Tonspur im Hintergrund wieder einbauen: Sperren und Wegklicken kann eine Web-App nicht unterscheiden. Alle Töne laufen über
+  *einen* AudioContext (`sessionAudioCtx`), weil das iPhone einen neuen ohne Tipp stumm lässt. Prüfung: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`.
+- **Bildunterschriften (seit v5.237):** stehen als Text unter dem Übungsbild (`sceneWrapHtml`), im Bild nur in der Großansicht.
+- **Startfoto nicht beschneiden und nicht verzerren** (Wunsch des Nutzers, 26.12.2026).
+- **Lesbarkeit:** Orange `--cone` in UI_V3 ist `#C94814`, damit weiße Schrift darauf genug Kontrast hat (4,75:1); nicht wieder aufhellen. Text nicht unter 12,5 px.
 - **Schrift:** Blockschrift (Anton) nur für „Trainingspilot“, sonst Work Sans in normaler Schreibung.
 
 ## Zurückgestellte Ideen (bewusst nicht umgesetzt, Stand v5.212)
@@ -82,8 +112,8 @@ Der aktuelle Stand reicht dem Nutzer. Nur auf ausdrücklichen Wunsch wieder aufg
   (z. B. `trainingspilot.github.io`) oder gekaufte Domain (ca. 10–15 € im Jahr; der Verein hat keine eigene).
   Folgen: Die App zieht um, alte Links und Home-Bildschirm-Symbole müssen neu eingerichtet werden (an der alten
   Adresse Hinweis mit Weiterleitung vorsehen); `og:image`/`og:url` in `index.html` und `plan.html` anpassen.
-  Stand Nov. 2026: Nutzer braucht weder eigene Adresse noch QR-Code zur App; der Link zur App wird über das Wappen (versteckter
-  Teilen-Knopf, v5.217) weitergegeben.
+  Stand Nov. 2026: Nutzer braucht weder eigene Adresse noch QR-Code zur App; der Link zur App wird über das Logo oben rechts (versteckter
+  Teilen-Knopf, v5.217; bis v5.235 das Vereinswappen) weitergegeben.
 - **Echter Kurzlink (`…/p/abc123`):** Geht nur mit einem kleinen Speicher/Server (z. B. kostenloses Konto bei
   Cloudflare). Abgelehnt, solange nichts Kosten oder Betriebsaufwand verursachen soll. Ohne Server bleibt der
   Plan im Link (rund 200 Zeichen, `encodeShareLink`).
@@ -91,7 +121,7 @@ Der aktuelle Stand reicht dem Nutzer. Nur auf ausdrücklichen Wunsch wieder aufg
   Einstiegsseite je Altersklasse.
 - **Kein Begleittext beim Teilen:** Mit Text zeigt WhatsApp unter der Karte den ganzen Link (v5.208 → v5.209
   zurückgenommen). Nicht wieder einbauen.
-- **Erklärvideo für neue Trainer*innen (zurückgestellt im Nov. 2026):** Mehrere Entwürfe gebaut, Qualität reichte dem
+- **Erklärvideo, Vorgeschichte (Nov. 2026, inzwischen in der App, siehe Abläufe):** Mehrere Entwürfe gebaut, Qualität reichte dem
   Nutzer nicht für die App. Vorgaben: neutral (ohne Vereinsbezug), höchstens 3 Minuten, kostenlos, erst iPhone, dann
   Android; App-Einrichtung ausführlich (größte Hürde); DFB/NFV am Anfang nennen; Kapitel zum Überspringen.
   Erkenntnisse: Kostenlose KI-Stimmen (Piper, Chatterbox) klingen monoton oder nuscheln einzelne Wörter,

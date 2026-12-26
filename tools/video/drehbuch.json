@@ -34,7 +34,7 @@
   {
    "nr": 6,
    "titel": "Im Training",
-   "unter": "Starten · Signal · Handy sperren"
+   "unter": "Starten · Weiter · Nebelhorn"
   }
  ],
  "extern": [
@@ -123,7 +123,10 @@
    "status": "offen",
    "notiz": "Seit v5.223 (＋ an freien Themen, × an gewählten); Video ist zurückgestellt, beim Wiederaufgreifen in die Themen-Szene."
   },
-  "beim ersten offnen erklart": {
+  "kommen mehr oder weniger kinder": {"szenen": [], "status": "bewusst nicht", "notiz": "„Anpassen“ erklärt sich im Plan selbst (Hinweis im Feld, Marke „Getauscht“, v5.239)."},
+  "die app schlagt nur ubungen vor": {"szenen": [], "status": "bewusst nicht", "notiz": "Läuft unsichtbar im Hintergrund (v5.243)."},
+  "erklarvideo": {"szenen": [], "status": "bewusst nicht", "notiz": "Der Knopf „Video“ öffnet das Video selbst (v5.235)."},
+    "beim ersten offnen erklart": {
    "szenen": [],
    "status": "bewusst nicht",
    "notiz": "Hilfe in der App selbst (v5.224), ersetzt teilweise das Video"
@@ -348,10 +351,10 @@
    "funktionen": [
     "einfacher trainings-timer"
    ],
-   "caption": "Handy sperren? Das Signal kommt trotzdem",
+   "caption": "Nebelhorn bei jedem Übungswechsel",
    "saetze": [
-    "Du kannst das Handy sperren und einstecken.",
-    "Am Ende jeder Übung ertönt ein Signal – auch bei gesperrtem Bildschirm."
+    "Lass die App offen, der Bildschirm bleibt an.",
+    "Am Ende jeder Übung ertönt ein Nebelhorn."
    ]
   },
   {

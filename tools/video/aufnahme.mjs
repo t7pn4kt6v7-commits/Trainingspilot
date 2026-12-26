@@ -54,7 +54,7 @@ async function newCtx(browser, name, opt = {}) {
   const emu = opt.stage ? { w: 400, h: 711, scale: 2.7, vw: 1080, vh: 1920 } : { w: 400, h: 712, scale: 2, vw: 800, vh: 1424 };
   const ctx = await browser.newContext({ viewport: { width: emu.vw, height: emu.vh }, deviceScaleFactor: 1, hasTouch: true });
   ctx._emu = emu;
-  await ctx.addInitScript(() => { navigator.share = async o => { window.__sh = o; }; });
+  await ctx.addInitScript(() => { navigator.share = async o => { window.__sh = o; }; try { sessionStorage.setItem('trainingspilot:startflug', '1'); } catch (e) {} }); // v5.236: ohne Startflug aufnehmen
   return { ctx, dir };
 }
 

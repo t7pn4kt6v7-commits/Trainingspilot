@@ -33,7 +33,7 @@ for (let i = 0; i < argv.length; i++) {
 // Update-Prüfung der App nicht an file:// scheitert)
 let server = null;
 if (!opt.url) {
-  const TYP = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json' };
+  const TYP = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json' };
   server = http.createServer((q, r) => {
     let f = decodeURIComponent(q.url.split('?')[0].split('#')[0]); if (f.endsWith('/')) f += 'index.html';
     f = path.join(ROOT, path.normalize(f).replace(/^(\.\.[/\\])+/, ''));
@@ -80,6 +80,11 @@ function pruefe() {
 
 const SCHRITTE = [
   { id: 'start', titel: 'Startseite', ganz: true, tu: async () => {} },
+  { id: 'video', titel: 'Erklärvideo geöffnet', tu: async p => {
+      if (!(await p.$('#v2-video-btn'))) return 'nicht gefunden';
+      await p.$eval('#v2-video-btn', x => x.click()); await p.waitForTimeout(1200);
+      if ((await p.$$('.v2-video-kap button')).length < 2) return 'Kapitel fehlen'; },
+    danach: async p => { await p.$eval('.v2-video-close', x => x.click()); await p.waitForTimeout(300); } },
   { id: 'plan', titel: 'Plan erstellt', ganz: true, tu: async p => {
       await p.$$eval('.chip input', els => els.forEach(x => { if (['passspiel', 'zweikampf'].includes(x.value) && !x.checked) x.click(); }));
       await p.$eval('#generate-btn', x => x.click()); await p.waitForTimeout(1800); } },
@@ -117,7 +122,8 @@ const bericht = []; let fehler = 0;
 
 for (const g of opt.geraete) {
   const dev = GERAETE[g]; if (!dev) { console.error('Unbekanntes Gerät: ' + g); continue; }
-  const ctx = await br.newContext({ ...dev.ctx }); const p = await ctx.newPage();
+  const ctx = await br.newContext({ ...dev.ctx }); await ctx.addInitScript(() => { try { sessionStorage.setItem('trainingspilot:startflug', '1'); } catch (e) {} }); // v5.236: ohne Startflug prüfen
+  const p = await ctx.newPage();
   const jsFehler = [];
   p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
   p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::/.test(m.text())) jsFehler.push(m.text().slice(0, 160)); });
@@ -142,12 +148,13 @@ if (lokal) {
   if (src.includes('var UI_V2 = true;')) {
     const tmp = path.join(ROOT, '.mobilpruefung-ui-v1.html');
     fs.writeFileSync(tmp, src.replace('var UI_V2 = true;', 'var UI_V2 = false;'));
-    const ctx = await br.newContext({ ...GERAETE.mini.ctx }); const p = await ctx.newPage(); const jsFehler = [];
+    const ctx = await br.newContext({ ...GERAETE.mini.ctx }); await ctx.addInitScript(() => { try { sessionStorage.setItem('trainingspilot:startflug', '1'); } catch (e) {} }); // v5.236: ohne Startflug prüfen
+    const p = await ctx.newPage(); const jsFehler = [];
     p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
     await p.goto(opt.url.replace('index.html', path.basename(tmp))); await p.waitForTimeout(1500); await p.$eval('#v2-firststart-go', x => x.click()).catch(() => {}); // v5.224: Hilfe beim ersten Start schließen
     let funde = [];
     try {
-      await SCHRITTE[1].tu(p);
+      await SCHRITTE.find(s => s.id === 'plan').tu(p);
       const hatPlan = await p.evaluate(() => !!document.querySelector('#result .phase, #result [id^="phase-card"]'));
       if (!hatPlan) funde.push({ art: 'Alte Oberfläche', wo: '#result', info: 'kein Plan erstellt' });
       funde.push(...(await p.evaluate(pruefe)));
