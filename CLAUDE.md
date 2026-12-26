@@ -96,10 +96,12 @@
   (Wunsch des Nutzers). Bis 350 px Breite sitzt er etwas weiter rechts, weil „ABSCHLUSSSPIEL“ sonst anstößt.
 - **Laufendes Training (seit v5.237):** Zeit links, „Weiter“ rechts, kein Uhrkreis: Die nächste Übung mit Bild muss ohne Scrollen sichtbar sein.
   Startfoto, Eingaben und gespeicherte Pläne sind so lange ausgeblendet (`.wrap:has(#result .tmv2)`). Der Signalhinweis steht nur bei der ersten Übung, Warnungen immer.
-- **Signal im Training (seit v5.240, Entscheidung des Nutzers):** Nebelhorn (`tools/nebelhorn/README.md`), nur solange die App offen ist; der Bildschirm bleibt
-  immer an (Wake Lock). Beim Verlassen, Sperren oder Schließen sofort Ruhe (`silenceSignal`), beim Zurückkommen stimmt die Uhr, ein verpasster Wechsel steht
-  ohne Ton da. Keine Tonspur im Hintergrund wieder einbauen: Sperren und Wegklicken kann eine Web-App nicht unterscheiden. Alle Töne laufen über
-  *einen* AudioContext (`sessionAudioCtx`), weil das iPhone einen neuen ohne Tipp stumm lässt. Prüfung: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`.
+- **Signal im Training (v5.240, geändert v5.246, Entscheidung des Nutzers):** Nebelhorn (`tools/nebelhorn/README.md`). Zu unterscheiden sind „Handy nach dem Start
+  in die Tasche stecken“ (Horn muss kommen) und „App schließen“ (Ruhe). Handy/Tablet (`SIGNAL_POCKET`): Tonspur aus dem Zeitplan (`refreshTrack`), sie läuft bei
+  gesperrtem Bildschirm weiter und endet mit der App oder dem Training. Computer: keine Tonspur, beim Wegklicken sofort Ruhe (`silenceSignal`).
+  Grenze: Sperren und „nur zum Home-Bildschirm wechseln“ kann eine Web-App nicht unterscheiden. Solange die App offen ist, bleibt der Bildschirm an (Wake Lock).
+  Ein verpasster Wechsel steht ohne Ton da. Kurze Töne laufen über *einen* AudioContext (`sessionAudioCtx`), weil das iPhone einen neuen ohne Tipp stumm lässt.
+  Prüfung: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`.
 - **Bildunterschriften (seit v5.237):** stehen als Text unter dem Übungsbild (`sceneWrapHtml`), im Bild nur in der Großansicht.
 - **Startfoto nicht beschneiden und nicht verzerren** (Wunsch des Nutzers, 26.12.2026).
 - **Lesbarkeit:** Orange `--cone` in UI_V3 ist `#C94814`, damit weiße Schrift darauf genug Kontrast hat (4,75:1); nicht wieder aufhellen. Text nicht unter 12,5 px.
