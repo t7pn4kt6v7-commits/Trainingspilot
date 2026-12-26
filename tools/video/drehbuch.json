@@ -34,7 +34,7 @@
   {
    "nr": 6,
    "titel": "Im Training",
-   "unter": "Starten · Signal · Handy sperren"
+   "unter": "Starten · Weiter · Nebelhorn"
   }
  ],
  "extern": [
@@ -350,10 +350,10 @@
    "funktionen": [
     "einfacher trainings-timer"
    ],
-   "caption": "Handy sperren? Das Signal kommt trotzdem",
+   "caption": "Nebelhorn bei jedem Übungswechsel",
    "saetze": [
-    "Du kannst das Handy sperren und einstecken.",
-    "Am Ende jeder Übung ertönt ein Signal – auch bei gesperrtem Bildschirm."
+    "Lass die App offen, der Bildschirm bleibt an.",
+    "Am Ende jeder Übung ertönt ein Nebelhorn."
    ]
   },
   {
