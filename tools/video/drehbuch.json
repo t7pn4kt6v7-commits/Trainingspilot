@@ -123,7 +123,8 @@
    "status": "offen",
    "notiz": "Seit v5.223 (＋ an freien Themen, × an gewählten); Video ist zurückgestellt, beim Wiederaufgreifen in die Themen-Szene."
   },
-  "beim ersten offnen erklart": {
+  "erklarvideo": {"szenen": [], "status": "bewusst nicht", "notiz": "Der Knopf „Video“ öffnet das Video selbst (v5.235)."},
+    "beim ersten offnen erklart": {
    "szenen": [],
    "status": "bewusst nicht",
    "notiz": "Hilfe in der App selbst (v5.224), ersetzt teilweise das Video"
