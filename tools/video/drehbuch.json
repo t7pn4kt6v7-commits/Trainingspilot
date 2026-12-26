@@ -124,6 +124,7 @@
    "notiz": "Seit v5.223 (＋ an freien Themen, × an gewählten); Video ist zurückgestellt, beim Wiederaufgreifen in die Themen-Szene."
   },
   "kommen mehr oder weniger kinder": {"szenen": [], "status": "bewusst nicht", "notiz": "„Anpassen“ erklärt sich im Plan selbst (Hinweis im Feld, Marke „Getauscht“, v5.239)."},
+  "die app schlagt nur ubungen vor": {"szenen": [], "status": "bewusst nicht", "notiz": "Läuft unsichtbar im Hintergrund (v5.243)."},
   "erklarvideo": {"szenen": [], "status": "bewusst nicht", "notiz": "Der Knopf „Video“ öffnet das Video selbst (v5.235)."},
     "beim ersten offnen erklart": {
    "szenen": [],

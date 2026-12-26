@@ -1059,6 +1059,7 @@
           "https://uefa.com/MultimediaFiles/Download/uefaorg/CoachingCoachedu/02/50/17/53/2501753_DOWNLOAD.pdf"
         ],
         "halle": true,
+        "nurHalle": true,
         "added": "2026-11-27",
         "aufbau": [
           "Das Feld liegt direkt an einer glatten Hallenwand, die Wand bildet eine Seite.",
@@ -1200,6 +1201,7 @@
           "https://www.dfb.de/fileadmin/_dfbdam/125640-403-b-te.pdf"
         ],
         "halle": true,
+        "nurHalle": true,
         "added": "2026-11-27",
         "aufbau": [
           "Eine Langbank auf die Seite kippen, sodass die Sitzfläche wie eine Bande zu den Spieler*innen zeigt.",
@@ -1823,6 +1825,7 @@
           "https://www.dfb.de/fileadmin/_dfbdam/46888-350-e-te.pdf"
         ],
         "halle": true,
+        "nurHalle": true,
         "added": "2026-11-27",
         "aufbau": [
           "Handballtor mit Torhüter*in auf der Grundlinie, die Spieler*innen starten an der Mittellinie.",
@@ -2703,6 +2706,7 @@
           "https://www.dfb.de/fileadmin/_dfbdam/125640-403-b-te.pdf"
         ],
         "halle": true,
+        "nurHalle": true,
         "added": "2026-11-27",
         "aufbau": [
           "An beiden Längsseiten liegt eine auf die Seite gekippte Langbank als Bande, ersatzweise die Hallenwand.",

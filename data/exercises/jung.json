@@ -1406,6 +1406,7 @@
       {
         "id": "wand-echo",
         "halle": true,
+        "nurHalle": true,
         "title": "Wand-Echo",
         "goal": "Ziel: Flach passen, den Ball annehmen und sicher zurückspielen, die Wand ist Mitspielerin",
         "coachTip": "Auf die Innenseite des Fußes achten und darauf, dass die Kinder den Ball vor dem nächsten Pass kurz stoppen. Wer zu hart schießt, geht einen Schritt weiter weg.",
@@ -4573,6 +4574,7 @@
       {
         "id": "hindernis-rallye",
         "halle": true,
+        "nurHalle": true,
         "title": "Hindernis-Rallye",
         "goal": "Ziel: Allgemeine Bewegungsschule – Laufen, Springen, Balancieren",
         "coachTip": "Zwei Parcours nebeneinander sorgen dafür, dass niemand lange in der Schlange steht.",
