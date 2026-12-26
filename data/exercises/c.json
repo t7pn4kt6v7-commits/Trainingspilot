@@ -437,6 +437,7 @@
       {
         "id": "verlagerung-ueber-die-seite",
         "title": "Verlagerung über die Seite",
+        "minKinder": 6,
         "goal": "Ziel: Präzise lange Bälle über größere Distanz (Großfeld-Gewöhnung)",
         "coachTip": "Auf sauberen Spann-Kontakt beim langen Pass achten – nicht nur draufschießen, sondern gezielt in den Lauf des Mitspielers spielen.",
         "materials": "{ceil(k/6)} Bälle · {pylonCountForBoundary((fieldWidthMeters(30, 0.5, k)))} gelbe Pilonen zur Feldmarkierung · 4 Hütchen zur Gruppenmarkierung",
@@ -578,6 +579,7 @@
         "id": "passfolge-mit-tempowechsel",
         "halle": true,
         "title": "Passfolge mit Tempowechsel",
+        "minKinder": 5,
         "goal": "Ziel: Passschärfe und Timing bei wechselndem Spieltempo",
         "coachTip": "Tempowechsel bewusst unangekündigt und unregelmäßig einstreuen – das schult echte Spielintelligenz statt reines Reagieren auf Muster.",
         "materials": "{parallelFields(k,5)} Bälle · {parallelFields(k,5)*6} Hütchen",
@@ -844,6 +846,7 @@
         "id": "abschluss-aus-der-bewegung",
         "halle": true,
         "title": "Abschluss aus der Bewegung",
+        "minKinder": 5,
         "goal": "Ziel: Torabschluss nach Ballannahme im Lauf, verschiedene Anlaufwinkel",
         "coachTip": "Auf den letzten Schritt vor dem Abschluss achten – kurze, kontrollierte Schritte statt Vollgas bis zum Ball.",
         "materials": "{(stationCount(k))} Tore mit Netz · {(stationCount(k))*3} Bälle · {(stationCount(k))*3} Hütchen",
@@ -1096,6 +1099,7 @@
       {
         "id": "schuss-und-nachschuss",
         "title": "Schuss und Nachschuss",
+        "minKinder": 6,
         "goal": "Ziel: Präziser Abschluss nach dem Dribbling und konsequentes Nachsetzen",
         "coachTip": "Flach und ins lange Eck schießen – das erzeugt die meisten Abpraller, die beim Nachsetzen zum Tor führen.",
         "materials": "{k} Bälle · 2 Tore mit Netz · 4 Hütchen · 2 Torwarttrikots · {ceil(k/6)} Leibchensätze",
@@ -1257,6 +1261,7 @@
       {
         "id": "raumaufteilung-im-grossfeld-drittel",
         "title": "Raumaufteilung im Großfeld-Drittel",
+        "minKinder": 8,
         "goal": "Ziel: Positionsspezifisches Freilaufen in Linien und Halbräumen",
         "coachTip": "Immer wieder einfrieren und fragen: „Welche Zone war gerade frei – und wer hätte sie besetzen können?\"",
         "materials": "1–2 Bälle · {6 + ceil(k/4)} Hütchen · {ceil(k/6)} Leibchensätze ({(teamSplit(k)).a}/{(teamSplit(k)).b})",
@@ -1564,6 +1569,7 @@
       {
         "id": "vier-tore-spiel-mit-verlagerung",
         "title": "Vier-Tore-Spiel mit Verlagerung",
+        "minKinder": 8,
         "goal": "Ziel: Breite herstellen und das Spiel auf die freie Seite verlagern",
         "coachTip": "Wer gerade nicht am Ball ist, macht das Feld breit: Ein Spieler*in steht immer auf der ballfernen Seite.",
         "materials": "1 Ball · {ceil(k/6)} Leibchensätze · 12 Hütchen",
@@ -1754,6 +1760,7 @@
         "id": "rotation-im-4-gegen-2",
         "halle": true,
         "title": "Rotation im 4 gegen 2",
+        "minKinder": 6,
         "goal": "Ziel: Nach dem Pass sofort weiterlaufen und durch Positionswechsel anspielbar werden",
         "coachTip": "Achte auf den Moment direkt nach dem Pass: Wer stehen bleibt und dem Ball nachschaut, ist raus – der erste Schritt muss sofort kommen.",
         "materials": "{4*parallelFields(k, 6)} Hütchen · {2*parallelFields(k, 6)} Bälle · {2*parallelFields(k, 6)} Leibchen",
@@ -2030,6 +2037,7 @@
       {
         "id": "2-gegen-2-auf-grossfeld-tore",
         "title": "2 gegen 2 auf Großfeld-Tore",
+        "minKinder": 5,
         "goal": "Ziel: Zweikampf- und Verschiebeverhalten mit echten Toren statt Minitoren",
         "coachTip": "Verschieben als Duo loben, nicht nur individuelle Balleroberungen – das Zusammenspiel zählt.",
         "materials": "{(parallelFields(k,4))} Tore mit Netz · {(parallelFields(k,4))} Bälle · {ceil(k/6)} Leibchensätze",
@@ -2509,6 +2517,7 @@
       {
         "id": "aufbau-ueber-die-aussenverteidiger",
         "title": "Aufbau über die Außenverteidiger",
+        "minKinder": 10,
         "goal": "Ziel: Systematisches Öffnen des Spiels über die Breite",
         "coachTip": "Nach einem gelungenen Außenangriff kurz einfrieren und die Passfolge gemeinsam nachvollziehen – Muster erkennbar machen.",
         "materials": "2 Bälle · 2 Tore mit Netz · {4 + ceil(k/4)} Hütchen · {ceil(k/6)} Leibchensätze ({(teamSplit(k)).a}/{(teamSplit(k)).b})",
@@ -2740,6 +2749,7 @@
       {
         "id": "anspielstation-im-rueckraum",
         "title": "Anspielstation im Rückraum",
+        "minKinder": 10,
         "goal": "Ziel: Sichere erste Anspielstation nach Ballgewinn im eigenen Drittel schaffen",
         "coachTip": "Betonen: Ruhig bleiben nach dem Ballgewinn, nicht sofort den Druck rausspielen wollen.",
         "materials": "2 Bälle · 2 Tore mit Netz · {ceil(k/6)} Leibchensätze ({(teamSplit(k)).a}/{(teamSplit(k)).b})",
@@ -2928,6 +2938,7 @@
       {
         "id": "durchs-erste-drittel",
         "title": "Durchs erste Drittel",
+        "minKinder": 9,
         "goal": "Ziel: Kontrolliert aus der Abwehr ins Mittelfeld spielen",
         "coachTip": "Vor dem Pass in die Mitte erst einmal die Seite wechseln – das zieht die Gegner auseinander und öffnet die Lücke.",
         "materials": "{ceil(k/4)} Bälle · 1 Tor mit Netz · 10 Hütchen · {ceil(k/6)} Leibchensätze · 1 Torwarttrikot",
@@ -3113,6 +3124,7 @@
         "id": "einkick-in-vier-sekunden",
         "halle": true,
         "title": "Einkick in vier Sekunden",
+        "minKinder": 5,
         "goal": "Ziel: Den Ball nach dem Einkick (Futsal) unter Zeitdruck sicher ins Spiel bringen",
         "coachTip": "Achte darauf, dass A und B erst kreuzen, wenn E den Ball hingelegt hat und hochschaut – Lauf und Blickkontakt müssen zusammenpassen.",
         "materials": "{6*min(3, parallelFields(k, 5))} Hütchen · {3*min(3, parallelFields(k, 5))} Bälle · {2*min(3, parallelFields(k, 5))} Leibchen",
@@ -3281,6 +3293,7 @@
         "id": "torhueter-als-anspielstation",
         "halle": true,
         "title": "Torhüter*in als freie Anspielstation",
+        "minKinder": 7,
         "goal": "Ziel: Gegen Manndeckung herausspielen – die Torhüter*in wird zur freien Anspielstation",
         "coachTip": "Achte darauf, dass TW nach dem Abspiel seitlich versetzt anspielbar bleibt und früh „Zurück!“ ruft, sobald A unter Druck kommt.",
         "materials": "{min(2, ceil(k/8)) === 1 ? '1 Tor mit Netz' : (min(2, ceil(k/8))) + ' Tore mit Netz'} · {4*min(2, ceil(k/8))} Bälle · {4*min(2, ceil(k/8))} Hütchen · {3*min(2, ceil(k/8))} Leibchen · {min(2, ceil(k/8)) === 1 ? '1 Torwarttrikot' : (min(2, ceil(k/8))) + ' Torwarttrikots'}",
@@ -3952,6 +3965,7 @@
       {
         "id": "abschlag-und-kommunikation-mit-der-abwehr",
         "title": "Abschlag und Kommunikation mit der Abwehr",
+        "minKinder": 5,
         "goal": "Ziel: Präzise Abschläge und Coaching der eigenen Abwehrkette",
         "coachTip": "Aktives, lautes Coaching einfordern – das gehört ab dieser Altersstufe fest zur Torwartrolle dazu.",
         "materials": "{(parallelFields(k,4))} Tore mit Netz · {(parallelFields(k,4))*3} Bälle · {(parallelFields(k,4))*4} Hütchen",
@@ -4850,6 +4864,7 @@
       {
         "id": "umschalten-im-grossfeld-drittel",
         "title": "Umschalten im Großfeld-Drittel",
+        "minKinder": 8,
         "goal": "Ziel: Schnelles Umschalten über die größeren Distanzen des Großfelds",
         "coachTip": "Nach Balleroberung sofort laut coachen: „Nach vorne, alle mit!\" – das Tempo im Kopf entscheidet über die Umschaltsituation.",
         "materials": "{(teamSplit(k)).a}/{(teamSplit(k)).b} Leibchensätze · 2 Tore mit Netz · {max(2, ceil(k/4))} Bälle",
@@ -5044,6 +5059,7 @@
       {
         "id": "kontertor-nach-balleroberung",
         "title": "Kontertor nach Balleroberung",
+        "minKinder": 8,
         "goal": "Ziel: Direktes Umschalten mit klarem Zielspiel nach Ballgewinn",
         "coachTip": "Bewusst laut mitzählen – der Zeitdruck erzeugt genau die Entscheidungsschnelligkeit, die im Umschaltmoment gebraucht wird.",
         "materials": "{(teamSplit(k)).a}/{(teamSplit(k)).b} Leibchensätze · 2 Tore mit Netz · 2 Minitore (Kontertore) · {max(2, ceil(k/4))} Bälle",
@@ -5244,6 +5260,7 @@
       {
         "id": "gegenpressing-zone",
         "title": "Gegenpressing-Zone",
+        "minKinder": 10,
         "goal": "Ziel: Nach Ballverlust sofort gemeinsam auf den Ball gehen",
         "coachTip": "Die erste Spieler*in am Ball attackiert sofort, die nächsten schließen die naheliegenden Passwege – gemeinsam, nicht nacheinander.",
         "materials": "4 Bälle · 2 Tore mit Netz · {ceil(k/6)} Leibchensätze · 8 Hütchen · 2 Torwarttrikots",
@@ -5439,6 +5456,7 @@
         "id": "ballverlust-ab-zur-bank",
         "halle": true,
         "title": "Ballverlust – ab zur Bank",
+        "minKinder": 8,
         "goal": "Ziel: Eine kurze Überzahl nach Ballgewinn sofort und mit Tempo ausnutzen",
         "coachTip": "Achte auf den ersten Pass nach dem Ballgewinn: Er soll nach vorn in den Raum gehen, den die Spieler*in von Rot auf dem Weg zur Bank frei gemacht hat.",
         "materials": "2 Tore mit Netz · 1 Langbank · 6 Bälle · {ceil(k/2)} Leibchen · 2 Torwarttrikots",
@@ -5646,6 +5664,7 @@
         "id": "trainerball-zum-umschalten",
         "halle": true,
         "title": "Trainerball zum Umschalten",
+        "minKinder": 6,
         "goal": "Ziel: Nach dem eigenen Abschluss sofort verteidigen – und als Gegner sofort kontern",
         "coachTip": "Achte auf die Angreifer*innen nach dem Abschluss: Wer jubelt oder dem Ball nachschaut, verliert die entscheidenden ersten zwei Sekunden.",
         "materials": "2 Tore mit Netz · 12 Bälle · {ceil(k/2)} Leibchen · 2 Torwarttrikots",
@@ -6114,6 +6133,7 @@
         "id": "rondo-treppe",
         "halle": true,
         "title": "Rondo-Treppe",
+        "minKinder": 5,
         "goal": "Ziel: Aktivierung mit Ball, saubere Ballannahme und schnelle Entscheidungen",
         "coachTip": "Offene Körperstellung vor der Annahme: Wer seitlich zum Passgeber steht, sieht beide Anspielstationen.",
         "materials": "{2 * ceil(k/5)} Bälle · {4 * ceil(k/5)} Hütchen · {ceil(k/5)} Leibchen",
@@ -6445,6 +6465,7 @@
       {
         "id": "passquadrat-mit-drei-gaengen",
         "title": "Passquadrat mit drei Gängen",
+        "minKinder": 6,
         "goal": "Ziel: Aufwärmen mit Passen und Nachlaufen, das Tempo steigt Stufe für Stufe",
         "coachTip": "Erst höher schalten, wenn die Pässe sauber ankommen. Der Pass soll in den Lauf gehen, auf den Fuß weiter weg vom Passgeber.",
         "materials": "{2 * max(1, floor(k/6))} Bälle · {4 * max(1, floor(k/6))} Hütchen",
@@ -6650,6 +6671,7 @@
         "id": "hand-fuss-parteiball",
         "halle": true,
         "title": "Hand-Fuß-Parteiball",
+        "minKinder": 6,
         "goal": "Ziel: Aufwärmen mit Freilaufen, Ballbesitz und schnellem Umdenken",
         "coachTip": "Mit der Hand fällt das Freilaufen leichter. Verlange dieselben Laufwege, sobald wieder mit dem Fuß gespielt wird.",
         "materials": "{ceil(k/12)} {ceil(k/12) === 1 ? 'Ball' : 'Bälle'} · {4 * ceil(k/12)} Hütchen · {(k + (floor(k/ceil(k/12)) % 2 === 1 ? ceil(k/12) - k % ceil(k/12) : k % ceil(k/12))) / 2} Leibchen",

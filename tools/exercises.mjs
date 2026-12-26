@@ -35,7 +35,8 @@ const TEXT_FIELDS = ['title', 'goal', 'desc', 'coachTip', 'materials', 'dims'];
 const DETAIL_LISTS = ['aufbau', 'ablauf', 'regeln'];
 const DETAIL_TEXTS = ['leichter', 'schwerer'];
 // halle: true = funktioniert in der Sporthalle (kleines Feld, keine Flanken/langen Bälle). Bei „Halle“ nimmt die App nur solche Übungen.
-const ALLOWED_FIELDS = new Set(['id', ...TEXT_FIELDS, 'diagram', 'custom', 'added', 'origin', 'sources', 'quelle', 'halle', ...DETAIL_LISTS, ...DETAIL_TEXTS]);
+// minKinder: Übung braucht mindestens so viele Kinder. „Anpassen“ tauscht sie darunter. Fehlt das Feld, geht sie ab 4 (kleinste Zahl der App).
+const ALLOWED_FIELDS = new Set(['id', ...TEXT_FIELDS, 'diagram', 'custom', 'added', 'origin', 'sources', 'quelle', 'halle', 'minKinder', ...DETAIL_LISTS, ...DETAIL_TEXTS]);
 const QUELLEN = new Set(['Eigene Übung', 'Bekanntes Kinderspiel', 'Aus dem Trainerteam', 'DFB', 'NFV']);
 const SCENE_ITEM_TYPES = new Set(['p', 'cone', 'ball', 'goal', 'ladder', 'hoop', 'bench', 'pole']);
 const SCENE_MOVE_TYPES = new Set(['pass', 'dribble', 'run']);
@@ -131,6 +132,7 @@ export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
         if ('added' in ex && !/^\d{4}-\d{2}-\d{2}$/.test(ex.added)) err(where, '"added" im Format JJJJ-MM-TT angeben');
         if ('origin' in ex && ex.origin !== 'agent') err(where, '"origin" ist nur als "agent" vorgesehen');
         if ('halle' in ex && ex.halle !== true) err(where, '"halle" ist entweder true oder fehlt');
+        if ('minKinder' in ex && !(Number.isInteger(ex.minKinder) && ex.minKinder >= 5 && ex.minKinder <= 14)) err(where, '"minKinder" ist eine ganze Zahl von 5 bis 14 oder fehlt (dann ab 4 Kindern)');
         if (!('sources' in ex) && !('quelle' in ex)) err(where, 'Quelle fehlt: "sources" (Adressen) oder "quelle" angeben (z. B. "Eigene Übung")');
         if ('quelle' in ex && !QUELLEN.has(ex.quelle)) err(where, `"quelle" muss einer dieser Texte sein: ${[...QUELLEN].join(', ')}`);
         if ('sources' in ex && (!Array.isArray(ex.sources) || ex.sources.length > 5 || !ex.sources.every((u) => typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u)))) {

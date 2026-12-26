@@ -413,6 +413,7 @@
       {
         "id": "kombinationsspiel-im-drittel",
         "title": "Kombinationsspiel im Drittel",
+        "minKinder": 8,
         "goal": "Ziel: Systematisches Kombinationsspiel unter Zeitdruck in einem Systemrahmen",
         "coachTip": "Nach einer erfolgreichen Kombination kurz einfrieren und die Passfolge gemeinsam benennen – Muster bewusst sichtbar machen.",
         "materials": "1–2 Bälle · {pylonCountForBoundary((fieldWidthMeters(25, 0.5, k)))} gelbe Pilonen zur Feldmarkierung · {ceil(k/6)} Leibchensätze",
@@ -578,6 +579,7 @@
       {
         "id": "verlagerungsspiel-mit-systemvorgabe",
         "title": "Verlagerungsspiel mit Systemvorgabe",
+        "minKinder": 10,
         "goal": "Ziel: Spielverlagerung als taktisches Mittel zum Öffnen von Räumen einsetzen",
         "coachTip": "Bewusst fragen: „Wo war der Druck, wo war der Raum?\" – das schärft das Auge für Verlagerungsmomente.",
         "materials": "2 Bälle · 2 Tore mit Netz · {ceil(k/6)} Leibchensätze ({(teamSplit(k)).a}/{(teamSplit(k)).b})",
@@ -758,6 +760,7 @@
       {
         "id": "flankenkreuz",
         "title": "Flankenkreuz",
+        "minKinder": 8,
         "goal": "Ziel: Kombination über die Außen mit Flanke und Abschluss",
         "coachTip": "Die Flanke flach und scharf zwischen Torhüter*in und Abwehrlinie spielen – dorthin, wo die Stürmer*innen hinlaufen, nicht wo sie stehen.",
         "materials": "{k} Bälle · 1 Tor mit Netz · 8 Hütchen · 1 Torwarttrikot",
@@ -927,6 +930,7 @@
       {
         "id": "rondo-an-der-hallenwand",
         "title": "Rondo an der Hallenwand",
+        "minKinder": 6,
         "goal": "Ziel: Ball sichern im Rondo und die Hallenwand als zusätzliche Anspielstation nutzen",
         "coachTip": "Achte auf den Winkel: Der Ball prallt so von der Wand ab, wie er hineingespielt wird – flach mit der Innenseite passen und die Mitspieler*in schon vorher anschauen.",
         "materials": "{parallelFields(k, 6) * 2} Bälle · {parallelFields(k, 6) * 2} Leibchen · {parallelFields(k, 6) * 2} Hütchen",
@@ -1517,6 +1521,7 @@
       {
         "id": "abschluss-im-2-gegen-1-plus-1",
         "title": "Abschluss im 2 gegen 1 plus 1",
+        "minKinder": 5,
         "goal": "Ziel: Überzahl schnell und zielstrebig zum Torabschluss nutzen",
         "coachTip": "Die ballführende Spieler*in dribbelt so lange auf die Verteidigerin zu, bis diese sich festlegt – erst dann abspielen.",
         "materials": "{ceil(k/2)} Bälle · {min(2, ceil(k/10))} Tore mit Netz · 4 Hütchen · {ceil(k/6)} Leibchensätze · {min(2, ceil(k/10))} Torwarttrikots",
@@ -1669,6 +1674,7 @@
       {
         "id": "wandpass-und-abschluss-im-duell",
         "title": "Wandpass und Abschluss im Duell",
+        "minKinder": 5,
         "goal": "Ziel: Doppelpass mit der Wand im Tempo und flacher, platzierter Abschluss",
         "coachTip": "Achte darauf, dass der Abpraller mit dem ersten Kontakt schon Richtung Tor mitgenommen wird – dann bleibt für den Schuss keine Ausholpause.",
         "materials": "{k > 12 ? '2 Handballtore' : '1 Handballtor'} · {k} Bälle · {(k > 12 ? 2 : 1) * 4} Hütchen · {ceil(k/2)} Leibchen",
@@ -1841,6 +1847,7 @@
       {
         "id": "raumverhalten-in-der-grundordnung",
         "title": "Raumverhalten in der Grundordnung",
+        "minKinder": 12,
         "goal": "Ziel: Positionstreue und Raumaufteilung in einer taktischen Grundordnung erleben",
         "coachTip": "Es geht nicht um starre Systemtreue, sondern ums Bewusstsein für die eigene Grundposition – danach wieder freier spielen lassen.",
         "materials": "1–2 Bälle · {8 + ceil(k/3)} Hütchen (Zonenmarkierung) · {ceil(k/6)} Leibchensätze",
@@ -2038,6 +2045,7 @@
       {
         "id": "freilaufen-gegen-organisierten-gegner",
         "title": "Freilaufen gegen organisierten Gegner",
+        "minKinder": 8,
         "goal": "Ziel: Sich gegen ein bewusst verschiebendes Abwehrverhalten lösen",
         "coachTip": "Nach jeder Balleroberung der Verteidiger kurz fragen: „Wo war die Lücke, die wir zugelassen haben?\"",
         "materials": "1–2 Bälle · 1 Tor mit Netz · {ceil(k/6)} Leibchensätze (4/3)",
@@ -2185,6 +2193,7 @@
       {
         "id": "von-wand-zu-wand",
         "title": "Von Wand zu Wand",
+        "minKinder": 10,
         "goal": "Ziel: Anbieten zwischen den Linien und Spiel in die Tiefe",
         "coachTip": "In den Lücken zwischen zwei Gegenspieler*innen anbieten – dort ist der Weg für den Pass frei.",
         "materials": "2 Bälle · {ceil(k/6)} Leibchensätze (+ 2 Neutrale) · 8 Hütchen",
@@ -2362,6 +2371,7 @@
       {
         "id": "futsal-raute-mit-positionswechsel",
         "title": "Futsal-Raute mit Positionswechsel",
+        "minKinder": 8,
         "goal": "Ziel: Nach dem Pass sofort Position wechseln und dadurch neue Lücken öffnen",
         "coachTip": "Achte darauf, dass nach jedem Pass jemand die frei gewordene Position wieder besetzt – sonst fehlt hinten die Absicherung.",
         "materials": "2 Handballtore · {k > 10 ? 8 : 4} Leibchen · 4 Bälle",
@@ -2541,6 +2551,7 @@
       {
         "id": "steil-ueber-die-bande",
         "title": "Steil über die Bande",
+        "minKinder": 6,
         "goal": "Ziel: Im richtigen Moment hinter die Verteidigung starten und den Bandenpass erlaufen",
         "coachTip": "Achte auf das Timing: <b>B</b> startet erst, wenn <b>A</b> zum Pass ausholt – wer zu früh läuft, nimmt den Verteidiger mit.",
         "materials": "{(k > 12 ? 2 : 1) * 2} Langbänke · {(k > 12 ? 2 : 1) * 4} Hütchen · {(k > 12 ? 2 : 1) * 4} Leibchen · {(k > 12 ? 2 : 1) * 2} Bälle",
@@ -2716,6 +2727,7 @@
         "id": "zweikampf-im-pressing-kontext",
         "halle": true,
         "title": "Zweikampf im Pressing-Kontext",
+        "minKinder": 6,
         "goal": "Ziel: Zweikampfverhalten als Teil eines koordinierten Anlaufens erleben",
         "coachTip": "Betonen, dass der Zweikampf nur der letzte Baustein ist – das gemeinsame Zustellen davor entscheidet oft schon.",
         "materials": "{(parallelFields(k,6))} Bälle · {(parallelFields(k,6))*2} Minitore · {ceil(k/6)} Leibchensätze",
@@ -3105,6 +3117,7 @@
       {
         "id": "systematischer-spielaufbau-mit-staffelung",
         "title": "Systematischer Spielaufbau mit Staffelung",
+        "minKinder": 12,
         "goal": "Ziel: Klare Anspielstationen in unterschiedlichen Höhen und Breiten schaffen",
         "coachTip": "Bei Regelverstoß freundlich, aber konsequent zurückpfeifen – die Struktur muss zur Gewohnheit werden.",
         "materials": "1–2 Bälle · {6 + ceil(k/4)} Hütchen (Linienmarkierung) · {ceil(k/6)} Leibchensätze",
@@ -3296,6 +3309,7 @@
       {
         "id": "aufbau-gegen-erstes-anlaufen",
         "title": "Aufbau gegen erstes Anlaufen",
+        "minKinder": 10,
         "goal": "Ziel: Ruhigen Spielaufbau auch bei früh startendem Gegnerdruck sichern",
         "coachTip": "Auf ruhige Körperstellung und offene Anspielwinkel achten, statt unter Druck einfach lang zu klären.",
         "materials": "1–2 Bälle · 1 Tor mit Netz · {ceil(k/6)} Leibchensätze",
@@ -3465,6 +3479,7 @@
       {
         "id": "hochpressing-ueberspielen",
         "title": "Hochpressing überspielen",
+        "minKinder": 10,
         "goal": "Ziel: Mit Torhüter*in und Neutralen gegen ein hohes Pressing herausspielen",
         "coachTip": "Wenn der Weg nach vorne zu ist, ist der Rückpass zur Torhüter*in kein Rückschritt, sondern der Start eines neuen Versuchs.",
         "materials": "{ceil(k/3)} Bälle · 1 Tor mit Netz · 10 Hütchen · {ceil(k/6)} Leibchensätze (+ 2 Neutrale) · 1 Torwarttrikot",
@@ -3657,6 +3672,7 @@
       {
         "id": "abrollen-und-herausspielen",
         "title": "Abrollen und Herausspielen",
+        "minKinder": 7,
         "goal": "Ziel: Nach dem flachen Abwurf der Torhüter*in ruhig und flach gegen anlaufende Gegner*innen herausspielen",
         "coachTip": "Achte darauf, dass die Aufbauspieler*innen sich breit und auf verschiedenen Höhen anbieten, bevor <b>TW</b> den Ball hat – dann bleibt immer ein freier Passweg.",
         "materials": "{k > 12 ? '2 Handballtore' : '1 Handballtor'} · {(k > 12 ? 2 : 1) * 6} Bälle · {(k > 12 ? 2 : 1) * 3} Leibchen",
@@ -3809,6 +3825,7 @@
       {
         "id": "zonenaufbau-mit-nachruecken",
         "title": "Zonenaufbau mit Nachrücken",
+        "minKinder": 11,
         "goal": "Ziel: Den Ball flach Zone für Zone nach vorn spielen und durch Nachrücken Überzahl schaffen",
         "coachTip": "Achte darauf, dass die Passgeber*in sofort nachrückt und nicht stehen bleibt – genau dieser Lauf macht aus dem 2 gegen 2 ein 3 gegen 2.",
         "materials": "1 Handballtor · 4 Hütchen · 6 Bälle · 5 Leibchen",
@@ -4409,6 +4426,7 @@
       {
         "id": "mitspielender-torwart-im-spielaufbau",
         "title": "Mitspielender Torwart im Spielaufbau",
+        "minKinder": 5,
         "goal": "Ziel: Torwart aktiv als zusätzliche Anspielstation im Aufbauspiel einbinden",
         "coachTip": "Auf klare Kommunikation zwischen Torwart und Abwehr achten – der Torwart sollte aktiv ansagen, wohin gespielt werden soll.",
         "materials": "{(parallelFields(k,5))} Tore mit Netz · {(parallelFields(k,5))*2} Bälle · {(parallelFields(k,5))*4} Hütchen",
@@ -4687,6 +4705,7 @@
       {
         "id": "flanken-abfangen-unter-druck",
         "title": "Flanken abfangen unter Druck",
+        "minKinder": 6,
         "goal": "Ziel: Für Torhüter*innen: Flanken aus dem Halbfeld sicher abfangen oder fausten",
         "coachTip": "Früh entscheiden und laut ansagen („Torwart!“ oder „Weg!“) – das schützt vor Zusammenstößen.",
         "materials": "{k} Bälle · 1 Tor mit Netz · 6 Hütchen · 2 Torwarttrikots",
@@ -5500,6 +5519,7 @@
       {
         "id": "gegenpressing-als-mannschaftskonzept",
         "title": "Gegenpressing als Mannschaftskonzept",
+        "minKinder": 10,
         "goal": "Ziel: Koordiniertes, sofortiges Gegenpressing nach eigenem Ballverlust",
         "coachTip": "Nach Ballverlust laut coachen: „Sofort zu zweit drauf!\" – das gemeinsame Anlaufen ist entscheidend, nicht Einzelaktionen.",
         "materials": "{(teamSplit(k)).a}/{(teamSplit(k)).b} Leibchensätze · 2 Tore mit Netz · {max(2, ceil(k/4))} Bälle",
@@ -5665,6 +5685,7 @@
       {
         "id": "konter-ueber-die-spitze",
         "title": "Konter über die Spitze",
+        "minKinder": 10,
         "goal": "Ziel: Schnelles, zielgerichtetes Umschalten mit klarem ersten Pass nach vorne",
         "coachTip": "Auf das Timing des Tiefenlaufs des Zielspielers achten – er darf nicht zu früh starten (Abseitsregel gilt im Kopf mit).",
         "materials": "{(teamSplit(k)).a}/{(teamSplit(k)).b} Leibchensätze · 2 Tore mit Netz · {max(2, ceil(k/4))} Bälle",
@@ -5855,6 +5876,7 @@
       {
         "id": "sechs-gegen-drei-mit-konter",
         "title": "Sechs gegen drei mit Konter",
+        "minKinder": 9,
         "goal": "Ziel: Umschalten in beide Richtungen – Konter nach Ballgewinn, Gegenpressing nach Ballverlust",
         "coachTip": "Nach Ballgewinn den ersten Pass nach vorn suchen, solange der Gegner noch ungeordnet ist.",
         "materials": "2 Bälle · 2 Minitore · {ceil(k/6)} Leibchensätze · {pylonCountForBoundary(fieldWidthMeters(22, 0.6, k))} gelbe Pilonen zur Feldmarkierung",
@@ -6030,6 +6052,7 @@
       {
         "id": "sofortkonter-nach-torwartabwurf",
         "title": "Sofortkonter nach Torwartabwurf",
+        "minKinder": 8,
         "goal": "Ziel: Nach Ballgewinn oder Parade mit dem schnellen Abwurf sofort kontern – und als Angreifer*in sofort zurücklaufen",
         "coachTip": "Achte darauf, dass <b>K</b> sich schon während des blauen Angriffs seitlich anbietet und nach dem Abwurf mit dem ersten Kontakt nach vorn geht.",
         "materials": "2 Handballtore · 10 Bälle · {ceil(k/2)} Leibchen",
@@ -6208,6 +6231,7 @@
       {
         "id": "bankentore-mit-fuenf-sekunden-jagd",
         "title": "Bankentore mit Fünf-Sekunden-Jagd",
+        "minKinder": 8,
         "goal": "Ziel: Nach Ballverlust sofort gemeinsam gegen den Ball arbeiten und ihn in fünf Sekunden zurückgewinnen",
         "coachTip": "Achte darauf, dass nur die zwei Nächsten den Ball jagen und die anderen die kurzen Passwege zustellen – nicht alle vier auf den Ball.",
         "materials": "{(k > 12 ? 2 : 1) * 2} Langbänke · {(k > 12 ? 2 : 1) * 4} Hütchen · {(k > 12 ? 2 : 1) * 4} Leibchen · {(k > 12 ? 2 : 1) * 3} Bälle",
@@ -6531,6 +6555,7 @@
         "id": "ballzirkulation-mit-pressing-einstieg",
         "halle": true,
         "title": "Ballzirkulation mit Pressing-Einstieg",
+        "minKinder": 5,
         "goal": "Ziel: Aufwärmen direkt mit taktischer Aktivierung verbinden",
         "coachTip": "Schrittweise steigern statt sofort volles Tempo – der Körper braucht diese Übergangsphase.",
         "materials": "{parallelFields(k,6)} Bälle · {parallelFields(k,6)*6} Hütchen",
@@ -6635,6 +6660,7 @@
         "id": "rondo-mit-seitenwechsel",
         "halle": true,
         "title": "Rondo mit Seitenwechsel",
+        "minKinder": 10,
         "goal": "Ziel: Aktivierung mit Ball, Spielverlagerung und Pressing-Auslöser",
         "coachTip": "Den langen Ball flach und scharf spielen – ein hoher Ball gibt den Pressenden die Zeit, rüberzukommen.",
         "materials": "{2 * ceil(k/10)} Bälle · {6 * ceil(k/10)} Hütchen · {2 * ceil(k/10)} Leibchen",
@@ -7165,6 +7191,7 @@
         "id": "drei-farben-rondo",
         "halle": true,
         "title": "Drei-Farben-Rondo",
+        "minKinder": 6,
         "goal": "Ziel: Aufwärmen mit Ballbesitz in Überzahl, schnellem Umschalten und Überblick",
         "coachTip": "Entscheidend ist die erste Sekunde nach dem Ballverlust: Das neue Jagdteam soll sofort loslaufen statt erst zu diskutieren.",
         "materials": "{ceil(k/15)} {ceil(k/15) === 1 ? 'Ball' : 'Bälle'} · {4 * ceil(k/15)} Hütchen · {ceil(k/15) * floor(2 * ceil(k/ceil(k/15)) / 3)} Leibchen",
