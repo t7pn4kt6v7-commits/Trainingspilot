@@ -60,6 +60,9 @@
 ## Quelle je Übung (seit v5.234)
 - Am Ende jeder geöffneten Übung steht „Quelle: …“, abgeleitet aus `sources` oder `quelle` (`exerciseSourceLabel`, `exerciseSourceFor`). `exercises.mjs check` verlangt eins von beiden.
 - Ohne Beleg nie nachträglich einen Verband eintragen. 149 ältere Übungen hatten keine Quelle und tragen „Eigene Übung“ oder „Bekanntes Kinderspiel“.
+- **Quellenlage beim Ausbau v5.245 (135 neue Übungen, Reihenfolge des Nutzers: DFB, Landesverbände, Sportschulen, Vereine):** ergiebig waren die DFB-Trainingseinheiten (`…-te.pdf`),
+  SBFV, FSA, BFV (dort liegen DFB-Einheiten), Magglingen/mobilesport.ch, HSV und SC Freiburg. Beim NFV und bei deutschen Sportschulen (Hennef, Kaiserau, Wedau, Barsinghausen) waren
+  keine frei zugänglichen, beschriebenen Übungen zu finden. Mindestzahlen sind eingeschätzt, nicht von Trainer*innen geprüft.
 - Adressen unter `training-service.fussball.de` leiten nur noch auf eine Startseite um; dieselbe Datei liegt unter `www.dfb.de/fileadmin/…`.
 
 ## Sicherheit

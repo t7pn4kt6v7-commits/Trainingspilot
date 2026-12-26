@@ -409,6 +409,286 @@
         ],
         "leichter": "V startet eine Sekunde später.",
         "schwerer": "Zwei Gegner von zwei Seiten."
+      },
+      {
+        "id": "finte-an-der-sperre",
+        "halle": true,
+        "title": "Finte an der Sperre",
+        "goal": "Ziel: Finten mit klarem Tempowechsel unter Zeitdruck ausführen",
+        "coachTip": "Die Sperre zeigt ehrlich, ob die Finte zu spät kommt. Lass die Leute selbst den Abstand finden.",
+        "materials": "{k} Bälle · {max(2, ceil(k/5))*5} Hütchen",
+        "dims": "{max(2, ceil(k/5))} Bahnen, je ca. 18 m lang",
+        "diagram": {
+          "scene": {
+            "w": 19,
+            "l": 7,
+            "items": [
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 3.5
+              },
+              {
+                "t": "cone",
+                "x": 18,
+                "y": 3.5
+              },
+              {
+                "t": "cone",
+                "x": 9.4,
+                "y": 2.4,
+                "color": "#D0453A"
+              },
+              {
+                "t": "cone",
+                "x": 9.4,
+                "y": 3.5,
+                "color": "#D0453A"
+              },
+              {
+                "t": "cone",
+                "x": 9.4,
+                "y": 4.6,
+                "color": "#D0453A"
+              },
+              {
+                "t": "p",
+                "x": 0.6,
+                "y": 3.8,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": -0.8,
+                "y": 4.6,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 1.6,
+                "y": 3.4
+              },
+              {
+                "t": "p",
+                "x": 18.4,
+                "y": 3.8,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 19.8,
+                "y": 4.6,
+                "team": "b"
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  1.8,
+                  3.4
+                ],
+                "to": [
+                  7.2,
+                  3.5
+                ],
+                "step": 1
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  7.4,
+                  3.3
+                ],
+                "to": [
+                  9.6,
+                  1.2
+                ],
+                "step": 2,
+                "at": 0.6
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  10,
+                  1.2
+                ],
+                "to": [
+                  17.4,
+                  3.2
+                ],
+                "step": 3
+              }
+            ],
+            "noField": true,
+            "caption": "Finte vor der Sperre, dann antreten"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/175107-445-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Je Bahn eine „Sperre“ aus drei Hütchen quer zur Laufrichtung, etwa auf halber Strecke. Start und Ziel sind je ein Hütchen.",
+          "Drei bis fünf Leute je Bahn, auf beide Seiten verteilt."
+        ],
+        "ablauf": [
+          "<b>A</b> dribbelt zügig auf die Sperre zu.",
+          "Knapp davor folgt eine Finte, zum Beispiel ein Übersteiger links und die Mitnahme nach rechts.",
+          "<b>A</b> tritt an und übergibt den Ball auf der anderen Seite an <b>B</b>."
+        ],
+        "regeln": [
+          "Finte und Seite nach jedem Durchgang wechseln.",
+          "Zum Schluss als Staffel: Welche Bahn hat zuerst zehn saubere Finten?"
+        ],
+        "leichter": "Die Finte im Trab üben.",
+        "schwerer": "Die Trainer*in zeigt die Ausbruchseite erst kurz vor der Sperre."
+      },
+      {
+        "id": "drehen-im-zentrum",
+        "halle": true,
+        "title": "Drehen im Zentrum",
+        "goal": "Ziel: Den Ball mit Gegner im Rücken annehmen, aufdrehen oder klatschen lassen",
+        "coachTip": "Der Schulterblick kommt vor dem Pass, nicht nach dem ersten Kontakt.",
+        "materials": "{floor(k/3)} {(floor(k/3)) === 1 ? 'Ball' : 'Bälle'} · {floor(k/3)*3} Hütchen · {floor(k/3)} Leibchen",
+        "dims": "{floor(k/3)} {(floor(k/3)) === 1 ? 'Strecke' : 'Strecken'} à ca. 16 m, 5 m Abstand",
+        "diagram": {
+          "scene": {
+            "w": 17,
+            "l": 7,
+            "items": [
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 3.5
+              },
+              {
+                "t": "cone",
+                "x": 8.5,
+                "y": 2.4
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 3.5
+              },
+              {
+                "t": "p",
+                "x": 0.6,
+                "y": 3.8,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 1.6,
+                "y": 3.5
+              },
+              {
+                "t": "p",
+                "x": 8.5,
+                "y": 3.8,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 16.4,
+                "y": 3.8,
+                "team": "b",
+                "label": "C"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  1.8,
+                  3.4
+                ],
+                "to": [
+                  7.7,
+                  3.4
+                ],
+                "step": 1
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  8.6,
+                  4.6
+                ],
+                "to": [
+                  10.6,
+                  4
+                ],
+                "step": 2,
+                "bend": -0.6,
+                "at": 0.4
+              },
+              {
+                "t": "pass",
+                "from": [
+                  10.8,
+                  3.8
+                ],
+                "to": [
+                  15.6,
+                  3.6
+                ],
+                "step": 3
+              },
+              {
+                "t": "pass",
+                "from": [
+                  15.4,
+                  2.6
+                ],
+                "to": [
+                  9.8,
+                  1.6
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  9,
+                  1.4
+                ],
+                "to": [
+                  1.4,
+                  2.2
+                ],
+                "step": 4
+              }
+            ],
+            "noField": true,
+            "caption": "Schulterblick, aufdrehen, weiterspielen"
+          }
+        },
+        "sources": [
+          "https://bfv.de/binaries/content/assets/inhalt/bildung-und-foerderung/bfv-schulungsangebot/trainingseinheiten_dfb-anleitungen/im-1-gegen-1-mit-dem-rucken-zum-tor-verteidigen.pdf",
+          "https://dfb.de/fileadmin/_dfbdam/100588-386-b-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Je Strecke drei Leute: <b>A</b> und <b>C</b> außen, <b>B</b> in der Mitte. Zu viert stellt sich eine Person als Gegner hinter <b>B</b>.",
+          "Je Strecke ein Ball."
+        ],
+        "ablauf": [
+          "<b>A</b> passt flach und scharf zu <b>B</b>.",
+          "<b>B</b> schaut vorher über die Schulter, nimmt offen an und dreht auf.",
+          "<b>B</b> passt zu <b>C</b>.",
+          "<b>C</b> lässt klatschen, <b>B</b> dreht erneut und spielt zurück zu <b>A</b>."
+        ],
+        "regeln": [
+          "Nach 90 Sekunden wechselt die Person in der Mitte.",
+          "Wettkampf: Welche Strecke schafft in einer Minute die meisten Drehungen?"
+        ],
+        "leichter": "<b>B</b> hat freie Kontakte.",
+        "schwerer": "<b>A</b> ruft „Dreh!“ oder „Klatsch!“, während der Ball rollt."
       }
     ],
     "passspiel": [
@@ -1144,6 +1424,717 @@
         ],
         "leichter": "Drei Kontakte erlaubt und nur eine Verteidiger*in presst.",
         "schwerer": "Nur ein Kontakt, und ein Punkt zählt nur mit mindestens einem Wandpass."
+      },
+      {
+        "id": "pass-ueber-den-vierten",
+        "halle": true,
+        "title": "Pass über den Vierten",
+        "minKinder": 6,
+        "goal": "Ziel: Doppelpass, Tiefenpass und Ablage flüssig verbinden",
+        "coachTip": "Der Tiefenpass gelingt nur, wenn <b>B</b> nach dem Doppelpass nicht stehen bleibt.",
+        "materials": "{ceil(k/4)} {(ceil(k/4)) === 1 ? 'Ball' : 'Bälle'} · 6 Hütchen",
+        "dims": "ca. 30 × 14 m",
+        "diagram": {
+          "scene": {
+            "w": 30,
+            "l": 13,
+            "items": [
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "t": "cone",
+                "x": 6,
+                "y": 7
+              },
+              {
+                "t": "cone",
+                "x": 11,
+                "y": 2
+              },
+              {
+                "t": "cone",
+                "x": 19,
+                "y": 11
+              },
+              {
+                "t": "cone",
+                "x": 24,
+                "y": 6
+              },
+              {
+                "t": "cone",
+                "x": 29,
+                "y": 11
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 2.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": -0.8,
+                "y": 3.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 1.8,
+                "y": 2.2
+              },
+              {
+                "t": "p",
+                "x": 6,
+                "y": 7.6,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 2.4,
+                "team": "b",
+                "label": "C"
+              },
+              {
+                "t": "p",
+                "x": 19,
+                "y": 11.6,
+                "team": "b",
+                "label": "D"
+              },
+              {
+                "t": "p",
+                "x": 24,
+                "y": 6.2,
+                "team": "b",
+                "label": "E"
+              },
+              {
+                "t": "p",
+                "x": 29.2,
+                "y": 11.6,
+                "team": "b",
+                "label": "F"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  2,
+                  2.6
+                ],
+                "to": [
+                  5.6,
+                  6.6
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  5.8,
+                  6
+                ],
+                "to": [
+                  3.4,
+                  2
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  3.8,
+                  1.6
+                ],
+                "to": [
+                  10.2,
+                  1.8
+                ],
+                "step": 1,
+                "at": 0.6
+              },
+              {
+                "t": "pass",
+                "from": [
+                  10.8,
+                  3.2
+                ],
+                "to": [
+                  8.4,
+                  6.4
+                ],
+                "step": 2,
+                "at": 0.5
+              },
+              {
+                "t": "pass",
+                "from": [
+                  8.8,
+                  7.2
+                ],
+                "to": [
+                  18.2,
+                  11.2
+                ],
+                "step": 3
+              },
+              {
+                "t": "pass",
+                "from": [
+                  19.8,
+                  11.2
+                ],
+                "to": [
+                  23.6,
+                  7.2
+                ],
+                "step": 4
+              }
+            ],
+            "noField": true,
+            "caption": "Doppelpass, Ablage, Pass in die Tiefe"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/161799-435-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Zwei Hütchendreiecke liegen sich mit 10 m Abstand gegenüber: <b>A</b>, <b>B</b>, <b>C</b> und <b>D</b>, <b>E</b>, <b>F</b>.",
+          "Je Hütchen eine Person, alle weiteren stehen mit Bällen bei <b>A</b>."
+        ],
+        "ablauf": [
+          "<b>A</b> spielt einen Doppelpass mit <b>B</b> und passt zu <b>C</b>.",
+          "<b>C</b> legt auf den entgegenkommenden <b>B</b> ab.",
+          "<b>B</b> spielt tief zu <b>D</b> ins andere Dreieck.",
+          "Dort läuft über <b>E</b> und <b>F</b> dasselbe, der Ball kommt zurück zu <b>A</b>."
+        ],
+        "regeln": [
+          "Alle rücken eine Position weiter. Bei wenigen Leuten ersetzt ein ruhender Ball bei <b>F</b> den Rückweg.",
+          "Nach fünf Minuten die Richtung ändern."
+        ],
+        "leichter": "Ohne Doppelpass: A zu C, Ablage, Tiefenpass.",
+        "schwerer": "Höchstens zwei Kontakte, der Tiefenpass direkt."
+      },
+      {
+        "id": "breite-gegen-tiefe",
+        "title": "Breite gegen Tiefe",
+        "minKinder": 12,
+        "goal": "Ziel: Je nach Aufgabe das Spiel in die Tiefe oder in die Breite tragen",
+        "coachTip": "Lass beide Teams nach dem Wechsel sagen, was in der anderen Rolle schwerer war.",
+        "materials": "3 Bälle · 8 Hütchen · {ceil(k/2)} Leibchen",
+        "dims": "ca. 45 × 25 m",
+        "diagram": {
+          "scene": {
+            "w": 36,
+            "l": 18,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 36,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 18,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 36,
+                "y": 18,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": -0.4,
+                "y": 9,
+                "team": "b",
+                "label": "Z"
+              },
+              {
+                "t": "p",
+                "x": 36.4,
+                "y": 9,
+                "team": "b",
+                "label": "Z"
+              },
+              {
+                "t": "p",
+                "x": 14,
+                "y": -0.6,
+                "team": "r",
+                "label": "Z"
+              },
+              {
+                "t": "p",
+                "x": 22,
+                "y": 18.4,
+                "team": "r",
+                "label": "Z"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 5,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 7.8,
+                "y": 4.8
+              },
+              {
+                "t": "p",
+                "x": 9,
+                "y": 13,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 17,
+                "y": 8.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 22,
+                "y": 4.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 27,
+                "y": 12.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 12,
+                "y": 8,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 15,
+                "y": 14,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 28,
+                "y": 5.6,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  8,
+                  5
+                ],
+                "to": [
+                  16.2,
+                  8
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  17.8,
+                  8.4
+                ],
+                "to": [
+                  35.6,
+                  9.2
+                ],
+                "step": 1,
+                "at": 0.75
+              },
+              {
+                "t": "run",
+                "from": [
+                  18,
+                  9.4
+                ],
+                "to": [
+                  34.6,
+                  11
+                ],
+                "step": 2,
+                "bend": 1.4,
+                "at": 0.35
+              },
+              {
+                "t": "pass",
+                "from": [
+                  12.2,
+                  7.2
+                ],
+                "to": [
+                  13.8,
+                  0.6
+                ],
+                "step": 3,
+                "at": 0.2
+              }
+            ],
+            "caption": "Blau spielt in die Tiefe, Rot in die Breite",
+            "lines": [
+              {
+                "x1": 18,
+                "y1": 0,
+                "x2": 18,
+                "y2": 18,
+                "dash": true,
+                "color": "#FFE29A"
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/217810-483-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Team Blau hat im Feld Überzahl und je eine Zielspieler*in an den kurzen Seiten.",
+          "Team Rot spielt in Unterzahl, hat dafür an beiden langen Seiten je eine Zielspieler*in."
+        ],
+        "ablauf": [
+          "Blau sucht mit Überzahl den Pass zur Zielspieler*in in der Tiefe.",
+          "Passgeber*in und Zielspieler*in tauschen sofort die Plätze.",
+          "Gewinnt Rot den Ball, geht es in die Breite: Pass zu einer Seite, dann zur anderen."
+        ],
+        "regeln": [
+          "Jeder angekommene Pass zur Zielspieler*in ist ein Punkt, dieselbe Seite zählt nicht zweimal hintereinander.",
+          "Acht Minuten, dann Aufgaben tauschen."
+        ],
+        "leichter": "Die Zielspieler*innen dürfen sich auf ihrer ganzen Linie bewegen.",
+        "schwerer": "Blau hat höchstens zwei Kontakte."
+      },
+      {
+        "id": "seitenwechsel-zu-viert",
+        "title": "Seitenwechsel zu viert",
+        "goal": "Ziel: Lange Bälle genau spielen und mit dem ersten Kontakt sichern",
+        "coachTip": "Den Ball leicht seitlich vor sich haben und unten treffen. Nach dem Schlag weiterlaufen, nicht stehen bleiben.",
+        "materials": "{floor(k/4)} {(floor(k/4)) === 1 ? 'Ball' : 'Bälle'} · {floor(k/4)*4} Hütchen",
+        "dims": "{fieldLabel(floor(k/4))} mit ca. 30 m Länge",
+        "diagram": {
+          "scene": {
+            "w": 28,
+            "l": 11,
+            "items": [
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 1.4
+              },
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 9.6
+              },
+              {
+                "t": "cone",
+                "x": 27,
+                "y": 1.4
+              },
+              {
+                "t": "cone",
+                "x": 27,
+                "y": 9.6
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 1.6,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 1.7,
+                "y": 1.6
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 9.8,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 27.2,
+                "y": 1.6,
+                "team": "b",
+                "label": "C"
+              },
+              {
+                "t": "p",
+                "x": 27.2,
+                "y": 9.8,
+                "team": "b",
+                "label": "D"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  1.6,
+                  2.2
+                ],
+                "to": [
+                  1.4,
+                  8.8
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  1.8,
+                  9.4
+                ],
+                "to": [
+                  26.2,
+                  2
+                ],
+                "step": 2,
+                "arc": 3,
+                "at": 0.35
+              },
+              {
+                "t": "pass",
+                "from": [
+                  26.6,
+                  2.6
+                ],
+                "to": [
+                  26.6,
+                  8.8
+                ],
+                "step": 3
+              },
+              {
+                "t": "pass",
+                "from": [
+                  26,
+                  9.4
+                ],
+                "to": [
+                  2,
+                  2.2
+                ],
+                "step": 4,
+                "arc": 3,
+                "at": 0.3
+              }
+            ],
+            "noField": true,
+            "caption": "Kurz, lang, kurz, lang"
+          }
+        },
+        "quelle": "Eigene Übung",
+        "added": "2026-12-26",
+        "aufbau": [
+          "Je vier Leute eine Strecke: <b>A</b> und <b>B</b> auf der einen Seite, <b>C</b> und <b>D</b> gegenüber, je etwa 8 m nebeneinander.",
+          "Bei fünf oder sechs Leuten steht eine Person als Station in der Mitte."
+        ],
+        "ablauf": [
+          "<b>A</b> passt kurz zu <b>B</b>.",
+          "<b>B</b> schlägt den Ball diagonal zu <b>C</b>.",
+          "<b>C</b> nimmt mit einem Kontakt mit und passt zu <b>D</b>.",
+          "<b>D</b> spielt den langen Ball zurück zu <b>A</b>."
+        ],
+        "regeln": [
+          "Jeder lange Ball, der ohne zweiten Bodenkontakt gesichert wird, ist ein Punkt.",
+          "Nach drei Minuten tauschen die Paare die Diagonale."
+        ],
+        "leichter": "Die Strecke verkürzen, flache Bälle erlauben.",
+        "schwerer": "Der kurze Pass wird direkt lang weitergespielt."
+      },
+      {
+        "id": "sechs-gegen-zwei-paare",
+        "halle": true,
+        "title": "Paar-Rondo",
+        "minKinder": 8,
+        "goal": "Ziel: Den Ball laufen lassen und nach dem Ballverlust sofort nachsetzen",
+        "coachTip": "Das Jägerpaar spricht: Eine Person läuft an, die andere sichert dahinter. Sonst geht der Ball durch die Mitte.",
+        "materials": "{floor(k/8)*2} Bälle · {floor(k/8)*4} Hütchen · {floor(k/8)*2} Leibchen",
+        "dims": "{fieldLabel(floor(k/8))} à ca. 14 × 14 m",
+        "diagram": {
+          "scene": {
+            "w": 16,
+            "l": 13,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 13,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 16,
+                "y": 13,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 2,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 2.8,
+                "y": 2.8
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 0.8,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 14.4,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 14.4,
+                "y": 10,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 12.2,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 1.6,
+                "y": 10,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 6.4,
+                "y": 5.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 9.6,
+                "y": 7.6,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  3,
+                  2.6
+                ],
+                "to": [
+                  7.2,
+                  1
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  8.4,
+                  1.6
+                ],
+                "to": [
+                  8.2,
+                  11.2
+                ],
+                "bend": 0.3
+              },
+              {
+                "t": "run",
+                "from": [
+                  6.4,
+                  4.8
+                ],
+                "to": [
+                  6.8,
+                  2.8
+                ],
+                "step": 2
+              },
+              {
+                "t": "run",
+                "from": [
+                  8.8,
+                  12
+                ],
+                "to": [
+                  10,
+                  9.6
+                ],
+                "step": 3,
+                "at": 0.1
+              }
+            ],
+            "caption": "Pass durch die Mitte zählt dreifach"
+          }
+        },
+        "sources": [
+          "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/E-Jugend/E-Jugend_Phase_3_Spielform_1_Kleine_Spielformen.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Vier Paare in einem Quadrat: Drei Paare halten den Ball, ein Paar jagt in Leibchen.",
+          "Mit neun oder zehn Leuten spielt eine zusätzliche Person neutral mit oder ein Paar pausiert eine Runde."
+        ],
+        "ablauf": [
+          "Die drei Paare passen sich den Ball frei zu.",
+          "Das Jägerpaar läuft gemeinsam an und stellt einen Passweg zu.",
+          "Nach dem Ballgewinn wechselt das Paar in die Mitte, das den Ball verloren hat."
+        ],
+        "regeln": [
+          "Zwölf Pässe in Folge = 1 Punkt für die Ballhaltenden.",
+          "Ein Pass zwischen den beiden Jäger*innen hindurch zählt wie drei Pässe."
+        ],
+        "leichter": "Freie Kontakte und ein größeres Quadrat.",
+        "schwerer": "Kein Pass innerhalb des eigenen Paares, höchstens zwei Kontakte."
       }
     ],
     "torschuss": [
@@ -1668,6 +2659,542 @@
         ],
         "leichter": "8 Sekunden.",
         "schwerer": "Nur zwei Pressende."
+      },
+      {
+        "id": "annahme-aus-der-luft",
+        "title": "Annahme aus der Luft",
+        "goal": "Ziel: Hohe Bälle schnell verarbeiten und direkt abschließen",
+        "coachTip": "Den Ball früh mit dem Blick verfolgen und dem Ball entgegengehen, statt auf ihn zu warten.",
+        "materials": "{k} Bälle · 1 Tor mit Netz · 4 Hütchen · 1 Torwarttrikot",
+        "dims": "ca. 30 × 25 m vor dem Tor",
+        "diagram": {
+          "scene": {
+            "w": 30,
+            "l": 16,
+            "items": [
+              {
+                "t": "goal",
+                "x": 30,
+                "y": 8,
+                "dir": "w",
+                "w": 7.3,
+                "h": 2.44,
+                "d": 1.6
+              },
+              {
+                "t": "p",
+                "x": 29,
+                "y": 8,
+                "team": "y",
+                "label": "TW",
+                "arms": true
+              },
+              {
+                "t": "cone",
+                "x": 13,
+                "y": 5
+              },
+              {
+                "t": "cone",
+                "x": 19,
+                "y": 5
+              },
+              {
+                "t": "cone",
+                "x": 13,
+                "y": 11
+              },
+              {
+                "t": "cone",
+                "x": 19,
+                "y": 11
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 2.4,
+                "team": "b",
+                "label": "Z"
+              },
+              {
+                "t": "ball",
+                "x": 5.8,
+                "y": 2.6
+              },
+              {
+                "t": "p",
+                "x": 3.4,
+                "y": 2.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 13.6,
+                "team": "b",
+                "label": "Z"
+              },
+              {
+                "t": "ball",
+                "x": 5.8,
+                "y": 13.4
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 8.4,
+                "team": "b",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 5.4,
+                "y": 8.4,
+                "team": "b"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  7.8,
+                  8.2
+                ],
+                "to": [
+                  14.4,
+                  8
+                ],
+                "step": 1,
+                "at": 0.7
+              },
+              {
+                "t": "pass",
+                "from": [
+                  6.2,
+                  2.8
+                ],
+                "to": [
+                  15.4,
+                  7.4
+                ],
+                "step": 2,
+                "arc": 2.6,
+                "at": 0.2
+              },
+              {
+                "t": "pass",
+                "from": [
+                  16,
+                  7.8
+                ],
+                "to": [
+                  29,
+                  6
+                ],
+                "step": 3,
+                "at": 0.45
+              }
+            ],
+            "noField": true,
+            "caption": "Chipball, zwei Kontakte, Schuss",
+            "zones": [
+              {
+                "x": 13,
+                "y": 5,
+                "w": 6,
+                "h": 6
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.scfreiburg.com/fileadmin/01_Content/01_Bilder/08_Engagement/PDFs/Zurueck_auf_den_Platz_/Woche_2_B-_und_A-Jugend_Aktive_AH_Torabschluss.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Im Tor steht eine Torhüter*in, 16 bis 18 m davor ist eine Abschlusszone markiert.",
+          "Zuspieler*innen (<b>Z</b>) mit Bällen stehen links und rechts etwa 25 m vor dem Tor."
+        ],
+        "ablauf": [
+          "<b>S</b> startet in die Abschlusszone.",
+          "<b>Z</b> chippt den Ball in den Lauf.",
+          "<b>S</b> macht den Ball mit höchstens zwei Kontakten flach und schießt spätestens mit dem dritten."
+        ],
+        "regeln": [
+          "Wer trifft, bekommt sofort einen zweiten, flachen Ball von der anderen Seite.",
+          "Danach wird <b>S</b> zu <b>Z</b>. Gezählt werden die Treffer jeder Person."
+        ],
+        "leichter": "<b>Z</b> wirft den Ball mit der Hand.",
+        "schwerer": "Direktabnahme, der Ball darf nicht aufkommen."
+      },
+      {
+        "id": "kommando-abschluss",
+        "halle": true,
+        "title": "Kommando-Abschluss",
+        "goal": "Ziel: Während des Abschlusses Informationen aufnehmen und das richtige Ziel treffen",
+        "coachTip": "Der erste Kontakt legt den Ball seitlich vor. Wer ihn unter dem Körper stoppt, kann nicht mehr reagieren.",
+        "materials": "{ceil(k/2)*2} Bälle · 1 Tor mit Netz · 6 Hütchen",
+        "dims": "ca. 22 × 16 m vor dem Tor",
+        "diagram": {
+          "scene": {
+            "w": 22,
+            "l": 14,
+            "items": [
+              {
+                "t": "goal",
+                "x": 22,
+                "y": 7,
+                "dir": "w",
+                "w": 7.3,
+                "h": 2.44,
+                "d": 1.6
+              },
+              {
+                "t": "cone",
+                "x": 21.4,
+                "y": 5.8,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 21.4,
+                "y": 8.2,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 7,
+                "team": "b",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 5.2,
+                "y": 6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 5.2,
+                "y": 8.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 21,
+                "y": 1.4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 21,
+                "y": 12.4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 22.6,
+                "y": 12.4,
+                "team": "r"
+              },
+              {
+                "t": "ball",
+                "x": 20.2,
+                "y": 1.8
+              },
+              {
+                "t": "p",
+                "x": 12,
+                "y": 14,
+                "team": "t",
+                "label": "T",
+                "step": 2,
+                "say": "Drei!"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  20,
+                  2
+                ],
+                "to": [
+                  8,
+                  6.4
+                ],
+                "step": 1,
+                "at": 0.45
+              },
+              {
+                "t": "pass",
+                "from": [
+                  8,
+                  7.4
+                ],
+                "to": [
+                  21.4,
+                  9.6
+                ],
+                "step": 3,
+                "at": 0.45
+              },
+              {
+                "t": "run",
+                "from": [
+                  20.4,
+                  12.6
+                ],
+                "to": [
+                  9,
+                  12.2
+                ],
+                "step": 4
+              }
+            ],
+            "noField": true,
+            "caption": "1 – 2 – 3: Zone hören und treffen",
+            "lines": [
+              {
+                "x1": 8,
+                "y1": 0,
+                "x2": 8,
+                "y2": 14,
+                "dash": true,
+                "color": "#FFE29A"
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.scfreiburg.com/fileadmin/01_Content/01_Bilder/08_Engagement/PDFs/Zurueck_auf_den_Platz_/Woche_2_B-_und_A-Jugend_Aktive_AH_Torabschluss.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Das Tor mit zwei Hütchen in drei Zonen teilen: 1 links, 2 Mitte, 3 rechts. Es wird ohne Torhüter*in geschossen.",
+          "Zwei Teams: Blau schießt von der Strafraumkante, Rot steht an der Grundlinie neben dem Tor."
+        ],
+        "ablauf": [
+          "Eine Person aus Rot passt scharf zu <b>S</b>.",
+          "Die Trainer*in ruft eine Zahl.",
+          "<b>S</b> nimmt an und trifft mit dem zweiten Kontakt die richtige Zone.",
+          "Trifft <b>S</b>, sprintet Rot zur Schusslinie und zurück. Sonst sprintet Blau zur Grundlinie und zurück."
+        ],
+        "regeln": [
+          "Nach drei Schüssen pro Person wechseln die Aufgaben.",
+          "Das Team mit mehr Treffern gewinnt."
+        ],
+        "leichter": "Die Zahl kommt vor dem Pass.",
+        "schwerer": "Statt Zahlen Rechenaufgaben oder Farben rufen."
+      },
+      {
+        "id": "tore-ueber-anspieler",
+        "halle": true,
+        "title": "Tore nur über die Anspieler",
+        "minKinder": 10,
+        "goal": "Ziel: Ablagen nutzen und ohne Umweg abschließen",
+        "coachTip": "Die Schütz*in startet, bevor der Ball bei <b>S</b> ankommt. Der Laufweg ist wichtiger als der Pass.",
+        "materials": "6 Bälle · 2 Tore mit Netz · 4 Hütchen · {ceil(k/2)} Leibchen · 2 Torwarttrikots",
+        "dims": "ca. 32 × 26 m",
+        "diagram": {
+          "scene": {
+            "w": 32,
+            "l": 18,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 32,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 18,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 32,
+                "y": 18,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 9,
+                "dir": "e",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "goal",
+                "x": 32,
+                "y": 9,
+                "dir": "w",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "p",
+                "x": 1,
+                "y": 9,
+                "team": "y",
+                "label": "TW",
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 31,
+                "y": 9,
+                "team": "y",
+                "label": "TW",
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 32,
+                "y": 3,
+                "team": "b",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 32,
+                "y": 15,
+                "team": "b",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 0,
+                "y": 3,
+                "team": "r",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 0,
+                "y": 15,
+                "team": "r",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 14,
+                "y": 6,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 14.8,
+                "y": 5.8
+              },
+              {
+                "t": "p",
+                "x": 16,
+                "y": 13,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 18,
+                "y": 8,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 20,
+                "y": 12.4,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  15,
+                  5.6
+                ],
+                "to": [
+                  31.2,
+                  3
+                ],
+                "step": 1,
+                "at": 0.45
+              },
+              {
+                "t": "pass",
+                "from": [
+                  31,
+                  3.8
+                ],
+                "to": [
+                  24.4,
+                  8
+                ],
+                "step": 2,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  16.6,
+                  12.2
+                ],
+                "to": [
+                  23,
+                  8.8
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  24,
+                  8.6
+                ],
+                "to": [
+                  30.8,
+                  10.4
+                ],
+                "step": 3,
+                "at": 0.45
+              }
+            ],
+            "caption": "Pass zu S, Ablage, Direktschuss"
+          }
+        },
+        "sources": [
+          "https://dfb.de/fileadmin/_dfbdam/122129-400-c-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/183895-451-b-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Zwei Tore mit Torhüter*in. Jedes Team hat zwei Anspieler*innen (<b>S</b>) neben dem gegnerischen Tor oder an der Seitenlinie der Angriffshälfte.",
+          "Im Feld wird 2 gegen 2 bis 5 gegen 5 gespielt."
+        ],
+        "ablauf": [
+          "Das Team am Ball sucht früh eine eigene Anspielstation.",
+          "<b>S</b> legt mit einem Kontakt zurück ins Feld.",
+          "Eine nachrückende Person schließt direkt ab."
+        ],
+        "regeln": [
+          "Nur Direkttore nach Ablage zählen.",
+          "Nach drei Minuten wechseln die Anspieler*innen ins Feld. Nach zehn Minuten sind alle Tore frei, Ablagetore zählen dann doppelt."
+        ],
+        "leichter": "Zwei Kontakte beim Abschluss sind erlaubt.",
+        "schwerer": "Wer <b>S</b> anspielt, tauscht mit <b>S</b> den Platz."
       }
     ],
     "bewegung": [
@@ -2620,6 +4147,607 @@
         ],
         "leichter": "Die Verteidiger*in hinter <b>P</b> spielt nur halb aktiv mit.",
         "schwerer": "Eine dritte Verteidiger*in kommt dazu und <b>P</b> hat nur einen Kontakt."
+      },
+      {
+        "id": "umzingelt",
+        "halle": true,
+        "title": "Umzingelt",
+        "minKinder": 10,
+        "goal": "Ziel: Mit allen Leuten schnell zum Ball verschieben",
+        "coachTip": "Übertrage das Bild ins Spiel: So schnell und so eng wollen wir beim Pressing in Ballnähe sein.",
+        "materials": "2 Bälle · 6 Hütchen",
+        "dims": "2 Felder à ca. 22 × 16 m",
+        "diagram": {
+          "scene": {
+            "w": 34,
+            "l": 14,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 34,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 34,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 3.8,
+                "y": 2.8
+              },
+              {
+                "t": "p",
+                "x": 12,
+                "y": 3.4,
+                "team": "b",
+                "label": "4"
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 10.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 11.6,
+                "y": 11.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 7.6,
+                "y": 7.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 20,
+                "y": 3,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 30,
+                "y": 3.4,
+                "team": "r",
+                "label": "4"
+              },
+              {
+                "t": "p",
+                "x": 22,
+                "y": 11,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 29.4,
+                "y": 11.4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 25,
+                "y": 7,
+                "team": "r"
+              },
+              {
+                "t": "ball",
+                "x": 20.8,
+                "y": 2.8
+              },
+              {
+                "t": "p",
+                "x": 17,
+                "y": 14.8,
+                "team": "t",
+                "label": "T",
+                "step": 2,
+                "say": "Vier!"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  4,
+                  3
+                ],
+                "to": [
+                  5,
+                  9.6
+                ],
+                "step": 1,
+                "at": 0.5
+              },
+              {
+                "t": "pass",
+                "from": [
+                  5.8,
+                  10.2
+                ],
+                "to": [
+                  11.4,
+                  4.6
+                ],
+                "step": 3,
+                "at": 0.3
+              },
+              {
+                "t": "run",
+                "from": [
+                  8.2,
+                  6.8
+                ],
+                "to": [
+                  10.8,
+                  4.2
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  11.8,
+                  10.4
+                ],
+                "to": [
+                  12,
+                  5.2
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  3.6,
+                  4
+                ],
+                "to": [
+                  10.6,
+                  3
+                ],
+                "step": 4,
+                "at": 0.5,
+                "bend": -0.6
+              }
+            ],
+            "caption": "Pass zur Vier, dann alle zum Ball",
+            "lines": [
+              {
+                "x1": 17,
+                "y1": 0,
+                "x2": 17,
+                "y2": 14,
+                "dash": true,
+                "color": "#FFE29A"
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/192741-461-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Zwei Felder nebeneinander, in jedem ein Team mit einem Ball.",
+          "Beide Teams sind gleich groß und von 1 an durchnummeriert."
+        ],
+        "ablauf": [
+          "Beide Teams passen sich frei durch ihr ganzes Feld.",
+          "Die Trainer*in ruft eine Nummer, zum Beispiel „Vier!“.",
+          "Die Ballführer*in passt sofort zur Vier.",
+          "Alle anderen sprinten zur Vier und bilden einen engen Ring."
+        ],
+        "regeln": [
+          "Das Team, das zuerst steht und sich an den Händen hält, bekommt einen Punkt.",
+          "Gespielt wird bis fünf."
+        ],
+        "leichter": "Kleineres Feld, freie Kontakte.",
+        "schwerer": "Höchstens zwei Kontakte. Nach jedem Pass eine Seitenlinie berühren."
+      },
+      {
+        "id": "pass-durch-die-kette",
+        "halle": true,
+        "title": "Pass durch die Kette",
+        "minKinder": 8,
+        "goal": "Ziel: Lücken in einer verschiebenden Abwehr erkennen und bespielen",
+        "coachTip": "Die Kette bleibt eng zusammen und verschiebt gemeinsam. Coache beide Seiten im Wechsel.",
+        "materials": "4 Bälle · 8 Hütchen · 4 Leibchen",
+        "dims": "ca. 30 × 20 m: zwei Endzonen à 10 m, Mittelzone 10 m",
+        "diagram": {
+          "scene": {
+            "w": 30,
+            "l": 15,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 30,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 15,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 30,
+                "y": 15,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 10,
+                "y": 0
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 0
+              },
+              {
+                "t": "cone",
+                "x": 10,
+                "y": 15
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 15
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 5.8,
+                "y": 3
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 12,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 25,
+                "y": 4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 25,
+                "y": 11.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 12.4,
+                "y": 7.2,
+                "team": "b",
+                "label": "W"
+              },
+              {
+                "t": "p",
+                "x": 16,
+                "y": 2.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 16,
+                "y": 5.8,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 16,
+                "y": 10.4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 16,
+                "y": 13.4,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  5.4,
+                  3.8
+                ],
+                "to": [
+                  5.2,
+                  10.6
+                ],
+                "step": 1,
+                "at": 0.5
+              },
+              {
+                "t": "pass",
+                "from": [
+                  5.8,
+                  11.6
+                ],
+                "to": [
+                  24,
+                  10.6
+                ],
+                "step": 2,
+                "at": 0.72,
+                "bend": 1.6
+              },
+              {
+                "t": "pass",
+                "from": [
+                  5.8,
+                  10.8
+                ],
+                "to": [
+                  11.6,
+                  7.8
+                ],
+                "step": 3,
+                "at": 0.45
+              },
+              {
+                "t": "pass",
+                "from": [
+                  12,
+                  8
+                ],
+                "to": [
+                  7,
+                  9
+                ]
+              }
+            ],
+            "caption": "Quer locken, dann durch die Lücke",
+            "zones": [
+              {
+                "x": 0,
+                "y": 0,
+                "w": 10,
+                "h": 15
+              },
+              {
+                "x": 20,
+                "y": 0,
+                "w": 10,
+                "h": 15
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/219818-486-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "In beiden Endzonen stehen je zwei bis vier Angreifer*innen, dazwischen eine Kette aus drei oder vier Leuten in Leibchen.",
+          "Vor der Kette bewegt sich eine Wandspieler*in (<b>W</b>)."
+        ],
+        "ablauf": [
+          "Die Endzone passt sich den Ball quer zu, die Kette verschiebt mit.",
+          "Öffnet sich eine Lücke, geht der Ball durch die Kette in die andere Endzone.",
+          "Kommt keine Lücke, hilft ein Doppelpass mit <b>W</b>."
+        ],
+        "regeln": [
+          "Pass durch die Kette = 1 Punkt für die Angreifer*innen, abgefangener Ball = 1 Punkt für die Kette.",
+          "Nach drei Minuten neue Kette."
+        ],
+        "leichter": "Die Kette darf nur gehen.",
+        "schwerer": "In der Endzone höchstens zwei Kontakte, <b>W</b> spielt direkt."
+      },
+      {
+        "id": "steil-klatsch-tief",
+        "halle": true,
+        "title": "Steil, klatsch, tief",
+        "goal": "Ziel: Mit wenigen Leuten eine Gegenspieler*in durch Laufwege ausspielen",
+        "coachTip": "<b>C</b> startet mit dem Klatschball, nicht vorher. Der Zeitpunkt ist wichtiger als das Tempo.",
+        "materials": "{min(4, max(1, floor(k/4)))*3} Bälle · {min(4, max(1, floor(k/4)))*2} Minitore · {min(4, max(1, floor(k/4)))*4} Hütchen · {min(4, max(1, floor(k/4)))*1} Leibchen",
+        "dims": "{fieldLabel(min(4, max(1, floor(k/4))))} à ca. 24 × 14 m",
+        "diagram": {
+          "scene": {
+            "w": 25,
+            "l": 13,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 25,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 13,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 25,
+                "y": 13,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 25,
+                "y": 3,
+                "dir": "w",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 25,
+                "y": 10,
+                "dir": "w",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "p",
+                "x": 4,
+                "y": 5,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 4.8,
+                "y": 4.8
+              },
+              {
+                "t": "p",
+                "x": 4,
+                "y": 10.4,
+                "team": "b",
+                "label": "C"
+              },
+              {
+                "t": "p",
+                "x": 13,
+                "y": 5.6,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 15,
+                "y": 6.4,
+                "team": "r",
+                "label": "V"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  5,
+                  4.6
+                ],
+                "to": [
+                  12.2,
+                  5.2
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  12.4,
+                  6.2
+                ],
+                "to": [
+                  7.4,
+                  7
+                ],
+                "step": 2
+              },
+              {
+                "t": "run",
+                "from": [
+                  4.8,
+                  10.8
+                ],
+                "to": [
+                  18,
+                  10.8
+                ],
+                "step": 3,
+                "at": 0.4
+              },
+              {
+                "t": "pass",
+                "from": [
+                  7.6,
+                  7.6
+                ],
+                "to": [
+                  17.2,
+                  10
+                ],
+                "step": 4,
+                "at": 0.45
+              },
+              {
+                "t": "pass",
+                "from": [
+                  18.8,
+                  10.6
+                ],
+                "to": [
+                  24.6,
+                  10
+                ]
+              }
+            ],
+            "caption": "C startet mit dem Klatschball"
+          }
+        },
+        "quelle": "Eigene Übung",
+        "added": "2026-12-26",
+        "aufbau": [
+          "Je Feld zwei Minitore auf der einen Grundlinie. <b>A</b> und <b>C</b> starten gegenüber, <b>B</b> steht vorn mit <b>V</b> im Rücken.",
+          "Bei fünf oder sechs Leuten kommt eine zweite <b>V</b> dazu."
+        ],
+        "ablauf": [
+          "<b>A</b> passt steil zu <b>B</b>.",
+          "<b>B</b> kommt entgegen und lässt zu <b>A</b> klatschen.",
+          "<b>C</b> startet hinter den Rücken von <b>V</b>.",
+          "<b>A</b> spielt tief, <b>C</b> schließt ab."
+        ],
+        "regeln": [
+          "Danach ist alles erlaubt: Doppelpass, Dribbling, Drehung von <b>B</b>. Tor = 1 Punkt.",
+          "Gewinnt <b>V</b> den Ball und dribbelt über die Startlinie, sind das 2 Punkte. Nach sechs Angriffen rotieren."
+        ],
+        "leichter": "<b>V</b> greift erst nach dem Klatschball ein.",
+        "schwerer": "Der ganze Angriff hat höchstens fünf Kontakte."
       }
     ],
     "zweikampf": [
@@ -3037,6 +5165,539 @@
         ],
         "leichter": "Angreifer*innen nur mit halbem Tempo.",
         "schwerer": "3 gegen 2."
+      },
+      {
+        "id": "fluchtweg-zustellen",
+        "halle": true,
+        "title": "Fluchtweg zustellen",
+        "minKinder": 5,
+        "goal": "Ziel: Im richtigen Winkel anlaufen und den Gegner nach außen lenken",
+        "coachTip": "Der Bogen beim Anlaufen ist alles: Wer gerade läuft, lässt den Weg zurück offen.",
+        "materials": "{min(4, max(1, floor(k/5)))*2} Bälle · {min(4, max(1, floor(k/5)))*2} Minitore · {min(4, max(1, floor(k/5)))*4} Hütchen · {min(4, max(1, floor(k/5)))*3} Leibchen",
+        "dims": "{fieldLabel(min(4, max(1, floor(k/5))))} à ca. 22 × 16 m",
+        "diagram": {
+          "scene": {
+            "w": 24,
+            "l": 14,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 24,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 24,
+                "y": 14,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 7,
+                "dir": "e",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "p",
+                "x": 1.4,
+                "y": 11,
+                "team": "t",
+                "label": "T"
+              },
+              {
+                "t": "ball",
+                "x": 2.2,
+                "y": 10.6
+              },
+              {
+                "t": "p",
+                "x": 6,
+                "y": 2.6,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 11,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 14,
+                "y": 6,
+                "team": "r",
+                "label": "1"
+              },
+              {
+                "t": "p",
+                "x": 13,
+                "y": 3,
+                "team": "r",
+                "label": "2"
+              },
+              {
+                "t": "p",
+                "x": 13,
+                "y": 10.6,
+                "team": "r",
+                "label": "3"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  2.2,
+                  10
+                ],
+                "to": [
+                  5.6,
+                  3.6
+                ],
+                "step": 1,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  13.4,
+                  6
+                ],
+                "to": [
+                  6.6,
+                  4.6
+                ],
+                "step": 2,
+                "bend": -0.9,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  12.2,
+                  2.6
+                ],
+                "to": [
+                  7.6,
+                  1.8
+                ],
+                "step": 3,
+                "bend": 0.3,
+                "at": 0.4
+              },
+              {
+                "t": "run",
+                "from": [
+                  12.2,
+                  10.8
+                ],
+                "to": [
+                  8.4,
+                  10.4
+                ],
+                "step": 4,
+                "at": 0.5
+              }
+            ],
+            "caption": "Im Bogen anlaufen, doppeln, zustellen",
+            "lines": [
+              {
+                "x1": 24,
+                "y1": 0,
+                "x2": 24,
+                "y2": 14,
+                "dash": true,
+                "color": "#FFE29A",
+                "labelAlign": "end"
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/244904-496-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Ein Feld mit einem Minitor in der Mitte der einen und einer Dribbellinie auf der anderen Seite.",
+          "Zwei Aufbauende gegen drei Pressende. Ab fünf Leuten spielbar, sonst 3 gegen 4."
+        ],
+        "ablauf": [
+          "<b>TW</b> oder die Trainer*in passt nach außen zu <b>A</b>.",
+          "<b>1</b> läuft im Bogen an und verstellt den Weg zurück.",
+          "<b>2</b> kommt von innen dazu und doppelt.",
+          "<b>3</b> stellt den Pass zu <b>B</b> zu, nach Ballgewinn geht es sofort aufs Minitor."
+        ],
+        "regeln": [
+          "Dribbeln die Aufbauenden über die Linie, zählt das zwei Punkte. Tor nach Ballgewinn innerhalb von sechs Sekunden: zwei Punkte, sonst einen.",
+          "Nach vier Bällen Rollen tauschen, dann über die andere Seite."
+        ],
+        "leichter": "<b>3</b> steht schon bei <b>B</b>.",
+        "schwerer": "Rückpass zur Eröffnung ist erlaubt."
+      },
+      {
+        "id": "zurueck-in-den-zweikampf",
+        "halle": true,
+        "title": "Zurück in den Zweikampf",
+        "minKinder": 5,
+        "goal": "Ziel: Nach einem Fehler sofort zurücksprinten und sauber eingreifen",
+        "coachTip": "<b>V1</b> soll nicht grätschen, sondern Zeit gewinnen. Lob jede Sekunde Verzögerung.",
+        "materials": "{ceil(k/3)} Bälle · 1 Tor mit Netz · 4 Hütchen · {ceil(k/3)} Leibchen · 1 Torwarttrikot",
+        "dims": "ca. 26 × 18 m vor dem Tor",
+        "diagram": {
+          "scene": {
+            "w": 26,
+            "l": 14,
+            "items": [
+              {
+                "t": "goal",
+                "x": 26,
+                "y": 7,
+                "dir": "w",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "p",
+                "x": 25,
+                "y": 7,
+                "team": "y",
+                "label": "TW",
+                "arms": true
+              },
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 12
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 7,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 3.8,
+                "y": 6.8
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 4.4,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 17,
+                "y": 6.6,
+                "team": "r",
+                "label": "V1"
+              },
+              {
+                "t": "p",
+                "x": 1,
+                "y": 11.4,
+                "team": "r",
+                "label": "V2"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  4,
+                  6.6
+                ],
+                "to": [
+                  10.2,
+                  4.8
+                ],
+                "step": 1
+              },
+              {
+                "t": "run",
+                "from": [
+                  3.8,
+                  7.6
+                ],
+                "to": [
+                  13.6,
+                  9.4
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  1.8,
+                  11.4
+                ],
+                "to": [
+                  15,
+                  8.6
+                ],
+                "step": 2,
+                "bend": 1.2,
+                "at": 0.4
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  11.8,
+                  4.2
+                ],
+                "to": [
+                  16,
+                  3.8
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  17.6,
+                  6
+                ],
+                "to": [
+                  19.2,
+                  4.8
+                ],
+                "step": 3,
+                "at": 0.8
+              }
+            ],
+            "noField": true,
+            "caption": "V1 verzögert, V2 sprintet zurück"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/54702-357-d-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Ein Tor mit Torhüter*in. 22 m davor startet <b>A</b> mit Ball, <b>B</b> wartet 8 m weiter vorne.",
+          "<b>V1</b> steht zwischen <b>B</b> und dem Tor, <b>V2</b> am Eckhütchen hinter <b>A</b>."
+        ],
+        "ablauf": [
+          "<b>A</b> passt zu <b>B</b> und rückt nach: Es steht 2 gegen 1 gegen <b>V1</b>.",
+          "Mit der Ballkontrolle von <b>B</b> startet <b>V2</b> und jagt von hinten zurück.",
+          "<b>V1</b> verzögert, bis <b>V2</b> da ist, dann greifen beide zu."
+        ],
+        "regeln": [
+          "Der Angriff muss in acht Sekunden abgeschlossen sein.",
+          "Tor = 1 Punkt, Ballgewinn = 1 Punkt. Nach jedem Angriff rücken alle eine Rolle weiter."
+        ],
+        "leichter": "<b>V2</b> startet näher am Tor.",
+        "schwerer": "<b>V2</b> darf schon beim Pass starten."
+      },
+      {
+        "id": "zwei-gegen-zwei-aussenstationen",
+        "halle": true,
+        "title": "Zwei gegen zwei mit Außenstationen",
+        "minKinder": 8,
+        "goal": "Ziel: Im engen Raum jeden Zweikampf annehmen und sofort weiterspielen",
+        "coachTip": "Nach dem Pass gibt es keine Pause: Wer jetzt hinterherschaut, verliert die nächste Gegenspieler*in.",
+        "materials": "{min(4, max(1, floor(k/8)))*2} Bälle · {min(4, max(1, floor(k/8)))*4} Hütchen · {min(4, max(1, floor(k/8)))*4} Leibchen",
+        "dims": "{fieldLabel(min(4, max(1, floor(k/8))))} à ca. 20 × 20 m",
+        "diagram": {
+          "scene": {
+            "w": 20,
+            "l": 16,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 16,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 16,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": -0.4,
+                "y": 8,
+                "team": "b",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 20.4,
+                "y": 8,
+                "team": "b",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 10,
+                "y": -0.6,
+                "team": "r",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 10,
+                "y": 16.4,
+                "team": "r",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 7.6,
+                "y": 5.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 8.4,
+                "y": 5.2
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 11.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 6.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 11.6,
+                "y": 12,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  8.6,
+                  5.2
+                ],
+                "to": [
+                  10.4,
+                  3.6
+                ],
+                "step": 1,
+                "bend": 0.4,
+                "at": 0.25
+              },
+              {
+                "t": "pass",
+                "from": [
+                  10.8,
+                  3.6
+                ],
+                "to": [
+                  19.6,
+                  7.4
+                ],
+                "step": 2,
+                "at": 0.4
+              },
+              {
+                "t": "run",
+                "from": [
+                  11.4,
+                  3.4
+                ],
+                "to": [
+                  18.4,
+                  4.8
+                ]
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  19.4,
+                  9
+                ],
+                "to": [
+                  14.6,
+                  9.6
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  14.2,
+                  9.8
+                ],
+                "to": [
+                  0.6,
+                  8.6
+                ],
+                "step": 3,
+                "at": 0.78
+              }
+            ],
+            "caption": "Blau: links ↔ rechts · Rot: vorne ↔ hinten"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/217810-483-a-te.pdf",
+          "https://www.sbfv.de/fileadmin/user_upload/Nav_Fussball/Kinder/Trainingsformen/E-Jugend/E-Jugend_Phase_3_Spielform_1_Kleine_Spielformen.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Je Feld zwei Viererteams: zwei Leute im Feld, zwei an gegenüberliegenden Seiten (<b>S</b>).",
+          "Blau hat die Stationen links und rechts, Rot vorne und hinten."
+        ],
+        "ablauf": [
+          "Zwei gegen zwei im Feld, das Team am Ball sucht eine eigene Station.",
+          "Wer <b>S</b> anspielt, tauscht mit <b>S</b> den Platz.",
+          "Danach muss die gegenüberliegende Station angespielt werden."
+        ],
+        "regeln": [
+          "Jeder Pass zu einer Station ist ein Punkt.",
+          "Vier Runden à zwei Minuten, dazwischen eine Minute lockeres Passen."
+        ],
+        "leichter": "Die Stationen spielen mit und dürfen einen Schritt ins Feld kommen.",
+        "schwerer": "Stationen nur mit einem Kontakt."
       }
     ],
     "spielaufbau": [
@@ -3976,6 +6637,633 @@
         ],
         "leichter": "Die Gegenspieler*innen decken erst ab dem Einkick aktiv.",
         "schwerer": "Nur drei Sekunden Zeit und <b>E</b> darf nicht zurückgespielt werden."
+      },
+      {
+        "id": "tor-auf-tor-zu",
+        "title": "Tor auf, Tor zu",
+        "minKinder": 12,
+        "goal": "Ziel: Mit Überzahl geduldig aufbauen, bis eine Lücke zum Andribbeln entsteht",
+        "coachTip": "Sprecht die Außenverteidigung an: Wer breit steht, zieht die Tore in der Mitte auf.",
+        "materials": "5 Bälle · 2 Tore mit Netz · 6 Hütchen · {ceil(k/2)} Leibchen · 2 Torwarttrikots",
+        "dims": "ca. 55 × 40 m",
+        "diagram": {
+          "scene": {
+            "w": 44,
+            "l": 22,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 44,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 22,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 44,
+                "y": 22,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 11,
+                "dir": "e",
+                "w": 7.3,
+                "h": 2.44,
+                "d": 1.6
+              },
+              {
+                "t": "goal",
+                "x": 44,
+                "y": 11,
+                "dir": "w",
+                "w": 7.3,
+                "h": 2.44,
+                "d": 1.6
+              },
+              {
+                "t": "p",
+                "x": 1.4,
+                "y": 11,
+                "team": "y",
+                "label": "TW"
+              },
+              {
+                "t": "ball",
+                "x": 2.4,
+                "y": 10.7
+              },
+              {
+                "t": "p",
+                "x": 42.6,
+                "y": 11,
+                "team": "y",
+                "label": "TW"
+              },
+              {
+                "t": "cone",
+                "x": 22,
+                "y": 2
+              },
+              {
+                "t": "cone",
+                "x": 22,
+                "y": 6
+              },
+              {
+                "t": "cone",
+                "x": 22,
+                "y": 9
+              },
+              {
+                "t": "cone",
+                "x": 22,
+                "y": 13
+              },
+              {
+                "t": "cone",
+                "x": 22,
+                "y": 16
+              },
+              {
+                "t": "cone",
+                "x": 22,
+                "y": 20
+              },
+              {
+                "t": "p",
+                "x": 9,
+                "y": 4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 9,
+                "y": 17.6,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 15,
+                "y": 10.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 18,
+                "y": 3.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 27,
+                "y": 9,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 18.6,
+                "y": 6.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 19.6,
+                "y": 11.4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 24,
+                "y": 4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 28,
+                "y": 15,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 32,
+                "y": 10,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  2.8,
+                  10.4
+                ],
+                "to": [
+                  8.4,
+                  5
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  9,
+                  5
+                ],
+                "to": [
+                  9,
+                  16
+                ],
+                "step": 2,
+                "at": 0.55
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  10,
+                  17.8
+                ],
+                "to": [
+                  25,
+                  18.2
+                ],
+                "step": 3,
+                "at": 0.5
+              }
+            ],
+            "caption": "Erst durch ein Hütchentor dribbeln"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/161799-435-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Zwei Tore mit Torhüter*in. Auf der Mittellinie stehen drei breite Hütchentore: links, Mitte, rechts.",
+          "Zwei gleich große Teams, mindestens 5 gegen 5 plus Torhüter*innen."
+        ],
+        "ablauf": [
+          "Die Torhüter*in eröffnet, das Team baut in der eigenen Hälfte auf.",
+          "Es verlagert, bis eines der drei Tore frei ist.",
+          "Eine Person dribbelt durch das freie Tor, dann ist das Spiel aufs große Tor frei."
+        ],
+        "regeln": [
+          "Ohne Dribbling durch ein Hütchentor zählt kein Treffer.",
+          "Nach Ballverlust gilt dasselbe für das andere Team. Zwei Halbzeiten à acht Minuten."
+        ],
+        "leichter": "Durch die Tore darf auch gepasst werden.",
+        "schwerer": "Nach höchstens sieben Pässen muss ein Tor durchquert sein."
+      },
+      {
+        "id": "fuenf-gegen-drei-ueberspielen",
+        "halle": true,
+        "title": "Fünf gegen drei nach vorne",
+        "minKinder": 10,
+        "goal": "Ziel: Überzahl hinten nutzen und die Anspielstation vorne finden",
+        "coachTip": "<b>S</b> kommt dem Ball diagonal entgegen, nicht gerade. So bleibt der Blick nach vorne offen.",
+        "materials": "4 Bälle · 2 Tore mit Netz · 6 Hütchen · {ceil(k/2)} Leibchen · 2 Torwarttrikots",
+        "dims": "ca. 40 × 25 m mit Mittellinie, in der Halle das ganze Feld",
+        "diagram": {
+          "scene": {
+            "w": 38,
+            "l": 18,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 38,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 18,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 38,
+                "y": 18,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 9,
+                "dir": "e",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "goal",
+                "x": 38,
+                "y": 9,
+                "dir": "w",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "p",
+                "x": 1.2,
+                "y": 9,
+                "team": "y",
+                "label": "TW"
+              },
+              {
+                "t": "ball",
+                "x": 2,
+                "y": 8.7
+              },
+              {
+                "t": "p",
+                "x": 36.8,
+                "y": 9,
+                "team": "y",
+                "label": "TW"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 3,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 14.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 13,
+                "y": 8.6,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 11,
+                "y": 5.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 12.6,
+                "y": 12.4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 24,
+                "y": 5.6,
+                "team": "b",
+                "label": "S"
+              },
+              {
+                "t": "p",
+                "x": 26,
+                "y": 13,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 27.4,
+                "y": 6.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 28.4,
+                "y": 11,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 31.6,
+                "y": 8.6,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  2.4,
+                  8.4
+                ],
+                "to": [
+                  6.4,
+                  3.8
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  7.8,
+                  3.4
+                ],
+                "to": [
+                  12.4,
+                  7.8
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  13.8,
+                  8.2
+                ],
+                "to": [
+                  23.2,
+                  6
+                ],
+                "step": 2,
+                "at": 0.55
+              },
+              {
+                "t": "run",
+                "from": [
+                  13.6,
+                  9.4
+                ],
+                "to": [
+                  25,
+                  9.4
+                ],
+                "step": 3,
+                "at": 0.7
+              }
+            ],
+            "caption": "Überzahl links, dann S rechts finden",
+            "lines": [
+              {
+                "x1": 19,
+                "y1": 0,
+                "x2": 19,
+                "y2": 18,
+                "dash": true,
+                "color": "#FFE29A"
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/161799-435-a-te.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/183895-451-b-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Das Feld ist in zwei Hälften geteilt, in beiden steht ein Tor mit Torhüter*in (<b>TW</b>).",
+          "Links bauen drei bis fünf aus Blau gegen zwei bis drei aus Rot auf. Rechts warten zwei aus Blau gegen drei aus Rot."
+        ],
+        "ablauf": [
+          "<b>TW</b> eröffnet, Blau spielt sich in der eigenen Hälfte frei.",
+          "Der Pass über die Mittellinie findet <b>S</b>.",
+          "Passgeber*in und eine zweite Person rücken nach, es geht mit Gleichzahl aufs Tor."
+        ],
+        "regeln": [
+          "Rot darf nach Ballgewinn sofort auf das andere Tor kontern.",
+          "Jeder Angriff beginnt wieder bei <b>TW</b>. Nach sechs Angriffen Rollen tauschen."
+        ],
+        "leichter": "<b>S</b> wird erst nach dem ersten Kontakt angegriffen.",
+        "schwerer": "Höchstens fünf Pässe bis über die Mittellinie."
+      },
+      {
+        "id": "zwei-linien-ueberspielen",
+        "halle": true,
+        "title": "Zwei Linien überspielen",
+        "goal": "Ziel: Zu zweit nacheinander zwei Gegenspieler*innen ausspielen",
+        "coachTip": "<b>B</b> bietet sich schräg vor dem Ball an, nicht auf gleicher Höhe. Dann überspielt ein Pass die ganze Linie.",
+        "materials": "{min(4, max(1, floor(k/4)))*2} Bälle · {min(4, max(1, floor(k/4)))} {min(4, max(1, floor(k/4))) === 1 ? 'Minitor' : 'Minitore'} · {min(4, max(1, floor(k/4)))*6} Hütchen · {min(4, max(1, floor(k/4)))*2} Leibchen",
+        "dims": "{fieldLabel(min(4, max(1, floor(k/4))))} à ca. 24 × 12 m",
+        "diagram": {
+          "scene": {
+            "w": 25,
+            "l": 12,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 25,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 12,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 25,
+                "y": 12,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 25,
+                "y": 6,
+                "dir": "w",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "p",
+                "x": 2,
+                "y": 4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 2.8,
+                "y": 3.8
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 9,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 9,
+                "y": 5,
+                "team": "r",
+                "label": "V1"
+              },
+              {
+                "t": "p",
+                "x": 18.4,
+                "y": 5.6,
+                "team": "r",
+                "label": "V2"
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  3,
+                  3.6
+                ],
+                "to": [
+                  6.8,
+                  4
+                ],
+                "step": 1
+              },
+              {
+                "t": "run",
+                "from": [
+                  3.8,
+                  9.2
+                ],
+                "to": [
+                  13.6,
+                  9.6
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  7.2,
+                  4.8
+                ],
+                "to": [
+                  14,
+                  8.8
+                ],
+                "step": 2,
+                "at": 0.65
+              },
+              {
+                "t": "run",
+                "from": [
+                  7.4,
+                  3.2
+                ],
+                "to": [
+                  17,
+                  2
+                ],
+                "step": 3,
+                "bend": -0.4,
+                "at": 0.6
+              },
+              {
+                "t": "pass",
+                "from": [
+                  15,
+                  9.2
+                ],
+                "to": [
+                  24.6,
+                  6.6
+                ],
+                "at": 0.6
+              }
+            ],
+            "caption": "Binden, Pass, sofort weiter",
+            "lines": [
+              {
+                "x1": 13,
+                "y1": 0,
+                "x2": 13,
+                "y2": 12,
+                "dash": true,
+                "color": "#FFE29A"
+              }
+            ]
+          }
+        },
+        "quelle": "Eigene Übung",
+        "added": "2026-12-26",
+        "aufbau": [
+          "Das Feld hat zwei Zonen. In jeder steht eine Person in Rot (<b>V1</b>, <b>V2</b>), am Ende ein Minitor.",
+          "<b>A</b> und <b>B</b> starten mit Ball. Bei fünf oder sechs Leuten greifen drei an oder ein Paar wartet."
+        ],
+        "ablauf": [
+          "<b>A</b> dribbelt auf <b>V1</b> zu.",
+          "Rückt <b>V1</b> heraus, geht der Pass zu <b>B</b> über die Linie.",
+          "<b>A</b> rückt nach, das Paar spielt gleich weiter gegen <b>V2</b> und schließt ab."
+        ],
+        "regeln": [
+          "<b>V1</b> darf nur in der ersten Zone verteidigen. Jede überspielte Zone ist ein Punkt, das Tor zählt zwei.",
+          "Erobert Rot den Ball und dribbelt über die Startlinie, gibt es zwei Punkte für Rot. Nach fünf Angriffen tauschen."
+        ],
+        "leichter": "Beide in Rot dürfen nur seitlich laufen.",
+        "schwerer": "<b>V1</b> darf nachsetzen, sobald der Ball in der zweiten Zone ist."
       }
     ],
     "koordination": [
@@ -4343,6 +7631,563 @@
         ],
         "leichter": "Aus dem Stand starten.",
         "schwerer": "Ball näher an der/dem Schwächeren."
+      },
+      {
+        "id": "passen-reagieren-sprinten",
+        "halle": true,
+        "title": "Passen, reagieren, sprinten",
+        "minKinder": 5,
+        "goal": "Ziel: Aus der Passfolge heraus blitzschnell antreten",
+        "coachTip": "<b>C</b> steht beim letzten Pass schon halb zur Ziellinie gedreht. Das spart zwei Schritte.",
+        "materials": "{max(2, floor(k/5))} Bälle · {max(2, floor(k/5))*5} Hütchen",
+        "dims": "{fieldLabel(max(2, floor(k/5)))} à ca. 14 × 8 m, 10 m Sprintstrecke",
+        "diagram": {
+          "scene": {
+            "w": 24,
+            "l": 10,
+            "items": [
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "t": "cone",
+                "x": 10,
+                "y": 1
+              },
+              {
+                "t": "cone",
+                "x": 5.5,
+                "y": 5
+              },
+              {
+                "t": "cone",
+                "x": 1,
+                "y": 9
+              },
+              {
+                "t": "cone",
+                "x": 10,
+                "y": 9
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 1.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 1.7,
+                "y": 1.2
+              },
+              {
+                "t": "p",
+                "x": 10.2,
+                "y": 1.4,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 5.5,
+                "y": 5.4,
+                "team": "b",
+                "label": "C"
+              },
+              {
+                "t": "p",
+                "x": 0.8,
+                "y": 9.4,
+                "team": "b",
+                "label": "D"
+              },
+              {
+                "t": "p",
+                "x": 10.2,
+                "y": 9.4,
+                "team": "b",
+                "label": "E"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  2,
+                  1.2
+                ],
+                "to": [
+                  9.4,
+                  1.2
+                ],
+                "step": 1,
+                "at": 0.4
+              },
+              {
+                "t": "pass",
+                "from": [
+                  9.6,
+                  2
+                ],
+                "to": [
+                  6.4,
+                  4.6
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  4.8,
+                  5.8
+                ],
+                "to": [
+                  1.6,
+                  8.6
+                ],
+                "step": 2
+              },
+              {
+                "t": "pass",
+                "from": [
+                  1.8,
+                  9.2
+                ],
+                "to": [
+                  9.2,
+                  9.2
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  9.6,
+                  8.6
+                ],
+                "to": [
+                  6.6,
+                  6
+                ],
+                "step": 3,
+                "at": 0.45
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  7,
+                  5.2
+                ],
+                "to": [
+                  20.6,
+                  5
+                ],
+                "step": 4,
+                "at": 0.55
+              }
+            ],
+            "noField": true,
+            "caption": "Passfolge über C, dann Sprint zur Linie",
+            "lines": [
+              {
+                "x1": 21,
+                "y1": 0,
+                "x2": 21,
+                "y2": 10,
+                "dash": true,
+                "color": "#FFE29A",
+                "labelAlign": "end"
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://dfb.de/fileadmin/_dfbdam/100588-386-b-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Je Team fünf Positionen: ein Mittelpunkt (<b>C</b>) und vier Ecken. 10 m daneben liegt eine Ziellinie.",
+          "Mindestens ein Team, besser zwei im direkten Vergleich."
+        ],
+        "ablauf": [
+          "Auf Zuruf passt <b>A</b> zu <b>B</b> und <b>B</b> zu <b>C</b>.",
+          "<b>C</b> lässt auf <b>D</b> klatschen, <b>D</b> passt zu <b>E</b>.",
+          "<b>E</b> spielt wieder zu <b>C</b>.",
+          "<b>C</b> dribbelt mit vollem Tempo über die Ziellinie."
+        ],
+        "regeln": [
+          "Das schnellste <b>C</b> holt den Punkt für das Team. Danach rücken alle eine Position weiter.",
+          "Nach fünf Runden die Reihenfolge ändern."
+        ],
+        "leichter": "Freie Kontakte.",
+        "schwerer": "Nur Direktspiel oder nur schwächerer Fuß."
+      },
+      {
+        "id": "sprintduell-mit-abschluss",
+        "halle": true,
+        "title": "Sprintduell mit Abschluss",
+        "goal": "Ziel: Aus verschiedenen Startstellungen beschleunigen und das Duell annehmen",
+        "coachTip": "Bremsen will gelernt sein: Schwerpunkt tief, Knie über den Füßen. Vor dem Training gut aufwärmen.",
+        "materials": "{ceil(k/2)} Bälle · 6 Hütchen · 2 Minitore",
+        "dims": "ca. 22 × 14 m",
+        "diagram": {
+          "scene": {
+            "w": 22,
+            "l": 11,
+            "items": [
+              {
+                "t": "p",
+                "x": 1,
+                "y": 2.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": -0.6,
+                "y": 2.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 1,
+                "y": 8.4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": -0.6,
+                "y": 8.4,
+                "team": "r"
+              },
+              {
+                "t": "cone",
+                "x": 6,
+                "y": 2
+              },
+              {
+                "t": "cone",
+                "x": 11,
+                "y": 2
+              },
+              {
+                "t": "cone",
+                "x": 6,
+                "y": 9
+              },
+              {
+                "t": "cone",
+                "x": 11,
+                "y": 9
+              },
+              {
+                "t": "goal",
+                "x": 22,
+                "y": 3,
+                "dir": "w",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 22,
+                "y": 8,
+                "dir": "w",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 5.6,
+                "team": "t",
+                "label": "T"
+              },
+              {
+                "t": "ball",
+                "x": 3.8,
+                "y": 5.4
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  1.8,
+                  2.6
+                ],
+                "to": [
+                  10.4,
+                  2.8
+                ],
+                "step": 1,
+                "at": 0.3
+              },
+              {
+                "t": "run",
+                "from": [
+                  10.4,
+                  1.4
+                ],
+                "to": [
+                  6.6,
+                  1.2
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  1.8,
+                  8.4
+                ],
+                "to": [
+                  10.4,
+                  8.2
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  4,
+                  5.4
+                ],
+                "to": [
+                  15,
+                  5.4
+                ],
+                "step": 2,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  11.4,
+                  2.8
+                ],
+                "to": [
+                  14.8,
+                  4.8
+                ]
+              },
+              {
+                "t": "run",
+                "from": [
+                  11.4,
+                  8.2
+                ],
+                "to": [
+                  15.2,
+                  6.2
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  15.6,
+                  5
+                ],
+                "to": [
+                  21.4,
+                  3.4
+                ],
+                "step": 3
+              }
+            ],
+            "noField": true,
+            "caption": "Vor, zurück, vor, dann Duell"
+          }
+        },
+        "sources": [
+          "https://www.fsa-online.de/upload/qualifizierung/Mit_Bolzplatzprinzipien_das_Training_optimieren.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Zwei Teams starten nebeneinander. Jede Person hat zwei Hütchen vor sich: eines nach 5 m, eines nach 10 m.",
+          "Gegenüber stehen zwei Minitore. Die Trainer*in steht mit Bällen in der Mitte."
+        ],
+        "ablauf": [
+          "Auf Pfiff sprinten beide zum zweiten Hütchen, zurück zum ersten und wieder nach vorn.",
+          "Die Trainer*in spielt dann einen Ball in den Raum vor den Toren.",
+          "Wer zuerst am Ball ist, schließt auf ein Minitor ab, die andere Person verteidigt."
+        ],
+        "regeln": [
+          "Vier bis sechs Läufe pro Person, dazwischen mindestens eine Minute gehen.",
+          "Startstellung wechseln: Sitz, Bauchlage, Rücken zur Laufrichtung."
+        ],
+        "leichter": "Nur bis zum ersten Hütchen und zurück.",
+        "schwerer": "Am zweiten Hütchen einen beidbeinigen Sprung mit sauberer Landung einbauen."
+      },
+      {
+        "id": "paare-sind-sicher",
+        "halle": true,
+        "title": "Paare sind sicher",
+        "minKinder": 8,
+        "goal": "Ziel: Reagieren, abstoppen und Verbündete finden",
+        "coachTip": "Ein guter Start für einen kalten Abend: erst traben, ab der zweiten Runde volles Tempo.",
+        "materials": "4 gelbe Pilonen zur Feldmarkierung · 2 Leibchen",
+        "dims": "{fieldDims(14, 0.4, k)}",
+        "diagram": {
+          "scene": {
+            "w": 18,
+            "l": 12,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 18,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 12,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 18,
+                "y": 12,
+                "color": "#F2B134"
+              },
+              {
+                "t": "p",
+                "x": 5,
+                "y": 5,
+                "team": "r",
+                "label": "F"
+              },
+              {
+                "t": "p",
+                "x": 14,
+                "y": 8.4,
+                "team": "r",
+                "label": "F"
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 4.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 11.6,
+                "y": 3,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 3,
+                "y": 9.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 9,
+                "y": 9.8,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 9.9,
+                "y": 9.8,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 15.4,
+                "y": 2.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 2.4,
+                "y": 1.8,
+                "team": "b"
+              }
+            ],
+            "moves": [
+              {
+                "t": "run",
+                "from": [
+                  5.8,
+                  4.9
+                ],
+                "to": [
+                  7.2,
+                  4.6
+                ],
+                "step": 1
+              },
+              {
+                "t": "run",
+                "from": [
+                  8.8,
+                  4.2
+                ],
+                "to": [
+                  10.8,
+                  3.2
+                ],
+                "step": 2
+              },
+              {
+                "t": "run",
+                "from": [
+                  8.2,
+                  10
+                ],
+                "to": [
+                  5.4,
+                  10.8
+                ],
+                "step": 3,
+                "at": 0.9
+              },
+              {
+                "t": "run",
+                "from": [
+                  10.8,
+                  10
+                ],
+                "to": [
+                  12.4,
+                  11.2
+                ]
+              }
+            ],
+            "caption": "Zu zweit sicher, höchstens drei Sekunden"
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/244904-496-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Alle laufen im Feld. Zwei Fänger*innen (<b>F</b>) tragen ein Leibchen in der Hand.",
+          "Mit mehr als 16 Leuten eine dritte Fänger*in dazunehmen."
+        ],
+        "ablauf": [
+          "<b>F</b> jagt eine Person, die allein ist.",
+          "Diese Person sucht sich Hilfe: Zu zweit an den Händen gefasst ist man sicher.",
+          "Nach drei Sekunden muss sich das Paar lösen und jede läuft allein weiter."
+        ],
+        "regeln": [
+          "Wer abgeschlagen wird, übernimmt das Leibchen.",
+          "Zweimal 90 Sekunden. Dasselbe Paar darf nicht zweimal hintereinander zusammengehen."
+        ],
+        "leichter": "Nur eine Fänger*in.",
+        "schwerer": "Alle dribbeln einen Ball. Sicher ist, wer mit jemandem den Ball getauscht hat."
       }
     ],
     "torwart": [
@@ -4941,6 +8786,302 @@
         ],
         "leichter": "<b>S</b> kündigt die Ecke an und <b>Z</b> steht schon im Hütchentor.",
         "schwerer": "Eine zweite Schütz*in läuft mit und darf einen Abpraller nachschießen."
+      },
+      {
+        "id": "torwart-wechselspiel",
+        "halle": true,
+        "title": "Torwart-Wechselspiel",
+        "goal": "Ziel: Fangen, abspielen und verschieben im ständigen Wechsel",
+        "coachTip": "Nach dem eigenen Schuss zwei Schritte zurück und Grundstellung. Daran erkennt man gute Torhüter*innen.",
+        "materials": "4 Bälle · 2 Tore mit Netz",
+        "dims": "2 Tore, ca. 14 m Abstand",
+        "diagram": {
+          "scene": {
+            "w": 16,
+            "l": 10,
+            "items": [
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 5,
+                "dir": "e",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "goal",
+                "x": 16,
+                "y": 5,
+                "dir": "w",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "p",
+                "x": 1.6,
+                "y": 5,
+                "team": "y",
+                "label": "TW1",
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 14.4,
+                "y": 5,
+                "team": "y",
+                "label": "TW2",
+                "arms": true
+              },
+              {
+                "t": "ball",
+                "x": 2.6,
+                "y": 4.8
+              },
+              {
+                "t": "p",
+                "x": 0.4,
+                "y": 9.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 1.2,
+                "y": 9.2
+              },
+              {
+                "t": "p",
+                "x": 15.6,
+                "y": 9.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 14.8,
+                "y": 9.2
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  2.8,
+                  4.4
+                ],
+                "to": [
+                  14,
+                  3.4
+                ],
+                "step": 1,
+                "at": 0.4
+              },
+              {
+                "t": "run",
+                "from": [
+                  14.2,
+                  4
+                ],
+                "to": [
+                  13.4,
+                  3
+                ],
+                "step": 2,
+                "at": 0.9
+              },
+              {
+                "t": "pass",
+                "from": [
+                  13.4,
+                  6.4
+                ],
+                "to": [
+                  1.4,
+                  6.8
+                ],
+                "step": 3,
+                "at": 0.4
+              }
+            ],
+            "noField": true,
+            "caption": "Schießen, halten, sofort zurückschießen"
+          }
+        },
+        "sources": [
+          "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/04/Torhuetertraining_D.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Zwei Tore stehen sich gegenüber. In jedem steht eine Torhüter*in (<b>TW1</b>, <b>TW2</b>).",
+          "Neben jedem Tor wartet eine Person mit Ersatzbällen. Bei nur einer Torhüter*in helfen Feldspieler*innen mit."
+        ],
+        "ablauf": [
+          "<b>TW1</b> schießt oder wirft auf das andere Tor.",
+          "<b>TW2</b> wehrt ab oder fängt.",
+          "<b>TW2</b> schießt sofort zurück, <b>TW1</b> muss schon wieder richtig stehen."
+        ],
+        "regeln": [
+          "Eine Minute Duell, dann kommt die nächste Person ins Tor. Gewinnen heißt: weniger Gegentore.",
+          "Jede Runde eine Vorgabe: flach, Aufsetzer, Volley, Abwurf."
+        ],
+        "leichter": "Nur werfen, Abstand vergrößern.",
+        "schwerer": "Vor dem Fangen eine Zusatzaufgabe, etwa den Pfosten berühren."
+      },
+      {
+        "id": "abwurf-nach-ueberblick",
+        "halle": true,
+        "title": "Abwurf nach Überblick",
+        "minKinder": 5,
+        "goal": "Ziel: Den Ball fangen und den besten Abwurf wählen",
+        "coachTip": "Fangen, zwei Schritte nach vorn, Kopf hoch, dann werfen. Die Reihenfolge hilft gegen Hektik.",
+        "materials": "6 Bälle · 1 Tor mit Netz · 6 Hütchen",
+        "dims": "ca. 28 × 20 m vor dem Tor",
+        "diagram": {
+          "scene": {
+            "w": 28,
+            "l": 16,
+            "items": [
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 8,
+                "dir": "e",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "p",
+                "x": 1.6,
+                "y": 8,
+                "team": "y",
+                "label": "TW",
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 14,
+                "y": 8,
+                "team": "b",
+                "label": "Z"
+              },
+              {
+                "t": "ball",
+                "x": 13.2,
+                "y": 7.8,
+                "z": 1
+              },
+              {
+                "t": "cone",
+                "x": 10,
+                "y": 0.8
+              },
+              {
+                "t": "cone",
+                "x": 12.6,
+                "y": 0.8
+              },
+              {
+                "t": "cone",
+                "x": 10,
+                "y": 15.2
+              },
+              {
+                "t": "cone",
+                "x": 12.6,
+                "y": 15.2
+              },
+              {
+                "t": "cone",
+                "x": 26,
+                "y": 6.6
+              },
+              {
+                "t": "cone",
+                "x": 26,
+                "y": 9.4
+              },
+              {
+                "t": "p",
+                "x": 11.3,
+                "y": 14.6,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 11.3,
+                "y": 1.8,
+                "team": "b",
+                "label": "B"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  13,
+                  7.6
+                ],
+                "to": [
+                  2.4,
+                  7.8
+                ],
+                "step": 1,
+                "arc": 2,
+                "at": 0.35
+              },
+              {
+                "t": "run",
+                "from": [
+                  12.4,
+                  2.4
+                ],
+                "to": [
+                  25.2,
+                  7.4
+                ],
+                "step": 2,
+                "bend": -1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  2,
+                  9
+                ],
+                "to": [
+                  10.4,
+                  14
+                ],
+                "step": 3,
+                "arc": 1
+              }
+            ],
+            "noField": true,
+            "caption": "Fangen, schauen, besetztes Tor anwerfen"
+          }
+        },
+        "sources": [
+          "https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2018/04/Torhuetertraining_D.pdf",
+          "https://www.dfb.de/fileadmin/_dfbdam/192753-461-c-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Eine Torhüter*in (<b>TW</b>) im Tor, eine Zuspieler*in (<b>Z</b>) 14 m davor.",
+          "Drei Hütchentore stehen links, rechts und lang in der Mitte. In zweien steht eine Mitspieler*in, eines bleibt leer."
+        ],
+        "ablauf": [
+          "<b>Z</b> flankt oder wirft den Ball auf <b>TW</b>.",
+          "Während der Ball fliegt, wechselt eine Person das Hütchentor.",
+          "<b>TW</b> fängt, schaut hoch und wirft oder rollt in ein besetztes Tor."
+        ],
+        "regeln": [
+          "Ankommen zählt: links oder rechts ein Punkt, lang zwei Punkte.",
+          "Nach sechs Bällen wechseln. Alle übernehmen einmal jede Rolle."
+        ],
+        "leichter": "Niemand wechselt das Tor.",
+        "schwerer": "Eine Störende läuft auf einen der Passwege."
       }
     ],
     "kopfball": [
@@ -5602,6 +9743,171 @@
         ],
         "leichter": "Mit einem leichteren Ball spielen und ohne Torhüter*in.",
         "schwerer": "Ein Tor zählt nur, wenn vorher drei verschiedene Spieler*innen den Ball geworfen haben."
+      },
+      {
+        "id": "zweiter-pfosten",
+        "title": "Zweiter Pfosten",
+        "minKinder": 7,
+        "goal": "Ziel: Flanken mit Kopfballablage verwerten und die Laufwege abstimmen",
+        "coachTip": "<b>C</b> wartet bis zum Kopfball und startet dann. Wer früher läuft, steht unter dem Ball.",
+        "materials": "8 Bälle · 1 Tor mit Netz · 4 Hütchen · 2 Leibchen · 1 Torwarttrikot",
+        "dims": "ca. 25 × 40 m vor dem Tor",
+        "diagram": {
+          "scene": {
+            "w": 26,
+            "l": 20,
+            "items": [
+              {
+                "t": "goal",
+                "x": 26,
+                "y": 10,
+                "dir": "w",
+                "w": 7.3,
+                "h": 2.44,
+                "d": 1.6
+              },
+              {
+                "t": "p",
+                "x": 25,
+                "y": 10,
+                "team": "y",
+                "label": "TW",
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 18,
+                "y": 0.4,
+                "team": "b",
+                "label": "Z"
+              },
+              {
+                "t": "ball",
+                "x": 18.8,
+                "y": 0.8
+              },
+              {
+                "t": "p",
+                "x": 20,
+                "y": 5.6,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "p",
+                "x": 20,
+                "y": 16.6,
+                "team": "b",
+                "label": "B"
+              },
+              {
+                "t": "p",
+                "x": 12,
+                "y": 10.4,
+                "team": "b",
+                "label": "C"
+              },
+              {
+                "t": "p",
+                "x": 21.4,
+                "y": 8,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 21.6,
+                "y": 12,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  19,
+                  1.2
+                ],
+                "to": [
+                  22.6,
+                  15.4
+                ],
+                "step": 1,
+                "arc": 3.4,
+                "at": 0.15
+              },
+              {
+                "t": "run",
+                "from": [
+                  20.6,
+                  16.4
+                ],
+                "to": [
+                  22,
+                  15.8
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  21.8,
+                  15.2
+                ],
+                "to": [
+                  15,
+                  11.4
+                ],
+                "step": 2,
+                "arc": 1,
+                "at": 0.65
+              },
+              {
+                "t": "run",
+                "from": [
+                  12.8,
+                  10.2
+                ],
+                "to": [
+                  14.4,
+                  10.4
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  15.2,
+                  10
+                ],
+                "to": [
+                  25,
+                  9
+                ],
+                "step": 3,
+                "at": 0.25
+              }
+            ],
+            "noField": true,
+            "caption": "Flanke, Ablage per Kopf, Abschluss"
+          }
+        },
+        "sources": [
+          "https://www.mobilesport.ch/wp-content/uploads/2015/02/Kopfballtraining_d.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Eine Zuspieler*in (<b>Z</b>) steht mit Bällen außen auf Höhe des Strafraums.",
+          "<b>A</b> läuft zum ersten Pfosten, <b>B</b> zum zweiten, <b>C</b> bleibt im Rückraum. Zwei Verteidiger*innen und eine Torhüter*in stören."
+        ],
+        "ablauf": [
+          "<b>Z</b> flankt auf den zweiten Pfosten.",
+          "<b>B</b> köpft den Ball quer zurück.",
+          "<b>C</b> startet aus dem Rückraum und schließt ab."
+        ],
+        "regeln": [
+          "Direktes Kopfballtor = 2 Punkte, Tor nach Ablage = 3 Punkte.",
+          "Nach fünf Flanken die Seite wechseln und alle Rollen rücken weiter. Höchstens zehn Kopfbälle pro Person."
+        ],
+        "leichter": "<b>Z</b> wirft den Ball, die Verteidigung schaut zu.",
+        "schwerer": "Die Verteidigung darf nach Ballgewinn über die 25-m-Linie kontern."
       }
     ],
     "umschalten": [
@@ -6365,6 +10671,596 @@
         ],
         "leichter": "Die Verteidiger*innen dürfen erst ab der Mittellinie angreifen.",
         "schwerer": "Statt einer kommen zwei aus der Wechselzone, aber nur eine*r darf verteidigen."
+      },
+      {
+        "id": "sichern-oder-angreifen",
+        "halle": true,
+        "title": "Sichern oder angreifen",
+        "minKinder": 6,
+        "goal": "Ziel: Mit dem Ballverlust sofort die Aufgabe wechseln",
+        "coachTip": "Ruf die Aufgabe nicht hinein. Die Teams sollen selbst erkennen, wann sie wechselt.",
+        "materials": "{min(4, max(1, floor(k/8)))*4} Bälle · {min(4, max(1, floor(k/8)))*4} Minitore · {min(4, max(1, floor(k/8)))*4} Hütchen · {ceil(k/2)} Leibchen",
+        "dims": "{fieldLabel(min(4, max(1, floor(k/8))))} à ca. 24 × 18 m",
+        "diagram": {
+          "scene": {
+            "w": 24,
+            "l": 15,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 24,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 15,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 24,
+                "y": 15,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 7.5,
+                "dir": "e",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 24,
+                "y": 7.5,
+                "dir": "w",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 12,
+                "y": 0,
+                "dir": "n",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 12,
+                "y": 15,
+                "dir": "s",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "p",
+                "x": 4,
+                "y": 15.6,
+                "team": "t",
+                "label": "T"
+              },
+              {
+                "t": "p",
+                "x": 6,
+                "y": 4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 6.8,
+                "y": 3.8
+              },
+              {
+                "t": "p",
+                "x": 17,
+                "y": 4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 9.4,
+                "y": 11.4,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 10.4,
+                "y": 6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 14.4,
+                "y": 7.8,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 8.4,
+                "team": "r"
+              }
+            ],
+            "moves": [
+              {
+                "t": "pass",
+                "from": [
+                  4.4,
+                  14.8
+                ],
+                "to": [
+                  8.6,
+                  12
+                ]
+              },
+              {
+                "t": "pass",
+                "from": [
+                  7,
+                  3.8
+                ],
+                "to": [
+                  16.2,
+                  3.8
+                ],
+                "step": 1,
+                "at": 0.3
+              },
+              {
+                "t": "run",
+                "from": [
+                  14.6,
+                  7
+                ],
+                "to": [
+                  16.2,
+                  5
+                ],
+                "step": 2,
+                "at": 0.5
+              },
+              {
+                "t": "pass",
+                "from": [
+                  16.8,
+                  5.2
+                ],
+                "to": [
+                  23.2,
+                  7
+                ],
+                "step": 3
+              }
+            ],
+            "caption": "Blau sichert, Rot sucht das schnellste Tor"
+          }
+        },
+        "sources": [
+          "https://www.fsa-online.de/upload/qualifizierung/Tore_vorbereiten_und_erzielen_mit_VARIABILITAeT_002.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Vier Minitore am Rand des Feldes. Zwei Teams spielen 3 gegen 3 bis 4 gegen 4.",
+          "Blau sichert den Ball, Rot greift an. Die Trainer*in hat Ersatzbälle."
+        ],
+        "ablauf": [
+          "Blau bekommt den Ball und hält ihn in den eigenen Reihen.",
+          "Rot jagt gemeinsam und erobert den Ball.",
+          "Rot spielt sofort auf eines der vier Minitore, Blau verteidigt."
+        ],
+        "regeln": [
+          "Fünf Pässe am Stück = 1 Punkt für Blau, Tor = 1 Punkt für Rot.",
+          "Aufgabenwechsel nach drei Minuten, später nach jedem Zuspiel."
+        ],
+        "leichter": "Eine neutrale Person hilft Blau.",
+        "schwerer": "Rot muss in fünf Sekunden abschließen."
+      },
+      {
+        "id": "drei-teams-zwei-tore",
+        "halle": true,
+        "title": "Drei Teams, zwei Tore",
+        "minKinder": 9,
+        "goal": "Ziel: Nach dem Angriff sofort verteidigen, nach dem Ballgewinn sofort angreifen",
+        "coachTip": "Die Pause ist kurz und echt. Nutz sie für einen einzigen Hinweis an das wartende Team.",
+        "materials": "6 Bälle · 2 Tore mit Netz · 2 Hütchen · {floor(k/3)*2} Leibchen · 2 Torwarttrikots",
+        "dims": "ca. 36 × 24 m mit Mittellinie, in der Halle das ganze Feld",
+        "diagram": {
+          "scene": {
+            "w": 34,
+            "l": 17,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 34,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 17,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 34,
+                "y": 17,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 8.5,
+                "dir": "e",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "goal",
+                "x": 34,
+                "y": 8.5,
+                "dir": "w",
+                "w": 5,
+                "h": 1.8,
+                "d": 1.2
+              },
+              {
+                "t": "p",
+                "x": 1,
+                "y": 8.5,
+                "team": "y",
+                "label": "TW",
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 33,
+                "y": 8.5,
+                "team": "y",
+                "label": "TW",
+                "arms": true
+              },
+              {
+                "t": "p",
+                "x": 18.6,
+                "y": 4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 19.4,
+                "y": 3.8
+              },
+              {
+                "t": "p",
+                "x": 19,
+                "y": 12.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 18,
+                "y": 8.6,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 25,
+                "y": 5.6,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 26.4,
+                "y": 9,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 24.6,
+                "y": 12.4,
+                "team": "r"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 4.6,
+                "team": "w"
+              },
+              {
+                "t": "p",
+                "x": 6,
+                "y": 9,
+                "team": "w"
+              },
+              {
+                "t": "p",
+                "x": 7,
+                "y": 13,
+                "team": "w"
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  19.6,
+                  3.6
+                ],
+                "to": [
+                  23.8,
+                  2.4
+                ],
+                "step": 1,
+                "at": 0.6
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  24.8,
+                  6.6
+                ],
+                "to": [
+                  17.4,
+                  6.6
+                ],
+                "step": 2,
+                "bend": 0.2,
+                "at": 0.35
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  17,
+                  6.6
+                ],
+                "to": [
+                  11,
+                  6.4
+                ],
+                "step": 3,
+                "at": 0.5
+              },
+              {
+                "t": "run",
+                "from": [
+                  19.8,
+                  12.6
+                ],
+                "to": [
+                  22.8,
+                  14.8
+                ],
+                "step": 4
+              }
+            ],
+            "caption": "Angreifen, verlieren, andere Richtung",
+            "lines": [
+              {
+                "x1": 17,
+                "y1": 0,
+                "x2": 17,
+                "y2": 17,
+                "dash": true,
+                "color": "#FFE29A"
+              }
+            ]
+          }
+        },
+        "sources": [
+          "https://www.dfb.de/fileadmin/_dfbdam/219818-486-a-te.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Zwei Tore, eine Mittellinie. Drei gleich große Teams: Blau, Rot und Weiß. Wer übrig ist, geht ins Tor.",
+          "Blau startet an der Mittellinie, Rot verteidigt rechts, Weiß wartet links."
+        ],
+        "ablauf": [
+          "Blau greift das Tor von Rot an.",
+          "Gewinnt Rot den Ball oder ist der Angriff vorbei, startet Rot in die andere Richtung.",
+          "Sobald Rot die Mittellinie überquert, verteidigt Weiß.",
+          "Blau bleibt rechts und ruht kurz aus."
+        ],
+        "regeln": [
+          "Trifft ein Team, bekommt es einen neuen Ball und greift die andere Seite an.",
+          "Jeder Angriff hat 15 Sekunden. Zwei Runden à fünf Minuten."
+        ],
+        "leichter": "Blau darf nur bis zur Mittellinie nachsetzen.",
+        "schwerer": "Blau darf bis ans Tor zurückverteidigen."
+      },
+      {
+        "id": "koenigskick",
+        "halle": true,
+        "title": "Königskick",
+        "goal": "Ziel: Nach jedem Ballgewinn sofort auf Angriff umschalten",
+        "coachTip": "Wer gerade getroffen hat, ist oft einen Moment unaufmerksam. Genau das trainiert ihr hier.",
+        "materials": "{ceil(k/2)*2} Bälle · 2 Minitore · 4 Hütchen",
+        "dims": "ca. 18 × 12 m",
+        "diagram": {
+          "scene": {
+            "w": 20,
+            "l": 12,
+            "items": [
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 0,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 0,
+                "y": 12,
+                "color": "#F2B134"
+              },
+              {
+                "t": "cone",
+                "x": 20,
+                "y": 12,
+                "color": "#F2B134"
+              },
+              {
+                "t": "goal",
+                "x": 0,
+                "y": 6,
+                "dir": "e",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "goal",
+                "x": 20,
+                "y": 6,
+                "dir": "w",
+                "w": 1.8,
+                "h": 1,
+                "d": 0.8
+              },
+              {
+                "t": "p",
+                "x": 8,
+                "y": 5.4,
+                "team": "b",
+                "label": "A"
+              },
+              {
+                "t": "ball",
+                "x": 8.8,
+                "y": 5.2
+              },
+              {
+                "t": "p",
+                "x": 12,
+                "y": 6,
+                "team": "r",
+                "label": "K"
+              },
+              {
+                "t": "p",
+                "x": 0.6,
+                "y": 9.4,
+                "team": "b"
+              },
+              {
+                "t": "ball",
+                "x": 1.4,
+                "y": 9.2
+              },
+              {
+                "t": "p",
+                "x": 0.6,
+                "y": 10.8,
+                "team": "b"
+              },
+              {
+                "t": "p",
+                "x": 19.4,
+                "y": 2,
+                "team": "w"
+              },
+              {
+                "t": "ball",
+                "x": 18.6,
+                "y": 2.2
+              },
+              {
+                "t": "p",
+                "x": 19.4,
+                "y": 0.8,
+                "team": "w"
+              }
+            ],
+            "moves": [
+              {
+                "t": "dribble",
+                "from": [
+                  9,
+                  5
+                ],
+                "to": [
+                  11.6,
+                  4
+                ],
+                "step": 1
+              },
+              {
+                "t": "pass",
+                "from": [
+                  11.4,
+                  6.6
+                ],
+                "to": [
+                  0.6,
+                  6.6
+                ],
+                "step": 2,
+                "bend": 0.6,
+                "at": 0.6
+              },
+              {
+                "t": "dribble",
+                "from": [
+                  1.8,
+                  9.2
+                ],
+                "to": [
+                  8.4,
+                  9.8
+                ],
+                "step": 3
+              }
+            ],
+            "caption": "Wer trifft, bleibt im Feld"
+          }
+        },
+        "sources": [
+          "https://www.hsv.de/fileadmin/Fussballschule/Trainingsskript/Trainingsskript_2022.pdf"
+        ],
+        "added": "2026-12-26",
+        "aufbau": [
+          "Zwei Minitore stehen sich gegenüber. Zwei Leute spielen im Feld, die anderen warten mit Ball neben den Toren.",
+          "Spielbar ab vier Leuten. Ab zehn Leuten zwei Felder aufbauen."
+        ],
+        "ablauf": [
+          "<b>A</b> greift an, <b>K</b> verteidigt als König*in.",
+          "Gewinnt <b>K</b> den Ball, geht es sofort auf das andere Minitor.",
+          "Nach einem Tor kommt von der Seite des Gegentors sofort die nächste Person mit Ball."
+        ],
+        "regeln": [
+          "Wer trifft, bleibt als König*in im Feld, die andere Person stellt sich an.",
+          "Jedes Tor ein Punkt. Nach drei Siegen am Stück gibt es einen Extrapunkt und eine Pause."
+        ],
+        "leichter": "Die neue Person wartet, bis <b>K</b> in Position ist.",
+        "schwerer": "Es wird 2 gegen 2 gespielt, das Siegerpaar bleibt."
       }
     ],
     "aufwaermen": [
