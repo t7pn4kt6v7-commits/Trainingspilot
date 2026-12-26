@@ -48,6 +48,10 @@
 - **Speichern:** höchstens `SAVED_PLANS_MAX` (10) Pläne; `trimSavedPlans` entfernt nur vergangene Trainings, nie kommende, laufende oder gerade gespeicherte.
 - **Abschlussspiel:** Das Format `adapted` ist kein offizielles Format, es wird immer aus der Kinderzahl neu gebildet (`selectGameFormatForAttendance`).
   „Anpassen“ rechnet es mit; ein von Hand gewähltes Format bleibt, solange genug Kinder da sind.
+- **„Anpassen“ tauscht Unpassendes (seit v5.239, Wahl des Nutzers):** Ändert sich die Kinderzahl, tauscht `recalcPlanForAttendance` Übungen, deren
+  `minKinder` darüber liegt, im selben Thema (`fittingExerciseForCount`): keine Dopplung im Plan, in der Halle nur Hallenübungen, nie im laufenden Training.
+  Gibt es nichts Passendes, bleibt die Übung. `swappedFrom` merkt sich die ursprüngliche; passt sie später wieder, kommt sie zurück. Das Feld geht nicht in geteilte Links.
+  Neue Pläne und „Wechseln“ beachten `minKinder` noch nicht.
 - **Eigene Zeiten:** Jede Stelle, die eine Dauer von Hand ändert, ruft `markManualDuration` auf, sonst verteilt `recomputeVisibleDurations` sie neu.
 - Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
 
