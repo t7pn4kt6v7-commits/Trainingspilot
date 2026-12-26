@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.236 · TSV Wetschen</title>
+<title>Trainingspilot v5.237 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.236 (Stand: siehe Chat-Verlauf)
+  Version: 5.237 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,11 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.237 - Design-Prüfung umgesetzt (UI_V3): Trainingsansicht ohne Ring, Uhr und „Weiter“ nebeneinander,
+         Foto/Formular/gespeicherte Pläne im Training ausgeblendet (:has), Signalhinweis nur bei Übung 1
+         (Warnungen immer), Restzeit aus laufender + folgenden Übungen, Bildunterschrift als Text unter dem Bild
+         (sceneWrapHtml), Maße/Material zweizeilig, --cone dunkler (4,75:1), Bolzplatz sichtbar vorgewählt,
+         Abstände, Symbole statt Emojis
   v5.236 - Eigenes Logo „Ball auf Kurs“ statt TSV-Wappen (App-Symbole, .club-logo, Vorschaukarte; Quellen in
          logo/), Startflug #startflug beim Öffnen
   v5.235 - Erklärvideo: Knopf „Video“ neben „Infos & App einrichten“, Vollbild mit antippbaren Kapiteln
@@ -3142,7 +3147,7 @@
   .ui-v2 .phase-body .ex-ctl .alt-row .ex-select,.ui-v2 .phase-body .ex-ctl .card-quick-row .v2-skip-btn{width:100%;min-width:0;height:44px;min-height:44px;margin:0;border-radius:12px !important;font-size:14.5px;box-sizing:border-box;justify-content:center;padding:0 6px;}
   .ui-v2 .phase-body .ex-ctl .ex-pick-btn{background-image:none;padding:0 6px;text-align:center;}
   .ui-v2 .phase-body .ex-ctl .alt-status:empty{display:none;}
-  @media (max-width:345px){ .ui-v2 .phase-body .ex-ctl .card-quick-row .v2-skip-btn{font-size:14px;width:100%;} .ui-v2 .phase-body .ex-ctl .card-quick-row .v2-skip-btn svg{width:16px;height:16px;} }
+  @media (max-width:345px){ .ui-v2 .phase-body .ex-ctl .card-quick-row .v2-skip-btn{font-size:14px;width:100%;} .ui-v2 .phase-body .ex-ctl .card-quick-row .v2-skip-btn svg{display:none;} }
   .ui-v2 .ex-ctl-total{margin:8px 0 0;font-size:12.5px;color:#5E6B60;text-align:center;}
   .ui-v2 .ex-ctl-sum{white-space:nowrap;}
   .ui-v2 .ex-ctl-sum.is-off{color:#9A3412;font-weight:700;}
@@ -3211,6 +3216,7 @@
   .ui-v2 .tmv2-pocket{margin-top:10px;min-height:48px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:var(--chalk);font-family:'Work Sans',sans-serif;font-size:15.5px;font-weight:600;cursor:pointer;}
   .ui-v2 .tmv2-pocket:disabled{opacity:.4;}
   .ui-v2 .tmv2-hint{margin:10px 0 0;font-size:13px;opacity:.75;text-align:center;}
+  .ui-v2 .tmv2-hint[hidden]{display:none;}
   .ui-v2 .tmv2-hint[data-act]{cursor:pointer;text-decoration:underline;}
   /* v5.191: Jetzt / Als Nächstes aufbauen */
   .ui-v2 .tmv2-now{margin:6px 0 0;}
@@ -3327,14 +3333,14 @@
      Abschalten: var UI_V3 = false (dann gilt wieder die Gestaltung von v5.176). */
   .ui-v3{
     --bg:#0B0F0C; --surface:#FFFFFF; --pitch:#2E5339; --pitch-soft:#E8EFE5; --sun:#F2B134; --sun-soft:#FDF1D6;
-    --cone:#E8622C; --ink:#1D2620; --muted:#66705F; --hair:#E2DED4; --on-bg:#E9EEE8; --on-bg-muted:#9AA79C;
+    --cone:#C94814; --ink:#1D2620; --muted:#66705F; --hair:#E2DED4; --on-bg:#E9EEE8; --on-bg-muted:#9AA79C;
     --r-s:10px; --r-m:14px; --r-l:20px;
     --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.28);
     --c-ball:#1F8A5B; --c-pass:#2F7FC1; --c-tor:#E8622C; --c-beweg:#7B5CC4; --c-zwei:#D0453A; --c-aufbau:#13918F;
     --c-koord:#D99A0B; --c-tw:#4657B4; --c-kopf:#9A6B2F; --c-um:#C2406E; --c-warm:#EF7D2A; --c-ritual:#2E5339; --c-spiel:#C99510;
     --field:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='3'%3E%3Ccircle cx='210' cy='210' r='92'/%3E%3Cline x1='0' y1='210' x2='420' y2='210'/%3E%3Ccircle cx='210' cy='210' r='5' fill='%23ffffff' fill-opacity='.12'/%3E%3C/g%3E%3C/svg%3E");
   }
-  .ui-v3 body{background:var(--bg) !important;}
+  .ui-v3,.ui-v3 body{background:var(--bg) !important;}
   .ui-v3 .wrap{background:transparent !important;}
   .ic{width:1.2em;height:1.2em;flex:0 0 auto;vertical-align:-.22em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
   .ui-v3 .ic-lead{margin-right:.45em;}
@@ -3356,9 +3362,13 @@
   .ui-v3 .v2-info-btn[aria-expanded="true"]{background:var(--sun);color:var(--ink);}
   .ui-v3 .v2-info-btn[aria-expanded="true"] .ic{color:var(--ink);}
   .ui-v3 .v2-install-hint{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r-m);align-items:center;padding:12px 8px 12px 14px;}
+  @media (max-width:430px){ .ui-v3 .materials-grid{gap:10px;} .ui-v3 .material-item{padding-left:9px !important;padding-right:8px !important;gap:8px !important;font-size:14px !important;} }
+  .ui-v3 #result .v2-install-hint{margin-bottom:16px;}
+  .ui-v3 .v2-sum-sub{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;font-size:13px;}
   .ui-v3 .v2-install-hint > .ic{color:var(--sun);width:22px;height:22px;}
   .ui-v3 .v2-sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-m);}
-  .ui-v3 .v2-stepper{border-radius:var(--r-s);background:#fff;}
+  .ui-v3 .v2-stepper,.ui-v3 .v2-stepper input[type="number"],.ui-v3 .v2-stepper .v2-unit{background:#fff !important;}
+  .ui-v3 .v2-stepper{border-radius:var(--r-s);}
   .ui-v3 .v2-stepper button{background:#F1F4EF;color:var(--pitch);display:flex;align-items:center;justify-content:center;}
   .ui-v3 .v2-stepper button .ic{width:20px;height:20px;margin:0 !important;}
   .ui-v3 .info-btn:not(.tip-lamp-btn){border:0 !important;background:none !important;width:22px !important;height:22px !important;color:inherit;opacity:.85;}
@@ -3383,7 +3393,7 @@
   .ui-v3 .chips .chip input:checked + span{background:#fff !important;color:var(--ink) !important;border-color:#fff !important;box-shadow:none !important;}
   .ui-v3 .chips .chip input:checked + span .cat-tile{background:var(--c);color:#fff;}
   .ui-v3 .chips .chip input:checked + span::after{content:"";margin-left:auto;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat;}
-  .ui-v3 #generate-btn{border-radius:var(--r-m) !important;font-size:17px !important;font-weight:700 !important;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(232,98,44,.35);}
+  .ui-v3 #generate-btn{border-radius:var(--r-m) !important;font-size:17px !important;font-weight:700 !important;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(201,72,20,.35);}
   .ui-v3 .v2-form-summary button{display:inline-flex;align-items:center;}
   .ui-v3 .saved-plans-summary-btn{border-radius:var(--r-m) !important;background:linear-gradient(160deg,#356245 0%,#2E5339 55%,#244330 100%) !important;color:#fff !important;border:0 !important;box-shadow:var(--shadow);}
   .ui-v3 .saved-plans-summary-text{font-size:16px !important;font-weight:700 !important;color:#fff !important;}
@@ -3503,7 +3513,7 @@
   .ui-v3 .v2-head-cats > span{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:13.5px;}
   .ui-v3 .v2-head-cats .cat-tile{width:24px;height:24px;border-radius:50%;}
   .ui-v3 .v2-head-cats .cat-tile .ic{width:14px;height:14px;}
-  .ui-v3 .v2-start{border-radius:var(--r-m) !important;font-weight:700 !important;display:flex !important;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(232,98,44,.35);}
+  .ui-v3 .v2-start{border-radius:var(--r-m) !important;font-weight:700 !important;display:flex !important;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(201,72,20,.35);}
   .ui-v3 .v2-ghost{display:inline-flex !important;align-items:center;justify-content:center;border-radius:var(--r-s) !important;background:rgba(255,255,255,.1) !important;border:1px solid rgba(255,255,255,.22) !important;font-weight:600 !important;}
   .ui-v3 .v2-list{position:relative;padding-left:58px !important;gap:12px !important;}
   .ui-v3 .v2-list::before{content:"";position:absolute;left:24px;top:24px;bottom:24px;width:3px;border-radius:3px;background:repeating-linear-gradient(to bottom,#3A473D 0 8px,transparent 8px 14px);}
@@ -3511,7 +3521,7 @@
   .ui-v3 .v2-list .phase > .v2-node{display:flex !important;}
   .ui-v3 .v2-node{position:absolute;left:-56px;top:12px;width:44px;flex-direction:column;align-items:center;gap:4px;z-index:2;}
   .ui-v3 .v2-node .cat-tile{width:40px;height:40px;border-radius:13px;box-shadow:0 0 0 4px var(--bg);}
-  .ui-v3 .v2-node small{font-size:11px;font-weight:700;color:var(--on-bg-muted);font-variant-numeric:tabular-nums;}
+  .ui-v3 .v2-node small{font-size:12.5px;line-height:1.3;padding:0 1px;background:var(--bg);font-weight:700;color:var(--on-bg-muted);font-variant-numeric:tabular-nums;}
   .ui-v3 .phase.is-hidden .v2-node{opacity:.45;}
   .ui-v3 .v2-swipe{border-radius:var(--r-m);}
   .ui-v3 .v2-sum{grid-template-columns:minmax(0,1fr) auto !important;padding:14px 14px 14px 16px !important;background:var(--surface) !important;box-shadow:inset 4px 0 0 var(--c,var(--c-ritual));}
@@ -3550,12 +3560,25 @@
   .ui-v3 .tmv2-cat{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:14px 0 2px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:700;font-size:13.5px;}
   .ui-v3 .tmv2-cat .cat-tile{width:24px;height:24px;border-radius:50%;}
   .ui-v3 .tmv2-cat .cat-tile .ic{width:14px;height:14px;}
-  .ui-v3 .tmv2-ringwrap{position:relative;width:236px;height:236px;max-width:100%;margin:14px auto 4px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
-  .ui-v3 .tmv2-ringwrap svg.tmv3-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
-  .ui-v3 .tmv2-ringwrap #tmv3-ring-val{transition:stroke-dashoffset .9s linear;}
-  .ui-v3 .tmv2-paused .tmv2-ringwrap #tmv3-ring-val{stroke:#9AA79C;}
-  .ui-v3 .tmv2-ringwrap .tmv2-clock{position:relative;font-family:'Work Sans',sans-serif !important;font-weight:800 !important;font-variant-numeric:tabular-nums;letter-spacing:-.03em !important;font-size:64px !important;line-height:1 !important;margin:0 !important;}
-  .ui-v3 .tmv2-ringwrap .tmv2-until{position:relative;margin:6px 12px 0 !important;font-size:13.5px !important;opacity:.85;text-align:center;}
+  /* v5.237: Zeit und „Weiter“ nebeneinander (vorher großer Ring) – so steht die nächste Übung mit Bild ohne Scrollen im Blick */
+  .ui-v3 .tmv2-run{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 4px;}
+  .ui-v3 .tmv2-time{flex:1 1 auto;min-width:0;}
+  .ui-v3 .tmv2-time .tmv2-clock{font-family:'Work Sans',sans-serif !important;font-weight:800 !important;font-variant-numeric:tabular-nums;letter-spacing:-.03em !important;font-size:54px !important;line-height:1 !important;margin:0 !important;}
+  .ui-v3 .tmv2-time .tmv2-until{margin:5px 0 0 !important;font-size:14px !important;line-height:1.35;opacity:.9;text-wrap:balance;}
+  .ui-v3 .tmv2-run .tmv2-weiter{flex:0 0 44%;min-height:76px !important;margin:0 !important;padding:0 10px;line-height:1.15;}
+  @media (max-width:360px){ .ui-v3 .tmv2-run{gap:10px;} .ui-v3 .tmv2-time .tmv2-clock{font-size:38px !important;} .ui-v3 .tmv2-time .tmv2-until{font-size:13px !important;} .ui-v3 .tmv2-run .tmv2-weiter{flex-basis:42%;font-size:20px !important;} }
+  .ui-v3 .tmv2-setup{margin-top:4px;}
+  .ui-v3 .tmv2-setup-head small{font-size:13px;letter-spacing:.06em;}
+  .ui-v3 .tmv2-setup-head span.cat-tile{display:inline-flex;margin:0;opacity:1;}
+  .ui-v3 .tmv2-menu button{gap:0;}
+  /* Im laufenden Training nur das Training: Startfoto, Eingaben und gespeicherte Pläne erst wieder über „Zur Übersicht“ */
+  .ui-v3 .wrap:has(#result .tmv2) > .form-panel,.ui-v3 .wrap:has(#result .tmv2) > .saved-plans-section,.ui-v3 .wrap:has(#result .tmv2) > .start-copyright{display:none !important;}
+  .ui-v3 .wrap:has(#result .tmv2){padding-top:calc(14px + env(safe-area-inset-top, 0px));}
+  /* v5.237: Bildunterschrift als normaler Text unter dem Bild (im Bild war sie auf dem Handy kaum lesbar), in der Großansicht bleibt sie im Bild */
+  .diagram-wrap.has-cap .scene-cap{display:none;}
+  .diagram-wrap.has-cap svg{margin-bottom:-3.5%;}
+  .scene-caption{margin:-4px 2px 12px;font-family:'Work Sans',sans-serif;font-size:13.5px;line-height:1.4;font-weight:500;color:#4F5C52;}
+  .ui-v2 .tmv2 .scene-caption{margin:7px 2px 0;color:var(--chalk);opacity:.9;}
   .ui-v3 .tmv2-prog i.now{background:var(--sun) !important;}
   .ui-v3 .tmv2-weiter{border-radius:var(--r-m) !important;display:flex !important;align-items:center;justify-content:center;font-weight:800 !important;font-size:22px !important;}
   .ui-v3 .tmv2-next{border-radius:var(--r-m) !important;display:grid !important;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;}
@@ -3691,7 +3714,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.236</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.237</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3709,7 +3732,7 @@
           <li>⚽ Für U6 bis U19, orientiert an DFB &amp; NFV</li>
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
           <li>🎯 Themen mit ＋ wählen und mit × wieder entfernen – oder keins wählen, dann sucht die App ein passendes Thema aus und sagt im Plan, welches. Je Thema eine Übung, dazu Aufwärmen und Abschlussspiel</li>
-          <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; unter der Uhr steht schon, was als Nächstes aufgebaut wird</li>
+          <li>⏱️ Einfacher Trainings-Timer: „Training starten“, dann nur noch „Weiter“ – das Signal kommt bei jedem Übungswechsel, auch bei gesperrtem Handy; direkt darunter steht mit Bild, was als Nächstes aufgebaut wird</li>
           <li>🏠 Training in der Halle: unter „Dauer und Ort“ zwischen Bolzplatz und Halle wählen – bei Halle nimmt die App hallentaugliche Übungen und ein Abschlussspiel in Hallenform</li>
           <li>✏️ Übung antippen zum Auf- und Zuklappen (Pfeil). Dauer, Wechseln und Auslassen stehen oben in jeder geöffneten Übung, mit der Gesamtzeit des Plans – eine Übung wechseln: Auswahl mit Suchfeld über alle Themen, Übungen nach Thema geordnet</li>
           <li>🧭 Übungsbilder in 3D-Ansicht mit nummerierten Schritten, passend zum Text – Bild antippen zum Vergrößern. Ziel und Bild stehen oben, Tipps und leichter/schwerer unter „Mehr zur Übung“, ganz am Ende die Quelle der Übung</li>
@@ -4429,7 +4452,7 @@ var scriptStartTime = Date.now();
       }
     });
     s += labels + badges;
-    if(sc.caption){ var cfs = sceneNum(Math.min(13.5, (W - 24) / (sc.caption.length * 0.56))); s += '<text x="' + (W / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="' + cfs + '" font-weight="600" fill="#E7EDE5">' + sc.caption + '</text>'; }
+    if(sc.caption){ var cfs = sceneNum(Math.min(13.5, (W - 24) / (sc.caption.length * 0.56))); s += '<text x="' + (W / 2) + '" y="' + (H - 8) + '" text-anchor="middle" class="scene-cap" font-size="' + cfs + '" font-weight="600" fill="#E7EDE5">' + sc.caption + '</text>'; }
     return s + '</svg>';
   }
 
@@ -5693,19 +5716,19 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.236';
+  var APP_VERSION = '5.237';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
+  // - Training: Uhr und „Weiter“ stehen nebeneinander, die nächste Übung siehst du sofort mit Bild und Aufbau
+  // - Im Plan stehen Maße und Material besser lesbar in zwei Zeilen
   // - Neues Logo: Der Trainingspilot hat jetzt sein eigenes Zeichen – beim Öffnen dreht das Flugzeug eine Runde um den Ball (Tipp überspringt)
   // - Neu: Erklärvideo auf der Startseite, einzelne Themen direkt antippbar
   // - Am Ende jeder Übung steht jetzt, woher sie kommt, zum Beispiel vom DFB oder als eigene Übung
   // - 20 neue Aufwärmübungen für D- bis A-Jugend, fast alle auch für die Halle
-  // - Bis zu zehn Pläne bleiben gespeichert, kommende Trainings gehen nie verloren
-  // - Geteilte Pläne kommen mit dem richtigen Abschlussspiel an
   // USER_CHANGELOG_END
 
   // Prüft per Fetch gegen die eigene, aktuell aufgerufene URL (mit erzwungenem No-Cache),
@@ -6957,7 +6980,7 @@ var scriptStartTime = Date.now();
     // v5.154: Die Überschrift "Ziel" steht schon darüber - der Text darf nicht nochmal mit "Ziel:" beginnen.
     var goalHtml = '<p class="phase-section-label phase-section-label-goal">Ziel</p>' +
       '<p class="phase-goal">' + escapeHtml(stripGoalPrefix(p.goal)) + '</p>';
-    var diagramHtml = '<div class="diagram-wrap' + (String(p.diagramSvg || '').indexOf('class="scene3d"') >= 0 ? ' is-scene' : '') + '">' + p.diagramSvg + '</div>';
+    var diagramHtml = sceneWrapHtml(p.diagramSvg);
     html += goalHtml;
     if(UI_V2){ html += diagramHtml; }
     html += '<p class="phase-section-label">Aufbau</p>';
@@ -7156,7 +7179,7 @@ var scriptStartTime = Date.now();
     html += '<p class="phase-goal">' + escapeHtml(p.goal) + '</p>';
     html += '<p class="phase-dims">📐 ' + escapeHtml(p.dims) + '</p>';
     html += exAufbauHTML(p.detail);
-    html += '<div class="diagram-wrap' + (String(p.diagramSvg || '').indexOf('class="scene3d"') >= 0 ? ' is-scene' : '') + '">' + p.diagramSvg + '</div>';
+    html += sceneWrapHtml(p.diagramSvg);
     html += p.detail ? exAblaufHTML(p.detail) : '<p class="phase-desc">' + escapeHtml(p.desc) + '</p>';
     html += '<p class="phase-materials">🎒 <b>Material:</b> ' + escapeHtml(p.materials) + '</p>';
     if(p.steps && p.steps.length){
@@ -7255,7 +7278,7 @@ var scriptStartTime = Date.now();
 
     if(plan.notes && plan.notes.length){
       html += '<div class="coach-note-box">';
-      plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
+      plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen? von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
       html += '</div>';
     }
 
@@ -7452,7 +7475,7 @@ var scriptStartTime = Date.now();
       html += '</div>';
       if(plan.notes && plan.notes.length){
         html += '<div class="coach-note-box">';
-        plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
+        plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen? von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
         html += '</div>';
       }
     } else if(!running){
@@ -7484,7 +7507,7 @@ var scriptStartTime = Date.now();
 
       if(plan.notes && plan.notes.length){
         html += '<div class="coach-note-box">';
-        plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
+        plan.notes.forEach(function(n){ html += '<p>' + (/Halle/.test(n) ? '🏠 ' : /^(Ergänzt|Themen? von der App)/.test(n) ? '💡 ' : '👥 ') + escapeHtml(n) + '</p>'; });
         html += '</div>';
       }
     } else {
@@ -9449,7 +9472,13 @@ var scriptStartTime = Date.now();
   function tmSceneWrap(ph){
     var svg = String(ph.diagramSvg || '');
     if(!svg){ return ''; }
-    return '<div class="diagram-wrap' + (svg.indexOf('class="scene3d"') >= 0 ? ' is-scene' : '') + '">' + svg + '</div>';
+    return sceneWrapHtml(svg);
+  }
+  // Übungsbild mit Unterschrift darunter; Bilder aus älteren gespeicherten Plänen (ohne Kennung) bleiben, wie sie sind.
+  function sceneWrapHtml(svgIn){
+    var svg = String(svgIn || ''), scene = svg.indexOf('class="scene3d"') >= 0;
+    var m = UI_V3 && scene ? svg.match(/<text[^>]*class="scene-cap"[^>]*>([^<]*)<\/text>/) : null;
+    return '<div class="diagram-wrap' + (scene ? ' is-scene' : '') + (m ? ' has-cap' : '') + '">' + svgIn + '</div>' + (m ? '<p class="scene-caption">' + m[1] + '</p>' : '');
   }
   function tmMaterialHtml(materials){
     var items = String(materials || '').split(' · ').map(function(t){ return t.trim(); }).filter(Boolean);
@@ -9504,18 +9533,19 @@ var scriptStartTime = Date.now();
     if(prev){ html += '<button type="button" id="tmv2-back-btn" data-num="' + prev.num + '">‹ Zurück zu „' + escapeHtml(prev.title) + '“</button>'; }
     // v5.196: „Signal testen“ gibt es nur in der Testumgebung (nicht produktiv)
     if(IS_TEST_ENV){ html += '<button type="button" id="tmv2-signaltest-btn">🔔 Signal testen</button>'; }
-    html += '<button type="button" id="tmv2-screenon-btn">☀ Bildschirm anlassen: <b>' + (screenOnPref() ? 'an' : 'aus') + '</b></button>';
+    html += '<button type="button" id="tmv2-screenon-btn">☀ <span>Bildschirm anlassen: <b>' + (screenOnPref() ? 'an' : 'aus') + '</b></span></button>';
     html += '<button type="button" id="tm-end-btn" class="tmv2-danger">■ Training beenden</button>';
     html += '</div>';
     html += '<div class="tmv2-prog" aria-hidden="true">' + phases.map(function(p, i){ return '<i class="' + (i < activeIdx ? 'done' : (i === activeIdx ? 'now' : '')) + '"></i>'; }).join('') + '</div>';
     if(UI_V3){ var v3a = v3CatKey(active); html += '<span class="tmv2-cat" style="--c:' + v3CatVar(v3a) + '">' + v3Tile(v3a, true) + escapeHtml(v3CatLabel(v3a)) + '</span>'; }
     html += '<button type="button" class="tmv2-title" id="tm-bar-main">' + escapeHtml(active.title) + '</button>';
     if(active.dims){ html += '<p class="tmv2-sub">' + escapeHtml(active.dims) + '</p>'; }
-    if(UI_V3){ html += '<div class="tmv2-ringwrap">' + v3Ring(); }
+    if(UI_V3){ html += '<div class="tmv2-run"><div class="tmv2-time">'; }
     html += '<div class="tmv2-clock" id="tm-countdown">&nbsp;</div>';
     html += '<p class="tmv2-until" id="tm-countdown-sub">&nbsp;</p>';
     if(UI_V3){ html += '</div>'; }
     html += '<button type="button" class="tmv2-weiter" id="tmv2-weiter-btn">' + (next ? 'Weiter ›' : 'Training beenden') + '</button>';
+    if(UI_V3){ html += '</div>'; }
     html += '<p class="tmv2-hint" id="tmv2-hint" role="status">Signal wird vorbereitet …</p>';
     html += '<button type="button" class="tmv2-details" id="tmv2-details-btn" aria-expanded="false" aria-controls="tmv2-now">Ablauf &amp; Skizze anzeigen</button>';
     html += '<div class="tmv2-now" id="tmv2-now" hidden>' + tmSceneWrap(active) + tmStepsHtml(active) + '</div>';
@@ -9591,24 +9621,18 @@ var scriptStartTime = Date.now();
     var activeIdx = phases.findIndex(function(p){ return p.num === plan.activePhaseNum; });
     if(activeIdx < 0){ return; }
     var activePhase = phases[activeIdx];
-    var total = phases.reduce(function(sum, p){ return sum + p.duration; }, 0);
-
-    var rawElapsedMs = Date.now() - new Date(plan.sessionStartedAt).getTime();
-    var pausedMs = (plan.sessionPausedAccumMs || 0) + (plan.sessionPausedAt ? (Date.now() - new Date(plan.sessionPausedAt).getTime()) : 0);
-    var elapsedSeconds = Math.max(0, Math.floor((rawElapsedMs - pausedMs) / 1000));
-    var totalRemainingSeconds = Math.max(0, total * 60 - elapsedSeconds);
-    var totalEl = document.getElementById('tm-total-remaining');
-    if(totalEl){ totalEl.textContent = 'noch ' + Math.ceil(totalRemainingSeconds / 60) + ' Min.'; }
-
     var phaseElapsedMs = sessionNowMs(plan) - new Date(plan.activePhaseStartedAt).getTime();
     var phaseRemainingSeconds = Math.max(0, activePhase.duration * 60 - Math.floor(phaseElapsedMs / 1000));
+    // v5.237: Rest der laufenden Übung plus alle folgenden – stimmt auch, wenn eine Übung früher oder später beendet wurde
+    var totalRemainingSeconds = phases.slice(activeIdx + 1).reduce(function(sum, p){ return sum + p.duration * 60; }, phaseRemainingSeconds);
+    var totalEl = document.getElementById('tm-total-remaining');
+    if(totalEl){ totalEl.textContent = 'noch ' + Math.ceil(totalRemainingSeconds / 60) + ' Min.'; }
     var countdownEl = document.getElementById('tm-countdown');
     if(countdownEl){
       countdownEl.textContent = formatMinSec(phaseRemainingSeconds);
       countdownEl.classList.toggle('tm-countdown-warn', phaseRemainingSeconds > 0 && phaseRemainingSeconds <= 30);
       countdownEl.classList.toggle('tm-countdown-done', phaseRemainingSeconds <= 0 && !plan.sessionPausedAt);
     }
-    if(UI_V3){ v3UpdateRing(phaseRemainingSeconds, activePhase.duration * 60); }
     var subEl = document.getElementById('tm-countdown-sub');
     if(subEl){
       if(plan.sessionPausedAt){
@@ -9904,6 +9928,9 @@ var scriptStartTime = Date.now();
     else if(wake){ text = '⚠️ Signal bei gesperrtem Handy hier nicht möglich – der Bildschirm bleibt an.'; warn = true; }
     else { text = '⚠️ Signalton noch aus – hier tippen zum Aktivieren.'; warn = true; act = true; }
     hint.textContent = text;
+    // v5.237: Der Normalfall („Signal kommt“) steht nur bei der ersten Übung – Warnungen, Pause und Signaltest immer
+    var firstPh = UI_V3 && plan ? getSessionPhases(plan)[0] : null;
+    hint.hidden = !!(firstPh && ok && !plan.sessionPausedAt && !signalTestActive() && plan.activePhaseNum !== firstPh.num);
     hint.classList.toggle('tmv2-hint-warn', warn);
     if(act){ hint.setAttribute('data-act', '1'); } else { hint.removeAttribute('data-act'); }
   }
@@ -10036,7 +10063,7 @@ var scriptStartTime = Date.now();
         screenBtn.addEventListener('click', function(){
           var on = !screenOnPref();
           try{ localStorage.setItem('trainingspilot:screenOn', on ? '1' : '0'); }catch(e){}
-          screenBtn.innerHTML = '☀ Bildschirm anlassen: <b>' + (on ? 'an' : 'aus') + '</b>';
+          screenBtn.innerHTML = '☀ <span>Bildschirm anlassen: <b>' + (on ? 'an' : 'aus') + '</b></span>';
           applySignalMode(plan, signalOk);
         });
       }
@@ -11688,9 +11715,9 @@ var scriptStartTime = Date.now();
       [].forEach.call(ortBox.querySelectorAll('[data-ort]'), function(b){
         b.addEventListener('click', function(){ setFormOrt(b.getAttribute('data-ort')); saveFormState(); });
       });
-      setFormOrt(formOrt);
       if(fS){ s3.appendChild(fS); }
       grid.appendChild(s1); grid.appendChild(s2); grid.appendChild(s3);
+      setFormOrt(formOrt); // erst jetzt stehen die Knöpfe in der Seite – vorher blieb „Bolzplatz“ unmarkiert (v5.237)
       // ⓘ-Erklärungen (Texte entsprechen der Rechenlogik in buildPlan/computeMaxSchwerpunkte)
       var TIPS = {
         kinder: 'Nach der Kinderzahl richten sich in jeder Übung Feldgröße, Gruppengröße und Material, zum Beispiel die Zahl der Bälle und Hütchen.',
@@ -11738,7 +11765,7 @@ var scriptStartTime = Date.now();
   // ===================== v5.177: UI_V3 – eigene Designsprache =====================
   // Linien-Symbole (Lucide, ISC-Lizenz, https://lucide.dev) statt Emojis, Schwerpunkt-Farben und
   // -Symbole, Zeitleiste im Plan, Fortschrittsring im Training. Nur zusammen mit UI_V2.
-  var V3_ICONS = {"sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />","book-open":"<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />","play":"<polygon points=\"6 3 20 12 6 21 6 3\" />","backpack":"<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\" /> <path d=\"M8 10h8\" /> <path d=\"M8 18h8\" /> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\" /> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","message-circle":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />","circle-minus":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 12h8\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\" />","smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />","pin":"<path d=\"M12 17v5\" /> <path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />","save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />","settings":"<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />","calendar":"<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" />","bell":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />","thumbs-up":"<path d=\"M7 10v12\" /> <path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\" />","thumbs-down":"<path d=\"M17 14V2\" /> <path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\" />","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />","pause":"<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" /> <rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" />","square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />","lock-open":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />","shuffle":"<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\" /> <path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\" /> <path d=\"m18 14 4 4-4 4\" />","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","bookmark":"<path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" />","goal":"<path d=\"M12 13V2l8 4-8 4\" /> <path d=\"M20.561 10.222a9 9 0 1 1-12.55-5.29\" /> <path d=\"M8.002 9.997a5 5 0 1 0 8.9 2.02\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","plus":"<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />","minus":"<path d=\"M5 12h14\" />","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />","arrow-right-left":"<path d=\"m16 3 4 4-4 4\" /> <path d=\"M20 7H4\" /> <path d=\"m8 21-4-4 4-4\" /> <path d=\"M4 17h16\" />","route":"<circle cx=\"6\" cy=\"19\" r=\"3\" /> <path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" /> <circle cx=\"18\" cy=\"5\" r=\"3\" />","swords":"<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\" /> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\" /> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\" /> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\" /> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\" /> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\" /> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\" /> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\" />","waypoints":"<circle cx=\"12\" cy=\"4.5\" r=\"2.5\" /> <path d=\"m10.2 6.3-3.9 3.9\" /> <circle cx=\"4.5\" cy=\"12\" r=\"2.5\" /> <path d=\"M7 12h10\" /> <circle cx=\"19.5\" cy=\"12\" r=\"2.5\" /> <path d=\"m13.8 17.7 3.9-3.9\" /> <circle cx=\"12\" cy=\"19.5\" r=\"2.5\" />","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />","hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />","circle-arrow-up":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 12-4-4-4 4\" /> <path d=\"M12 16V8\" />","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />","flame":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />","users-round":"<path d=\"M18 21a8 8 0 0 0-16 0\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" /> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" /> <path d=\"M4 22h16\" /> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" /> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" /> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" />","handshake":"<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" />","repeat-2":"<path d=\"m2 9 3-3 3 3\" /> <path d=\"M13 18H7a2 2 0 0 1-2-2V6\" /> <path d=\"m22 15-3 3-3-3\" /> <path d=\"M11 6h6a2 2 0 0 1 2 2v10\" />","list-checks":"<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />","skip-forward":"<polygon points=\"5 4 15 12 5 20 5 4\" /> <line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\" />","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />","undo-2":"<path d=\"M9 14 4 9l5-5\" /> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />"};
+  var V3_ICONS = {"link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />","book-open":"<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />","play":"<polygon points=\"6 3 20 12 6 21 6 3\" />","backpack":"<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\" /> <path d=\"M8 10h8\" /> <path d=\"M8 18h8\" /> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\" /> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","message-circle":"<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />","circle-minus":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M8 12h8\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","moon":"<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\" />","smartphone":"<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />","pin":"<path d=\"M12 17v5\" /> <path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />","save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />","settings":"<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />","calendar":"<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" />","bell":"<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" />","thumbs-up":"<path d=\"M7 10v12\" /> <path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\" />","thumbs-down":"<path d=\"M17 14V2\" /> <path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\" />","share-2":"<circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","x":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />","pause":"<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" /> <rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" />","square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />","sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />","lock-open":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />","shuffle":"<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\" /> <path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\" /> <path d=\"m18 14 4 4-4 4\" />","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","bookmark":"<path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" />","goal":"<path d=\"M12 13V2l8 4-8 4\" /> <path d=\"M20.561 10.222a9 9 0 1 1-12.55-5.29\" /> <path d=\"M8.002 9.997a5 5 0 1 0 8.9 2.02\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","plus":"<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />","minus":"<path d=\"M5 12h14\" />","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />","arrow-right-left":"<path d=\"m16 3 4 4-4 4\" /> <path d=\"M20 7H4\" /> <path d=\"m8 21-4-4 4-4\" /> <path d=\"M4 17h16\" />","route":"<circle cx=\"6\" cy=\"19\" r=\"3\" /> <path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" /> <circle cx=\"18\" cy=\"5\" r=\"3\" />","swords":"<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\" /> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\" /> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\" /> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\" /> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\" /> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\" /> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\" /> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\" />","waypoints":"<circle cx=\"12\" cy=\"4.5\" r=\"2.5\" /> <path d=\"m10.2 6.3-3.9 3.9\" /> <circle cx=\"4.5\" cy=\"12\" r=\"2.5\" /> <path d=\"M7 12h10\" /> <circle cx=\"19.5\" cy=\"12\" r=\"2.5\" /> <path d=\"m13.8 17.7 3.9-3.9\" /> <circle cx=\"12\" cy=\"19.5\" r=\"2.5\" />","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />","hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />","circle-arrow-up":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 12-4-4-4 4\" /> <path d=\"M12 16V8\" />","zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" />","flame":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />","users-round":"<path d=\"M18 21a8 8 0 0 0-16 0\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" />","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\" /> <path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\" /> <path d=\"M4 22h16\" /> <path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\" /> <path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\" /> <path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\" />","handshake":"<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" />","repeat-2":"<path d=\"m2 9 3-3 3 3\" /> <path d=\"M13 18H7a2 2 0 0 1-2-2V6\" /> <path d=\"m22 15-3 3-3-3\" /> <path d=\"M11 6h6a2 2 0 0 1 2 2v10\" />","list-checks":"<path d=\"m3 17 2 2 4-4\" /> <path d=\"m3 7 2 2 4-4\" /> <path d=\"M13 6h8\" /> <path d=\"M13 12h8\" /> <path d=\"M13 18h8\" />","skip-forward":"<polygon points=\"5 4 15 12 5 20 5 4\" /> <line x1=\"19\" x2=\"19\" y1=\"5\" y2=\"19\" />","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />","undo-2":"<path d=\"M9 14 4 9l5-5\" /> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <polyline points=\"12 6 12 12 16 14\" />"};
   function v3Svg(name){ var p = V3_ICONS[name]; return p ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>' : ''; }
   var V3_CAT = {
     ballgewoehnung: ['footprints', '--c-ball'], passspiel: ['arrow-right-left', '--c-pass'], torschuss: ['goal', '--c-tor'],
@@ -11769,7 +11796,7 @@ var scriptStartTime = Date.now();
     ['⚙️', 'settings'], ['⏸', 'pause'], ['■', 'square'], ['⚠️', 'triangle-alert'], ['⚠', 'triangle-alert'], ['📐', 'ruler'],
     ['📨', 'send'], ['💡', 'lightbulb'], ['📤', 'share-2'], ['📅', 'calendar'], ['🔔', 'bell'], ['🏠', 'house'],
     ['🧑‍✈️', 'info'], ['👍', 'thumbs-up'], ['👎', 'thumbs-down'], ['🔁', 'repeat-2'], ['✓', 'check'], ['✕', 'x'],
-    ['‹', 'chevron-left'], ['⏱', 'timer'], ['👥', 'users-round'], ['📋', 'list-checks'], ['☀', 'sun'], ['🏠', 'house'], ['📘', 'book-open'], ['🔓', 'lock-open'], ['🔀', 'shuffle'], ['✏️', 'pencil'], ['⚽', 'goal']
+    ['‹', 'chevron-left'], ['⏱', 'timer'], ['👥', 'users-round'], ['📋', 'list-checks'], ['☀', 'sun'], ['🏠', 'house'], ['📘', 'book-open'], ['🔓', 'lock-open'], ['🔀', 'shuffle'], ['✏️', 'pencil'], ['⚽', 'goal'], ['🔗', 'link']
   ];
   var V3_FEAT = { '✕': 'x', '🧭': 'route', '🔓': 'lock-open', '⚽': 'goal', '🔀': 'shuffle', '⏱️': 'timer', '✏️': 'pencil', '🎒': 'backpack', '💬': 'message-circle', '📲': 'smartphone', '💾': 'save',
     '🎯': 'goal', '🏠': 'house', '🤝': 'handshake', '✨': 'sparkles', '☑️': 'check', '👋': 'hand', '🎬': 'play' };
@@ -11799,7 +11826,7 @@ var scriptStartTime = Date.now();
   }
   function v3Decorate(){
     var root = document.body; if(!root){ return; }
-    root.querySelectorAll('button, .tmv2-hint, .phase-dims, .phase-materials, .tmv2-sig-bell, .v2-more-item, .intro-toggle-btn span, .v2-panel-title').forEach(v3SwapLead);
+    root.querySelectorAll('button, .tmv2-hint, .phase-dims, .phase-materials, .tmv2-sig-bell, .v2-more-item, .intro-toggle-btn span, .v2-panel-title, .coach-note-box p, .material-warning, .custom-exercise-badge').forEach(v3SwapLead);
     root.querySelectorAll('#tmv2-weiter-btn, #tm-signal-next-btn, .v2-sum, #v2-guide-show').forEach(v3SwapTrail);
     root.querySelectorAll('.info-btn:not(.tip-lamp-btn)').forEach(function(b){ if(b.__v3 || b.textContent.trim() !== 'i'){ return; } b.__v3 = true; b.innerHTML = v3Svg('info'); });
     root.querySelectorAll('.v2-stepper button').forEach(function(b){ if(b.__v3){ return; } b.__v3 = true; b.innerHTML = v3Svg(b.textContent.trim() === '+' ? 'plus' : 'minus'); });
@@ -11872,17 +11899,6 @@ var scriptStartTime = Date.now();
     banner.parentNode.removeChild(banner);
   }
 
-  function v3UpdateRing(remainingSec, totalSec){
-    var c = document.getElementById('tmv3-ring-val'); if(!c){ return; }
-    var len = parseFloat(c.getAttribute('data-len')) || 1;
-    var frac = totalSec > 0 ? Math.max(0, Math.min(1, remainingSec / totalSec)) : 0;
-    c.setAttribute('stroke-dashoffset', String(len * (1 - frac)));
-  }
-  function v3Ring(){
-    var r = 108, len = (2 * Math.PI * r).toFixed(1);
-    return '<svg class="tmv3-ring" viewBox="0 0 236 236" aria-hidden="true"><circle cx="118" cy="118" r="' + r + '" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/>' +
-      '<circle id="tmv3-ring-val" data-len="' + len + '" cx="118" cy="118" r="' + r + '" fill="none" stroke="#F2B134" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + len + '" stroke-dashoffset="0"/></svg>';
-  }
   if(UI_V3){
     var v3Queued = false;
     var v3Run = function(){ v3Queued = false; try{ v3Decorate(); }catch(e){ if(window.console){ console.error('UI_V3:', e); } } };

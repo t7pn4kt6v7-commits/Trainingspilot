@@ -83,6 +83,11 @@
   Grün für Flächen, Schwarz als Seitenhintergrund. Rundungen: 10 / 14 / 20 px und Pille.
 - **Auf-/Zuklappen der Übungskarte (seit v5.233):** nur ein Pfeil ohne Text, oben im Kopf waagerecht mittig wie der Pfeil am Ende der Übung, ohne eigene Zeile
   (Wunsch des Nutzers). Bis 350 px Breite sitzt er etwas weiter rechts, weil „ABSCHLUSSSPIEL“ sonst anstößt.
+- **Laufendes Training (seit v5.237):** Zeit links, „Weiter“ rechts, kein Uhrkreis: Die nächste Übung mit Bild muss ohne Scrollen sichtbar sein.
+  Startfoto, Eingaben und gespeicherte Pläne sind so lange ausgeblendet (`.wrap:has(#result .tmv2)`). Der Signalhinweis steht nur bei der ersten Übung, Warnungen immer.
+- **Bildunterschriften (seit v5.237):** stehen als Text unter dem Übungsbild (`sceneWrapHtml`), im Bild nur in der Großansicht.
+- **Startfoto nicht beschneiden und nicht verzerren** (Wunsch des Nutzers, 26.12.2026).
+- **Lesbarkeit:** Orange `--cone` in UI_V3 ist `#C94814`, damit weiße Schrift darauf genug Kontrast hat (4,75:1); nicht wieder aufhellen. Text nicht unter 12,5 px.
 - **Schrift:** Blockschrift (Anton) nur für „Trainingspilot“, sonst Work Sans in normaler Schreibung.
 
 ## Zurückgestellte Ideen (bewusst nicht umgesetzt, Stand v5.212)
