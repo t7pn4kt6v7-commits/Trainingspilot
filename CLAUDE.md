@@ -31,7 +31,7 @@
   Funktionen** den Hinweis der Prüfung beachten (Drehbuch anpassen oder „bewusst nicht“ eintragen). 
   **In der App (seit v5.235):** Knopf „Video“ neben „Infos & App einrichten“ (Wunsch des Nutzers, `openVideoV2`), Vollbild mit antippbaren Themen.
   Austauschen ohne neue Version: `video/erklaervideo.mp4`, `video/start.jpg` und `video/kapitel.json` (Startzeit `ab` in Sekunden, `titel`) ersetzen.
-  Dieser Film stammt nicht aus `tools/video/`, sondern aus den Projektdateien (`erklaervideo/entwurf-5/`). `pages.yml` läuft immer in der Fassung von `main`.
+  Dieser Film stammt nicht aus `tools/video/`, sondern aus den Projektdateien (`erklaervideo/entwurf-6/`). `pages.yml` läuft immer in der Fassung von `main`.
 - Die vereinfachte Oberfläche hängt am Schalter `UI_V2` in `index.html`; mit `UI_V2 = false`
   muss die alte Oberfläche unverändert funktionieren.
 - **Prozesshaus** (`haus.html`, …/Trainingspilot/haus.html): Überblick über Systeme, Abläufe und Konten mit Links.
@@ -51,7 +51,7 @@
 - **„Anpassen“ tauscht Unpassendes (seit v5.239, Wahl des Nutzers):** Ändert sich die Kinderzahl, tauscht `recalcPlanForAttendance` Übungen, deren
   `minKinder` darüber liegt, im selben Thema (`fittingExerciseForCount`): keine Dopplung im Plan, in der Halle nur Hallenübungen, nie im laufenden Training.
   Gibt es nichts Passendes, bleibt die Übung. `swappedFrom` merkt sich die ursprüngliche; passt sie später wieder, kommt sie zurück. Das Feld geht nicht in geteilte Links.
-- **Nur passende Übungen (seit v5.242, Wunsch des Nutzers: gilt immer):** Jede Auswahl (neuer Plan, automatisch ergänztes Thema, „Wechseln“, „Anpassen“) läuft über
+- **Nur passende Übungen (seit v5.243, Wunsch des Nutzers: gilt immer):** Jede Auswahl (neuer Plan, automatisch ergänztes Thema, „Wechseln“, „Anpassen“) läuft über
   `getSuitableExercises`: Kinderzahl (`minKinder`), Ort (`halle`, `nurHalle`), Material (`UNCONFIRMED_MATERIALS`). Neue Auswahlstellen nie direkt über `getExercisePool` bauen.
   Hat ein gewähltes Thema nichts Passendes, nimmt ein neuer Plan die Übung mit der kleinsten Mindestzahl, und der Plan weist darauf hin (`tooFewKidsNotes`).
 - **Eigene Zeiten:** Jede Stelle, die eine Dauer von Hand ändert, ruft `markManualDuration` auf, sonst verteilt `recomputeVisibleDurations` sie neu.

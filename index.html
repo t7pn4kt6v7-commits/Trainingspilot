@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.242 · TSV Wetschen</title>
+<title>Trainingspilot v5.243 · TSV Wetschen</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot · TSV Wetschen
-  Version: 5.242 (Stand: siehe Chat-Verlauf)
+  Version: 5.243 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,11 +37,12 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
-  v5.242 - Jede Übungsauswahl (neuer Plan, ergänztes Thema, „Wechseln“, „Anpassen“) berücksichtigt Kinderzahl
+  v5.243 - Jede Übungsauswahl (neuer Plan, ergänztes Thema, „Wechseln“, „Anpassen“) berücksichtigt Kinderzahl
          (minKinder), Ort (neues Feld nurHalle für 12 Übungen mit Hallenwand oder Langbank) und Material
          (UNCONFIRMED_MATERIALS), Wunsch des Nutzers. Gemeinsame Funktion getSuitableExercises. Gibt es in einem
          gewählten Thema nichts Passendes, weist der Plan darauf hin (tooFewKidsNotes). Hinweise und Zahl der
          getauschten Übungen stimmen jetzt auch nach „Wechseln“ (refreshPlanNotes).
+  v5.242 - Erklärvideo: neue Fassung mit elf Kapiteln (video/), Themenliste auf dem Handy scrollbar
   v5.241 - Startfoto: neues Logo „Ball auf Kurs“ statt TSV-Wappen auf der Fahne, Foto sonst unverändert
   v5.240 - Signal im Training: echtes Nebelhorn (CC0, tools/nebelhorn) statt Piepton, abgespielt ueber einen
          gemeinsamen AudioContext. Tonspur im Hintergrund (v5.190), Sperrbildschirm-Tasten und Schalter
@@ -3499,7 +3500,7 @@
   .v2-video-kap{flex:0 1 auto;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow-y:auto;overscroll-behavior:contain;}
   .v2-video-kap button{width:100%;height:100%;min-height:44px;padding:5px 12px;border:0;border-radius:10px;background:#1f4d30;color:#fff;font:600 14px/1.2 'Work Sans',sans-serif;text-align:left;cursor:pointer;}
   .v2-video-kap button[aria-current="true"]{background:var(--sun);color:#1B2A1F;}
-  @media (max-height:620px) and (orientation:portrait){.v2-video-kap{max-height:122px;}}
+  @media (max-width:699px) and (orientation:portrait){.v2-video-kap{max-height:178px;}} /* angeschnittene Reihe zeigt: hier geht es weiter */
   @media (min-width:700px),(orientation:landscape){
     .v2-video-main{flex-direction:row;justify-content:center;align-items:center;gap:28px;}
     .v2-video-film{flex:0 0 auto;height:100%;}
@@ -3733,7 +3734,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.242</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.243</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3762,7 +3763,7 @@
           <li>☑️ Material zum Abhaken: in der Materialübersicht antippen, was schon eingepackt ist</li>
           <li>🎒 Materialübersicht auf einen Blick – direkt im Plankopf unter „Training starten“</li>
           <li>✕ Einen neuen Plan, den du nicht brauchst, machst du mit „Schließen“ wieder zu, deine Eingaben bleiben erhalten</li>
-          <li>🎬 Erklärvideo: Der Knopf „Video“ auf der Startseite zeigt in drei Minuten, wie alles geht – einzelne Themen lassen sich direkt antippen</li>
+          <li>🎬 Erklärvideo: Der Knopf „Video“ auf der Startseite zeigt, wie alles geht – einzelne Themen lassen sich direkt antippen</li>
           <li>👋 Beim ersten Öffnen erklärt die App in drei Schritten, wie es geht</li>
           <li>📲 Als App auf dem Home-Bildschirm nutzbar – und mit einem Tipp auf das Logo oben rechts lässt sich der Link zur App weitergeben</li>
           <li>💾 Pläne speichern (kommende Trainings bleiben immer erhalten, von vergangenen die letzten) &amp; teilen <svg class="whatsapp-icon whatsapp-icon-inline" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M22.7 9.3a9 9 0 0 0-14.2 10.8L7 24l4-1.5a9 9 0 0 0 13.5-11.2zm-6.7 13a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.8 1 1-2.7-.2-.3a7.4 7.4 0 1 1 13.7-4 7.4 7.4 0 0 1-7.6 7.2zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1s-.6.7-.7.9-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.2.2-.4a.4.4 0 0 0 0-.4c-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2 4.7 4.7 0 0 0 1 2.5 10.6 10.6 0 0 0 4.1 3.6c.6.2 1 .4 1.4.5a3.3 3.3 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.1c.2-.3.2-.6.1-.8s-.2-.2-.4-.3z" fill="#fff"/></svg></li>
@@ -5649,7 +5650,7 @@ var scriptStartTime = Date.now();
       ? ['passspiel', 'bewegung', 'ballgewoehnung', 'torschuss', 'spielaufbau', 'zweikampf', 'koordination', 'torwart', 'kopfball']
       : ['ballgewoehnung', 'torschuss', 'bewegung', 'passspiel', 'zweikampf', 'spielaufbau', 'koordination', 'torwart', 'kopfball'];
     fallbackOrder = fallbackOrder.filter(function(k){ return gesperrt.indexOf(k) === -1; });
-    // v5.242: Themen ergänzen, in denen es für diese Kinderzahl passende Übungen gibt
+    // v5.243: Themen ergänzen, in denen es für diese Kinderzahl passende Übungen gibt
     var suitableOrder = fallbackOrder.filter(function(k){ return getSuitableExercises(tier, k, CURRENT_ORT, kinder).length; });
     if(suitableOrder.length){ fallbackOrder = suitableOrder; }
     if(recentCategories.length){
@@ -5740,7 +5741,7 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.242';
+  var APP_VERSION = '5.243';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
@@ -6574,7 +6575,7 @@ var scriptStartTime = Date.now();
     }
     return pool;
   }
-  // v5.242: Übungen, die zur Situation passen – Grundlage jeder Auswahl (neuer Plan, „Wechseln“, „Anpassen“): genug Kinder
+  // v5.243: Übungen, die zur Situation passen – Grundlage jeder Auswahl (neuer Plan, „Wechseln“, „Anpassen“): genug Kinder
   // (minKinder), am Ort machbar (nurHalle = braucht Wand oder Langbank) und kein Material, das im Materialraum fehlt.
   function getSuitableExercises(tier, category, ort, kinder){
     return getExercisePool(tier, category, ort).filter(function(v){
@@ -6973,7 +6974,7 @@ var scriptStartTime = Date.now();
   function markChangesSent(plan){ if(!plan){ return; } delete plan.abgestimmt; plan.sentSig = planSig(plan); if(!plan.recvBase){ plan.sentBase = planSkeletonPhases(plan); } persistIfTracked(plan); updateChangePending(plan); updateAbstimmCard(plan); }
   // v5.239: „Anpassen“ hat diese Übung getauscht, weil sie mit der neuen Kinderzahl nicht gut funktioniert (recalcPlanForAttendance)
   function isSwappedForCount(p){ return !!(UI_V3 && p && p.swappedFrom); }
-  // v5.242: Hinweis, wenn eine Übung im Plan mehr Kinder braucht, als da sind (im Thema gab es nichts Passendes)
+  // v5.243: Hinweis, wenn eine Übung im Plan mehr Kinder braucht, als da sind (im Thema gab es nichts Passendes)
   function tooFewKidsNotes(plan){
     return (plan.phases || []).filter(function(p){ return p && p.category && !p.hidden; }).map(function(p){
       var ex = getExercisePool(plan.tier, p.category).filter(function(v){ return v.title === p.title; })[0];
@@ -7916,7 +7917,7 @@ var scriptStartTime = Date.now();
     }
     return out + (on ? '</mark>' : '');
   }
-  // v5.242: Was „Wechseln“ anbietet: nur passende Übungen, dazu immer die aktuelle
+  // v5.243: Was „Wechseln“ anbietet: nur passende Übungen, dazu immer die aktuelle
   function offeredExercises(tier, category, kinder, phase){
     var suitable = getSuitableExercises(tier, category, CURRENT_ORT, kinder);
     return getExercisePool(tier, category).filter(function(v){
