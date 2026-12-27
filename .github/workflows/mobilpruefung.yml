@@ -1,7 +1,7 @@
 name: Mobil-Prüfung
 
 # Klickt die App bei jedem Pull Request auf iPhone SE (320 px), iPhone 13 mini und iPad durch und prüft auf
-# waagerechtes Scrollen, abgeschnittene Beschriftungen, Skriptfehler und die alte Oberfläche (UI_V2 = false).
+# waagerechtes Scrollen, abgeschnittene Beschriftungen und Skriptfehler.
 # Ergebnis: Zusammenfassung im Lauf, Fotos je Gerät und Ansicht als Download ("mobil-fotos").
 # Blockiert die Veröffentlichung nicht (die hängt nur an "Übungsbibliothek und Agent prüfen"), zeigt aber rot,
 # wenn etwas auffällt. Kostenlos (öffentliches Repository). Werkzeug: tools/mobilpruefung.mjs

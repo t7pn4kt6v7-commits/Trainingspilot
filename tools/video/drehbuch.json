@@ -280,8 +280,8 @@
     "#v2-material-btn",
     "#materials-grid",
     ".material-item",
-    "#v2-times-btn",
-    "#v2-times-done",
+    ".v2-sum",
+    ".ex-ctl-btn",
     "#v2-save-quick-btn",
     "#save-plan-confirm-btn"
    ],
