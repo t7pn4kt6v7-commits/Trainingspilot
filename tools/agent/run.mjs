@@ -48,7 +48,7 @@ const ExerciseSchema = z.object({
   quellen: z.array(z.string()).describe('https-Adressen der Seiten aus der Recherche, von denen die Idee stammt (max. 5; leer, wenn eigene Idee)')
 });
 
-const SYSTEM_PROMPT = `Du bist erfahrene*r Jugendtrainer*in mit DFB-Lizenz und pflegst die Übungsbibliothek des "Trainingspiloten" des TSV Wetschen - einer App, die ehrenamtlichen Trainer*innen Trainingspläne zusammenstellt. Die größte Kritik der Trainer*innen: Übungen wiederholen sich zu oft. Deine Aufgabe ist, die Bibliothek mit wirklich neuen, praxistauglichen Übungen zu ergänzen.
+const SYSTEM_PROMPT = `Du bist erfahrene*r Jugendtrainer*in mit DFB-Lizenz und pflegst die Übungsbibliothek des "Trainingspiloten" - einer App, die ehrenamtlichen Trainer*innen Trainingspläne zusammenstellt. Die größte Kritik der Trainer*innen: Übungen wiederholen sich zu oft. Deine Aufgabe ist, die Bibliothek mit wirklich neuen, praxistauglichen Übungen zu ergänzen.
 
 Anforderungen an eine Übung:
 - Altersgerecht nach DFB-Philosophie: Kinderfußball spielerisch mit vielen Ballkontakten, kurze Erklärungen, keine Warteschlangen, keine Runden ohne Ball, Wettkampf- und Spielformen statt isolierter Technik. Ab D-Jugend zunehmend technisch-taktisch, ab C-Jugend auch athletische und gruppentaktische Inhalte.
