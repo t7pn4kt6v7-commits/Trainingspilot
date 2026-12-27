@@ -32,8 +32,9 @@
   **In der App (seit v5.235):** Knopf „Video“ neben „Infos & App einrichten“ (Wunsch des Nutzers, `openVideoV2`), Vollbild mit antippbaren Themen.
   Austauschen ohne neue Version: `video/erklaervideo.mp4`, `video/start.jpg` und `video/kapitel.json` (Startzeit `ab` in Sekunden, `titel`) ersetzen.
   Dieser Film stammt nicht aus `tools/video/`, sondern aus den Projektdateien (`erklaervideo/entwurf-8/`). `pages.yml` läuft immer in der Fassung von `main`.
-- Die vereinfachte Oberfläche hängt am Schalter `UI_V2` in `index.html`; mit `UI_V2 = false`
-  muss die alte Oberfläche unverändert funktionieren.
+- **Es gibt nur noch eine Oberfläche (seit v5.252, Entscheidung des Nutzers):** Die frühere Oberfläche und die Schalter `UI_V2`/`UI_V3` sind entfernt, ebenso
+  ihre längst unsichtbaren Teile (Bewerten/Kommentieren an der Übung, Taschenmodus, bunte Zeitleiste, Fenster „Zeiten anpassen“, Wischen zum Auslassen).
+  Zurück geht es nur über den Git-Verlauf (v5.251). Die Klassen `.ui-v2`/`.ui-v3` an `<html>` bleiben: An ihnen hängt die gesamte Gestaltung.
 - **Prozesshaus** (`haus.html`, …/Trainingspilot/haus.html): Überblick über Systeme, Abläufe und Konten mit Links.
   Kommen Systeme, Workflows, Konten oder Bereiche hinzu oder fallen weg, dort mitpflegen.
 - **Übungskatalog** (`uebungen.html`, …/Trainingspilot/uebungen.html bzw. /test/uebungen.html): alle Übungen mit Bild, Aufbau, Ablauf und
@@ -59,6 +60,18 @@
   Nur wenn keine Übung und kein Abschlussspiel mehr im Plan ist, werden sie mit verteilt.
 - Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
 
+## Kein Vereinsbezug (seit v5.250, Entscheidung des Nutzers)
+- Die App gehört zu keinem Verein. In App, Übungen, Link-Vorschau, Video, Begleitseiten und Impressum steht nirgends ein Vereinsname oder Wappen.
+  Die gemeinsamen Rufe sprechen das Team an („Auf geht’s, Team!“, `CLUB_NAME`). `neutralizeClub` stellt ältere gespeicherte Pläne beim Lesen um,
+  Vereinsnamen aus geteilten Links werden nicht übernommen.
+
+## Datenschutz und Impressum (seit v5.251)
+- Link „Datenschutz“ unter der Startseite öffnet `openPrivacy`. Der Text muss zu dem passen, was die App wirklich tut: Kommt ein Dienst, ein Speicherort
+  oder ein Sende-Weg dazu, dort mitändern. Er verspricht, dass E-Mails nach Erledigung gelöscht werden.
+  Die E-Mail-Adresse dort ist eine verborgene Adresse von iCloud+ (Wunsch des Nutzers): keine echte Adresse in die App schreiben.
+- Ein Impressum fehlt noch: Der Nutzer möchte die private Anschrift nicht veröffentlichen, eine andere zustellfähige gibt es noch nicht.
+  Kommt es dazu, heißt der Link „Impressum & Datenschutz“.
+
 ## Quelle je Übung (seit v5.234)
 - Am Ende jeder geöffneten Übung steht „Quelle: …“, abgeleitet aus `sources` oder `quelle` (`exerciseSourceLabel`, `exerciseSourceFor`). `exercises.mjs check` verlangt eins von beiden.
 - Ohne Beleg nie nachträglich einen Verband eintragen. 149 ältere Übungen hatten keine Quelle und tragen „Eigene Übung“ oder „Bekanntes Kinderspiel“.
@@ -78,8 +91,7 @@
   Wortlaut in der App überall nur „© 2026 Hennes Liethmann. Alle Rechte vorbehalten.“ – kein Verbot der Weitergabe: Die App darf jede*r gern weitergeben, die Rechte bleiben allein bei Hennes Liethmann.
   Das Kopieren der App bleibt verboten; beides steht ausdrücklich in `LICENSE`.
 
-## Gestaltung (UI_V3, seit v5.177)
-- Schalter `UI_V3` in `index.html` (nur zusammen mit `UI_V2`); `false` = Gestaltung von v5.176.
+## Gestaltung (seit v5.177)
 - **Symbole:** Linien-Symbole aus Lucide (ISC-Lizenz), eingebettet in `V3_ICONS`. Neue Knöpfe dürfen
   ein Emoji am Textanfang haben – `v3Decorate` ersetzt es über `V3_LEAD` durch das passende Symbol;
   neue Emojis dort eintragen (für Zeilen im Info-Panel in `V3_FEAT`). In `<option>`-Texten keine Emojis (dort sind keine Symbole möglich).
@@ -108,7 +120,7 @@
   Prüfung: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`.
 - **Bildunterschriften (seit v5.237):** stehen als Text unter dem Übungsbild (`sceneWrapHtml`), im Bild nur in der Großansicht.
 - **Startfoto nicht beschneiden und nicht verzerren** (Wunsch des Nutzers, 26.12.2026).
-- **Lesbarkeit:** Orange `--cone` in UI_V3 ist `#C94814`, damit weiße Schrift darauf genug Kontrast hat (4,75:1); nicht wieder aufhellen. Text nicht unter 12,5 px.
+- **Lesbarkeit:** Orange `--cone` ist `#C94814`, damit weiße Schrift darauf genug Kontrast hat (4,75:1); nicht wieder aufhellen. Text nicht unter 12,5 px.
 - **Schrift:** Blockschrift (Anton) nur für „Trainingspilot“, sonst Work Sans in normaler Schreibung.
 
 ## Zurückgestellte Ideen (bewusst nicht umgesetzt, Stand v5.212)

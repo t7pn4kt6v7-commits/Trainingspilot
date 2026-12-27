@@ -27,6 +27,8 @@ jobs:
   build:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
+    outputs:
+      paket: ${{ steps.paket1.outcome == 'success' && 'github-pages' || 'github-pages-2' }}
     steps:
       - name: Produktiv (main) holen
         uses: actions/checkout@v7
@@ -98,8 +100,19 @@ jobs:
           touch _site/.nojekyll
           echo "Produktiv: $(grep -o "var APP_VERSION = '[0-9.]*'" prod/index.html)" >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-pages-artifact@v5
+      # Zweiter Versuch, falls GitHub beim Hochladen hängt (26.12.2026: „FinalizeArtifact: ETIMEDOUT“).
+      # Eigener Name, weil vom ersten Versuch ein Rest unter „github-pages“ liegen kann.
+      - name: Paket hochladen
+        id: paket1
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v5
         with:
+          path: _site
+      - name: Paket hochladen (zweiter Versuch)
+        if: steps.paket1.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-2
           path: _site
 
   deploy:
@@ -114,3 +127,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.paket }}
