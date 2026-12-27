@@ -31,7 +31,7 @@
   Funktionen** den Hinweis der Prüfung beachten (Drehbuch anpassen oder „bewusst nicht“ eintragen). 
   **In der App (seit v5.235):** Knopf „Video“ neben „Infos & App einrichten“ (Wunsch des Nutzers, `openVideoV2`), Vollbild mit antippbaren Themen.
   Austauschen ohne neue Version: `video/erklaervideo.mp4`, `video/start.jpg` und `video/kapitel.json` (Startzeit `ab` in Sekunden, `titel`) ersetzen.
-  Dieser Film stammt nicht aus `tools/video/`, sondern aus den Projektdateien (`erklaervideo/entwurf-7/`). `pages.yml` läuft immer in der Fassung von `main`.
+  Dieser Film stammt nicht aus `tools/video/`, sondern aus den Projektdateien (`erklaervideo/entwurf-8/`). `pages.yml` läuft immer in der Fassung von `main`.
 - Die vereinfachte Oberfläche hängt am Schalter `UI_V2` in `index.html`; mit `UI_V2 = false`
   muss die alte Oberfläche unverändert funktionieren.
 - **Prozesshaus** (`haus.html`, …/Trainingspilot/haus.html): Überblick über Systeme, Abläufe und Konten mit Links.
@@ -55,6 +55,8 @@
   `getSuitableExercises`: Kinderzahl (`minKinder`), Ort (`halle`, `nurHalle`), Material (`UNCONFIRMED_MATERIALS`). Neue Auswahlstellen nie direkt über `getExercisePool` bauen.
   Hat ein gewähltes Thema nichts Passendes, nimmt ein neuer Plan die Übung mit der kleinsten Mindestzahl, und der Plan weist darauf hin (`tooFewKidsNotes`).
 - **Eigene Zeiten:** Jede Stelle, die eine Dauer von Hand ändert, ruft `markManualDuration` auf, sonst verteilt `recomputeVisibleDurations` sie neu.
+- **Auslassen (seit v5.249):** Begrüßung und Abschlusskreis behalten ihre Zeit; frei werdende Minuten gehen nur an Übungen und Abschlussspiel (Wunsch des Nutzers).
+  Nur wenn keine Übung und kein Abschlussspiel mehr im Plan ist, werden sie mit verteilt.
 - Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
 
 ## Quelle je Übung (seit v5.234)
@@ -90,16 +92,20 @@
 - **Startflug (`#startflug`, seit v5.236):** Beim Öffnen fliegt das Flugzeug einmal um den Ball (knapp 3 s, Tipp überspringt). Entfällt bei
   geteilten Plänen, laufendem Training, reduzierter Bewegung und beim Neuladen im selben Fenster (`sessionStorage`
   `trainingspilot:startflug`; Prüfwerkzeuge setzen den Wert vorab). Er darf den Weg zurück ins laufende Training nie verzögern.
-- **Farben mit fester Rolle:** Orange nur für die Hauptaktion, Gelb für Auswahl/Hervorhebung,
+- **Farben mit fester Rolle:** Orange nur für die Hauptaktion (einzige Ausnahme seit v5.247, Wahl des Nutzers: Rand und Abspielkreis am Knopf „Video“, nie ganz orange), Gelb für Auswahl/Hervorhebung,
   Grün für Flächen, Schwarz als Seitenhintergrund. Rundungen: 10 / 14 / 20 px und Pille.
 - **Auf-/Zuklappen der Übungskarte (seit v5.233):** nur ein Pfeil ohne Text, oben im Kopf waagerecht mittig wie der Pfeil am Ende der Übung, ohne eigene Zeile
   (Wunsch des Nutzers). Bis 350 px Breite sitzt er etwas weiter rechts, weil „ABSCHLUSSSPIEL“ sonst anstößt.
 - **Laufendes Training (seit v5.237):** Zeit links, „Weiter“ rechts, kein Uhrkreis: Die nächste Übung mit Bild muss ohne Scrollen sichtbar sein.
   Startfoto, Eingaben und gespeicherte Pläne sind so lange ausgeblendet (`.wrap:has(#result .tmv2)`). Der Signalhinweis steht nur bei der ersten Übung, Warnungen immer.
-- **Signal im Training (seit v5.240, Entscheidung des Nutzers):** Nebelhorn (`tools/nebelhorn/README.md`), nur solange die App offen ist; der Bildschirm bleibt
-  immer an (Wake Lock). Beim Verlassen, Sperren oder Schließen sofort Ruhe (`silenceSignal`), beim Zurückkommen stimmt die Uhr, ein verpasster Wechsel steht
-  ohne Ton da. Keine Tonspur im Hintergrund wieder einbauen: Sperren und Wegklicken kann eine Web-App nicht unterscheiden. Alle Töne laufen über
-  *einen* AudioContext (`sessionAudioCtx`), weil das iPhone einen neuen ohne Tipp stumm lässt. Prüfung: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`.
+- **Signal im Training (v5.240, geändert v5.246, Entscheidung des Nutzers):** Nebelhorn (`tools/nebelhorn/README.md`). Zu unterscheiden sind „Handy nach dem Start
+  in die Tasche stecken“ (Horn muss kommen) und „App schließen“ (Ruhe). Handy/Tablet (`SIGNAL_POCKET`): Tonspur aus dem Zeitplan (`refreshTrack`), sie läuft bei
+  gesperrtem Bildschirm weiter und endet mit der App oder dem Training. Computer: keine Tonspur, beim Wegklicken sofort Ruhe (`silenceSignal`).
+  Grenze: Sperren und „nur zum Home-Bildschirm wechseln“ kann eine Web-App nicht unterscheiden. Solange die App offen ist, bleibt der Bildschirm an (Wake Lock).
+  Ein verpasster Wechsel steht ohne Ton da. Kurze Töne laufen über *einen* AudioContext (`sessionAudioCtx`), weil das iPhone einen neuen ohne Tipp stumm lässt.
+  Die Spur ist unkomprimiertes WAV (`HORN_PCM`, seit v5.248), kein MP3: Mit der MP3-Spur aus v5.246 meldete der Nutzer am iPhone „Horn sofort, beim Sperren weg“
+  (Ursache nicht eindeutig belegt). „Signal testen“ (nur Testumgebung) zeigt nach dem Entsperren, wie lange der Ton gesperrt weiterlief.
+  Prüfung: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`.
 - **Bildunterschriften (seit v5.237):** stehen als Text unter dem Übungsbild (`sceneWrapHtml`), im Bild nur in der Großansicht.
 - **Startfoto nicht beschneiden und nicht verzerren** (Wunsch des Nutzers, 26.12.2026).
 - **Lesbarkeit:** Orange `--cone` in UI_V3 ist `#C94814`, damit weiße Schrift darauf genug Kontrast hat (4,75:1); nicht wieder aufhellen. Text nicht unter 12,5 px.
