@@ -64,6 +64,12 @@
   Die gemeinsamen Rufe sprechen das Team an („Auf geht’s, Team!“, `CLUB_NAME`). `neutralizeClub` stellt ältere gespeicherte Pläne beim Lesen um,
   Vereinsnamen aus geteilten Links werden nicht übernommen.
 
+## Datenschutz und Impressum (seit v5.251)
+- Link „Datenschutz“ unter der Startseite öffnet `openPrivacy`. Der Text muss zu dem passen, was die App wirklich tut: Kommt ein Dienst, ein Speicherort
+  oder ein Sende-Weg dazu, dort mitändern. Er verspricht, dass Rückmeldungen per E-Mail nach Erledigung gelöscht werden.
+- Ein Impressum fehlt noch: Der Nutzer möchte die private Anschrift nicht veröffentlichen, eine andere zustellfähige gibt es noch nicht.
+  Kommt es dazu, heißt der Link „Impressum & Datenschutz“.
+
 ## Quelle je Übung (seit v5.234)
 - Am Ende jeder geöffneten Übung steht „Quelle: …“, abgeleitet aus `sources` oder `quelle` (`exerciseSourceLabel`, `exerciseSourceFor`). `exercises.mjs check` verlangt eins von beiden.
 - Ohne Beleg nie nachträglich einen Verband eintragen. 149 ältere Übungen hatten keine Quelle und tragen „Eigene Übung“ oder „Bekanntes Kinderspiel“.
