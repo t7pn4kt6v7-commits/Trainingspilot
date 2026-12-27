@@ -68,6 +68,7 @@
 ## Datenschutz und Impressum (seit v5.251)
 - Link „Impressum & Datenschutz“ unter der Startseite öffnet `openPrivacy`. Der Text muss zu dem passen, was die App wirklich tut: Kommt ein Dienst, ein Speicherort
   oder ein Sende-Weg dazu, dort mitändern. Er verspricht, dass E-Mails nach Erledigung gelöscht werden.
+  „Deine Rechte“ bleibt kurz und sachlich (Wunsch des Nutzers, v5.255), aber drin: Der Hinweis ist vorgeschrieben (Art. 13 DSGVO).
   Die E-Mail-Adresse dort ist eine verborgene Adresse von iCloud+ (Wunsch des Nutzers): keine echte Adresse in die App schreiben.
 - **Impressum seit v5.254 bewusst ohne Anschrift** (Entscheidung des Nutzers, 27.12.2026, Hinweis auf das Restrisiko ist gegeben): nur Name und
   verborgene E-Mail-Adresse. Private Anschrift nie eintragen und nicht erneut danach fragen.
