@@ -3,7 +3,10 @@ name: Übungsbibliothek und Agent prüfen
 on:
   # Läuft auch für *.html und alle Workflows, weil "Veröffentlichen (Produktiv + Test)" erst
   # nach dieser Prüfung startet (siehe pages.yml).
+  # Push nur auf main/test: Arbeitsbranches prüft schon der Pull Request, sonst käme jede
+  # Fehlermeldung doppelt per E-Mail.
   push:
+    branches: [main, test]
     paths: ['data/exercises/**', '*.html', 'tools/**', 'pwa/**', 'video/**', '.github/workflows/**']
   pull_request:
     paths: ['data/exercises/**', '*.html', 'tools/**', 'pwa/**', 'video/**', '.github/workflows/**']
