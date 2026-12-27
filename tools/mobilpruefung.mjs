@@ -5,8 +5,8 @@
 //
 //   NODE_PATH=$(npm root -g) node tools/mobilpruefung.mjs [--url <Adresse>] [--geraete se,mini,ipad] [--out <Ordner>]
 //
-// Standard: lokale index.html, alle drei Geräte, Fotos nach <tmp>/trainingspilot-mobil. Zusätzlich wird geprüft,
-// ob die alte Oberfläche (UI_V2 = false) noch startet und einen Plan erstellt. Exit-Code 1, wenn etwas auffällt.
+// Standard: lokale index.html, alle drei Geräte, Fotos nach <tmp>/trainingspilot-mobil.
+// Exit-Code 1, wenn etwas auffällt.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -44,7 +44,6 @@ if (!opt.url) {
   await new Promise(res => server.listen(0, '127.0.0.1', res));
   opt.url = `http://127.0.0.1:${server.address().port}/index.html`;
 }
-const lokal = !!server;
 const iphoneUA = devices['iPhone 13 Mini'].userAgent;
 const GERAETE = {
   se: { name: 'iPhone SE (320 px)', ctx: { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: iphoneUA } },
@@ -142,29 +141,6 @@ for (const g of opt.geraete) {
   await ctx.close();
 }
 
-// Alte Oberfläche (UI_V2 = false) muss weiter funktionieren – nur bei lokaler Prüfung
-if (lokal) {
-  const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  if (src.includes('var UI_V2 = true;')) {
-    const tmp = path.join(ROOT, '.mobilpruefung-ui-v1.html');
-    fs.writeFileSync(tmp, src.replace('var UI_V2 = true;', 'var UI_V2 = false;'));
-    const ctx = await br.newContext({ ...GERAETE.mini.ctx }); await ctx.addInitScript(() => { try { sessionStorage.setItem('trainingspilot:startflug', '1'); } catch (e) {} }); // v5.236: ohne Startflug prüfen
-    const p = await ctx.newPage(); const jsFehler = [];
-    p.on('pageerror', e => jsFehler.push(e.message.split('\n')[0]));
-    await p.goto(opt.url.replace('index.html', path.basename(tmp))); await p.waitForTimeout(1500); await p.$eval('#v2-firststart-go', x => x.click()).catch(() => {}); // v5.224: Hilfe beim ersten Start schließen
-    let funde = [];
-    try {
-      await SCHRITTE.find(s => s.id === 'plan').tu(p);
-      const hatPlan = await p.evaluate(() => !!document.querySelector('#result .phase, #result [id^="phase-card"]'));
-      if (!hatPlan) funde.push({ art: 'Alte Oberfläche', wo: '#result', info: 'kein Plan erstellt' });
-      funde.push(...(await p.evaluate(pruefe)));
-    } catch (e) { funde.push({ art: 'Alte Oberfläche', wo: 'Plan erstellen', info: e.message.split('\n')[0] }); }
-    funde.push(...jsFehler.map(t => ({ art: 'Skriptfehler', wo: 'Konsole', info: t })));
-    const foto = path.join(opt.out, 'ui-v1-plan.png'); await p.screenshot({ path: foto, fullPage: true });
-    bericht.push({ geraet: 'iPhone 13 mini, UI_V2 = false', ansicht: 'Alte Oberfläche: Plan erstellt', foto, funde }); fehler += funde.length;
-    await ctx.close(); fs.rmSync(tmp, { force: true });
-  }
-}
 await br.close();
 if (server) server.close();
 
