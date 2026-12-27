@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.253</title>
+<title>Trainingspilot v5.254</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot
-  Version: 5.253 (Stand: siehe Chat-Verlauf)
+  Version: 5.254 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.254 - Impressum (Name, E-Mail, ohne Anschrift) im Fenster openPrivacy ergaenzt, Link heisst jetzt Impressum
+         & Datenschutz.
   v5.253 - Datenschutzerklaerung: verborgene E-Mail-Adresse, Text ohne Bewertungen und GitHub-Rueckmeldung (gibt
          es in der Oberflaeche nicht mehr).
   v5.252 - Alte, abgeschaltete Oberfläche entfernt (Schalter UI_V2/UI_V3 samt altem Plan- und
@@ -2297,6 +2299,7 @@
   .privacy-link{display:block;margin:0 auto;min-height:44px;padding:10px 16px;border:0;background:none;color:inherit;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
   .privacy-sheet{overflow-wrap:anywhere;}
   .v2-sheet.privacy-sheet h3{font-family:'Work Sans',sans-serif;font-weight:700;font-size:21px;line-height:1.25;text-transform:none;letter-spacing:0;color:#20291F;margin:4px 0 8px;}
+  .v2-sheet.privacy-sheet p + h3{margin-top:24px;}
   .privacy-sheet h4{font-family:'Work Sans',sans-serif;font-weight:700;font-size:16px;line-height:1.3;text-transform:none;letter-spacing:0;color:var(--pitch);margin:16px 0 3px;}
   .privacy-sheet p{margin:0 0 8px;font-size:16px;line-height:1.5;color:#20291F;}
   .privacy-sheet a{color:var(--pitch);text-underline-offset:3px;}
@@ -3555,7 +3558,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.253</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.254</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -3569,7 +3572,7 @@
         <ul class="intro-feature-list">
           <!-- Pflege: Bei jeder neuen Funktion hier eine Zeile ergänzen bzw. anpassen (siehe CLAUDE.md).
                Die Zahl der Übungen wird beim Laden aus der Übungsbibliothek gezählt (fillAboutCounts). -->
-          <li>🔓 Keine Anmeldung, kein Konto, keine Cookies – was die App speichert, steht unter „Datenschutz“ ganz unten auf der Startseite</li>
+          <li>🔓 Keine Anmeldung, kein Konto, keine Cookies – was die App speichert, steht unter „Impressum &amp; Datenschutz“ ganz unten auf der Startseite</li>
           <li>⚽ Für U6 bis U19, orientiert an DFB &amp; NFV</li>
           <li>🔀 <span id="about-ex-count">Über 190</span> Übungen in 10 Schwerpunkten – ein Wiederholungsschutz sorgt für Abwechslung<span id="about-ex-new"></span></li>
           <li>🎯 Themen mit ＋ wählen und mit × wieder entfernen – oder keins wählen, dann sucht die App ein passendes Thema aus und sagt im Plan, welches. Je Thema eine Übung, dazu Aufwärmen und Abschlussspiel</li>
@@ -3708,7 +3711,7 @@
 
   <div id="result"></div>
   <!-- Nur auf der Startseite sichtbar: Sobald in #result ein Plan steht, blendet die CSS-Regel .start-copyright die Zeile aus. -->
-  <p class="start-copyright"><span>© 2026 Hennes Liethmann</span><span class="start-copyright-dot"> · </span><span>Alle Rechte vorbehalten</span><button type="button" class="privacy-link" id="privacy-link">Datenschutz</button></p>
+  <p class="start-copyright"><span>© 2026 Hennes Liethmann</span><span class="start-copyright-dot"> · </span><span>Alle Rechte vorbehalten</span><button type="button" class="privacy-link" id="privacy-link">Impressum &amp; Datenschutz</button></p>
 
 </div>
 
@@ -5530,14 +5533,14 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.253';
+  var APP_VERSION = '5.254';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
   // technischen Changelog weiter unten, das für Entwicklungszwecke gedacht ist. Wird beim
   // Update-Check per einfachem Marker-Block ausgelesen und im Update-Popup angezeigt.
   // USER_CHANGELOG_START
-  // - Datenschutz: Ganz unten auf der Startseite steht jetzt, was die App speichert und was nicht
+  // - Impressum & Datenschutz: Ganz unten auf der Startseite erfährst du, wer die App verantwortet und was sie speichert
   // - Trainingspilot ist jetzt für alle Vereine neutral: Kein Vereinsname mehr im Plan, der gemeinsame Ruf heißt „Auf geht’s, Team!“
   // - Übung auslassen: Die freie Zeit geht jetzt nur an die übrigen Übungen und das Abschlussspiel, Begrüßung und Abschluss bleiben kurz
   // - Der Knopf „Video“ auf der Startseite ist jetzt leichter zu finden
@@ -5874,8 +5877,9 @@ var scriptStartTime = Date.now();
 
   // ===================== Übungsvorschläge (Senden-Icon an der Kommentarzeile + "Neue Übung
   // für diese Phase vorschlagen") =====================
-  // v5.251: Datenschutzerklärung. Der Text beschreibt genau, was die App tut - kommt ein Dienst, ein Speicherort oder ein
-  // Sende-Weg dazu, muss er hier mitgeändert werden (siehe CLAUDE.md). Ein Impressum fehlt noch bewusst (Anschrift offen).
+  // v5.251: Impressum und Datenschutzerklärung. Der Text beschreibt genau, was die App tut - kommt ein Dienst, ein Speicherort oder ein
+  // Sende-Weg dazu, muss er hier mitgeändert werden (siehe CLAUDE.md). Seit v5.254 mit
+  // Impressum, bewusst ohne Anschrift (Entscheidung des Nutzers).
   function openPrivacy(opener){
     var adr = 'treibgut.freesie.6k@icloud.com'; // verborgene Adresse (iCloud+), leitet an das Postfach des Rechteinhabers weiter
     var mail = '<a href="mailto:' + adr + '">' + adr + '</a>';
@@ -5883,9 +5887,11 @@ var scriptStartTime = Date.now();
     ov.className = 'v2-sheet-overlay';
     ov.innerHTML = '<div class="v2-sheet privacy-sheet" role="dialog" aria-modal="true" aria-labelledby="privacy-title" tabindex="-1">' +
       '<div class="v2-sheet-grab" aria-hidden="true"></div>' +
-      '<h3 id="privacy-title">Datenschutz</h3>' +
+      '<h3 id="privacy-title">Impressum</h3>' +
+      '<p><b>Verantwortlich für diese App und den Datenschutz</b><br>Hennes Liethmann<br>E-Mail: ' + mail + '</p>' +
+      '<p>Trainingspilot ist ein privates, kostenloses Angebot ohne Werbung.</p>' +
+      '<h3>Datenschutz</h3>' +
       '<p><b>Kurz gesagt:</b> kein Konto, keine Cookies, keine Werbung, keine Auswertung deiner Nutzung.</p>' +
-      '<h4>Verantwortlich</h4><p>Hennes Liethmann<br>E-Mail: ' + mail + '</p>' +
       '<h4>Was auf deinem Gerät bleibt</h4><p>Gespeicherte Pläne, deine letzten Eingaben und zuletzt genutzte Übungen liegen nur in deinem Browser. Wir können sie nicht sehen. Du löschst sie, indem du in den Browser-Einstellungen die Websitedaten löschst.</p>' +
       '<h4>Beim Öffnen der App</h4><p>Die App liegt bei GitHub Pages (GitHub B.V., Niederlande, und GitHub, Inc., USA). GitHub speichert dabei deine IP-Adresse aus Sicherheitsgründen. Ohne diese Übertragung lässt sich die App nicht laden (Art. 6 Abs. 1 f DSGVO, Interesse an einem sicheren Betrieb). Für die USA ist GitHub nach dem EU-US-Datenschutzrahmen zertifiziert. Mehr dazu: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutz bei GitHub (Englisch)</a></p>' +
       '<h4>Wenn du einen Plan teilst</h4><p>Der Plan steckt im Link: Datum, Altersklasse, Anzahl der Kinder und Übungen, keine Namen. Wer den Link hat, kann ihn lesen. An uns wird nichts geschickt.</p>' +
