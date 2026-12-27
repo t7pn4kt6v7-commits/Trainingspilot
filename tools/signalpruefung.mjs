@@ -5,7 +5,7 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const foto = process.argv.includes('--foto') ? process.argv[process.argv.indexOf('--foto') + 1] : null;
-const srv = http.createServer((q, r) => fs.readFile(path.join(root, decodeURIComponent(q.url.split(/[?#]/)[0])), (e, b) => {
+const srv = http.createServer((q, r) => fs.readFile(path.join(root, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/^\/test\//, '/')), (e, b) => {
   if (e) { r.statusCode = 404; r.end(); return; }
   r.setHeader('content-type', q.url.includes('.html') ? 'text/html' : 'application/octet-stream'); r.end(b);
 })).listen(0);
@@ -93,18 +93,17 @@ await h.addInitScript(() => {
   window.__weg = v => { versteckt = v; document.dispatchEvent(new Event('visibilitychange')); };
   window.__horn = 0; const s0 = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...a) { window.__horn++; return s0.apply(this, a); };
-  const u0 = URL.createObjectURL; URL.createObjectURL = b => { if (b.type === 'audio/mpeg') window.__spur = b; return u0.call(URL, b); };
-  // Beginn jedes Horns in der Spur (Sekunden): erster Block mit Ton nach mindestens 1 s Stille
+  const u0 = URL.createObjectURL; URL.createObjectURL = b => { if (b.type === 'audio/wav') window.__spur = b; return u0.call(URL, b); };
+  // Beginn jedes Horns in der Spur (Sekunden): erster Ton nach mindestens 1 s Stille
   window.__hoerner = async () => {
-    const b = new Uint8Array(await window.__spur.arrayBuffer()), r = []; let still = 99;
-    for (let i = 0; i < b.length; i += 96) { let ton = false; for (let k = 5; k < 96; k++) if (b[i + k]) { ton = true; break; }
-      if (ton) { if (still > 40) r.push(+(i / 96 * 0.024).toFixed(1)); still = 0; } else still++; }
+    const b = new Uint8Array(await window.__spur.arrayBuffer()).subarray(44), r = []; let still = 1e6;
+    for (let i = 0; i < b.length; i++) { if (Math.abs(b[i] - 128) > 8) { if (still > 8000) r.push(+(i / 8000).toFixed(1)); still = 0; } else still++; }
     return r;
   };
   // Lautstärke in einem Ausschnitt der Spur, wirklich dekodiert
   window.__laut = async (von, bis) => {
-    const c = new OfflineAudioContext(1, 1, 24000), f = s => Math.round(s / 0.024) * 96;
-    const d = (await c.decodeAudioData(await window.__spur.slice(f(von), f(bis)).arrayBuffer())).getChannelData(0);
+    const c = new OfflineAudioContext(1, 1, 8000);
+    const d = (await c.decodeAudioData(await window.__spur.arrayBuffer())).getChannelData(0).subarray(von * 8000, bis * 8000);
     return +Math.sqrt(d.reduce((x, y) => x + y * y, 0) / d.length).toFixed(3);
   };
 });
@@ -127,16 +126,30 @@ await q.evaluate(() => { window.__vor(420000); window.__weg(false); }); await wq
 const hz2 = await q.evaluate(() => window.__hoerner());
 pruefe('Handy nach 7 Min. entsperrt: Hinweis aktuell, nächste Hörner richtig, kein Doppelton', /ist seit/.test(m.text) && m.einzeln === 0 && hz2.length < hz.length && Math.abs(hz2[0] - (hz[3] - 424)) < 5, [m.text, hz2.slice(0, 3), hz.slice(3, 5)]);
 await q.tap('#tm-signal-next-btn'); await wq(1000); m = await lh();
-await q.evaluate(r => window.__vor(r * 1000 - 1500), sek(m.uhr)); await wq(200); await q.evaluate(() => window.__weg(false)); await wq(3500);
+await q.evaluate(r => window.__vor(r * 1000 - 2500), sek(m.uhr)); await wq(200); await q.evaluate(() => window.__weg(false)); await wq(3500);
 const vorTipp = await q.evaluate(() => window.__hoerner());
 await q.tap('#tm-signal-text'); await wq(800); const nachTipp = await q.evaluate(() => window.__hoerner());
-pruefe('Tipp während des Horns: Ruhe, spätere Hörner bleiben am Platz', vorTipp[0] < 2 && nachTipp[0] > 30 && Math.abs(vorTipp.find(x => x > 30) - nachTipp[0] - 4.5) < 2, [vorTipp.slice(0, 4), nachTipp.slice(0, 2)]);
+pruefe('Tipp während des Horns: Ruhe, spätere Hörner bleiben am Platz', vorTipp[0] < 2.6 && nachTipp[0] > 30 && Math.abs(vorTipp.find(x => x > 30) - nachTipp[0] - 4.5) < 2, [vorTipp.slice(0, 4), nachTipp.slice(0, 2)]);
 await q.tap('#tm-signal-next-btn'); await wq(1000);
 await q.tap('#tmv2-menu-btn'); await q.tap('#tm-pause-btn'); await wq(1000); pruefe('Handy: Pause hält die Tonspur an', !(await lh()).spielt.length);
 await q.tap('#tmv2-menu-btn'); await q.tap('#tm-pause-btn'); await wq(1000); pruefe('Handy: Fortsetzen startet sie wieder', (await lh()).spielt.length === 1);
-await q.evaluate(() => { window.__weg(true); window.dispatchEvent(new Event('pagehide')); }); await wq(500); pruefe('Handy: App geschlossen, Ruhe', !(await lh()).spielt.length);
-await q.evaluate(() => window.__weg(false)); await wq(1200); pruefe('Handy: wieder da, Tonspur läuft', (await lh()).spielt.length === 1);
+await q.evaluate(() => { window.__weg(true); window.dispatchEvent(new Event('pagehide')); }); await wq(500); pruefe('Handy: Sperren mit pagehide hält die Spur nicht an', (await lh()).spielt.length === 1);
+await q.evaluate(() => window.__weg(false)); await wq(1200);
 await q.tap('#tmv2-menu-btn'); await q.tap('#tm-end-btn'); await q.tap('#tm-end-btn'); await wq(1200); pruefe('Handy: Training beendet, Ruhe', !(await lh()).spielt.length);
+// „Signal testen“ (nur Testumgebung), auch bei angehaltenem Training: erst Stille, Ergebnis nach dem Entsperren
+await q.goto(`http://localhost:${srv.address().port}/test/index.html`); await wq(1200);
+await q.$eval('#v2-firststart-go', x => x.click()).catch(() => {});
+await q.$eval('#generate-btn', x => x.click()); await wq(1200);
+await q.$eval('#quick-start-btn', x => x.scrollIntoView({ block: 'center' })); await q.tap('#quick-start-btn'); await wq(800);
+if (await q.$('#tmv2-menu-btn') === null) { await q.tap('#quick-start-btn'); } await wq(1200);
+await q.tap('#tmv2-menu-btn'); await q.tap('#tm-pause-btn'); await wq(800);
+await q.tap('#tmv2-menu-btn'); await q.tap('#tmv2-signaltest-btn'); await wq(2000);
+const box = () => q.$eval('#signaltest-box', x => x.textContent).catch(() => '');
+const b1 = await box(); if (foto) await q.screenshot({ path: foto.replace('.png', '-test.png') });
+pruefe('Signaltest bei Pause: kein Horn sofort, Spur läuft', /Jetzt sperren/.test(b1) && (await lh()).einzeln === 0 && (await lh()).spielt.length === 1, b1);
+await q.evaluate(() => window.__weg(true)); await wq(16000); await q.evaluate(() => window.__weg(false)); await wq(600);
+const b2 = await box(); pruefe('Signaltest: Ergebnis nach dem Entsperren', /Gesperrt 1[67] s, Ton lief 1[5-7] s weiter/.test(b2), b2);
+await q.evaluate(() => { window.__vor(45000); document.querySelectorAll('audio').forEach(a => { if (!a.paused) a.currentTime = a.duration - 0.5; }); }); await wq(2500); pruefe('Signaltest vorbei: Training bleibt angehalten', !(await lh()).spielt.length && /Pausiert/.test((await lh()).hinweis), (await lh()).hinweis);
 pruefe('Handy: keine JavaScript-Fehler', !js.length, js);
 await br.close(); srv.close();
 process.exit(fehler ? 1 : 0);
