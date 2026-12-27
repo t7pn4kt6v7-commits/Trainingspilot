@@ -261,9 +261,9 @@ const scenes = {
     await c.until(0.3);
     await c.sentence(0); await tap(p, '#v2-material-btn', { wait: 500, after: 400 }); await scrollToEl(p, '#materials-grid', 260); await sleep(500);
     await tap(p, '#materials-grid .material-item >> nth=0', { wait: 450, after: 400 }); await tap(p, '#materials-grid .material-item >> nth=1', { wait: 450, after: 400 });
-    await c.sentence(1); await scrollToEl(p, '#v2-times-btn', 420); await sleep(500);
-    await tap(p, '#v2-times-btn', { wait: 600, after: 1200 }); await hideFinger(p);
-    await sleep(1500); await tap(p, '#v2-times-done', { wait: 700, after: 600 });
+    await c.sentence(1); await scrollToEl(p, '#phase-card-2 .v2-sum', 200); await sleep(400);
+    await tap(p, '#phase-card-2 .v2-sum', { wait: 500, after: 700 }); await scrollToEl(p, '#phase-card-2 .ex-ctl', 300);
+    await tap(p, '#phase-card-2 .ex-ctl-btn[data-ctl="plus"]', { wait: 600, after: 900 }); await tap(p, '#phase-card-2 .ex-ctl-btn[data-ctl="minus"]', { wait: 600, after: 600 });
     await c.sentence(2); await scrollToEl(p, '.v2-head', 14); await sleep(600);
     await tap(p, '#v2-save-quick-btn', { wait: 600, after: 900 });
     await sleep(900); await tap(p, '#save-plan-confirm-btn', { wait: 600, after: 700 });
