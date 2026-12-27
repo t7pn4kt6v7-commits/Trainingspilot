@@ -264,7 +264,7 @@
       if(p && p.then){ p.then(function(){ run.bg.started = true; }).catch(function(err){ run.bg.error = String(err && err.message || err); }); }
       else { run.bg.started = true; }
       if(navigator.mediaSession){
-        navigator.mediaSession.metadata = new MediaMetadata({ title:'Trainingspilot · Sperrtest', artist:'Signal 0 von ' + SIGNAL_COUNT, album:'TSV Wetschen' });
+        navigator.mediaSession.metadata = new MediaMetadata({ title:'Trainingspilot · Sperrtest', artist:'Signal 0 von ' + SIGNAL_COUNT, album:'Trainingspilot' });
         var set = function(a, fn){ try{ navigator.mediaSession.setActionHandler(a, fn); }catch(e){} };
         set('nexttrack', function(){ run.media.next++; run.events.push({ t:Date.now(), e:'Weiter (nexttrack)' }); });
         set('previoustrack', function(){ run.media.prev++; });
@@ -310,7 +310,7 @@
       }catch(e){ run.speech.errors.push(String(e && e.message || e)); }
     }
     if(navigator.mediaSession && run.bg.wanted){
-      try{ navigator.mediaSession.metadata = new MediaMetadata({ title:'Trainingspilot · Sperrtest', artist:'Signal ' + sig.n + ' von ' + SIGNAL_COUNT, album:'TSV Wetschen' }); }catch(e){}
+      try{ navigator.mediaSession.metadata = new MediaMetadata({ title:'Trainingspilot · Sperrtest', artist:'Signal ' + sig.n + ' von ' + SIGNAL_COUNT, album:'Trainingspilot' }); }catch(e){}
     }
   }
 

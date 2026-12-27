@@ -19,7 +19,7 @@ const MAX_NEU = 6;
 
 const PLACES = [
   { name: 'APP_VERSION', re: /var APP_VERSION = '([0-9]+\.[0-9]+)';/, fmt: v => `var APP_VERSION = '${v}';` },
-  { name: '<title>', re: /<title>Trainingspilot v([0-9]+\.[0-9]+) /, fmt: v => `<title>Trainingspilot v${v} ` },
+  { name: '<title>', re: /<title>Trainingspilot v([0-9]+\.[0-9]+)</, fmt: v => `<title>Trainingspilot v${v}<` },
   { name: 'Versions-Badge', re: /aria-label="Nach Updates suchen">v([0-9]+\.[0-9]+)</, fmt: v => `aria-label="Nach Updates suchen">v${v}<` },
   { name: 'Kopfkommentar', re: /\n  Version: ([0-9]+\.[0-9]+) /, fmt: v => `\n  Version: ${v} ` },
 ];

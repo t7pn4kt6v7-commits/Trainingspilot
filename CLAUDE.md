@@ -59,6 +59,11 @@
   Nur wenn keine Übung und kein Abschlussspiel mehr im Plan ist, werden sie mit verteilt.
 - Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
 
+## Kein Vereinsbezug (seit v5.250, Entscheidung des Nutzers)
+- Die App gehört zu keinem Verein. In App, Übungen, Link-Vorschau, Video, Begleitseiten und Impressum steht nirgends ein Vereinsname oder Wappen.
+  Die gemeinsamen Rufe sprechen das Team an („Auf geht’s, Team!“, `CLUB_NAME`). `neutralizeClub` stellt ältere gespeicherte Pläne beim Lesen um,
+  Vereinsnamen aus geteilten Links werden nicht übernommen.
+
 ## Quelle je Übung (seit v5.234)
 - Am Ende jeder geöffneten Übung steht „Quelle: …“, abgeleitet aus `sources` oder `quelle` (`exerciseSourceLabel`, `exerciseSourceFor`). `exercises.mjs check` verlangt eins von beiden.
 - Ohne Beleg nie nachträglich einen Verband eintragen. 149 ältere Übungen hatten keine Quelle und tragen „Eigene Übung“ oder „Bekanntes Kinderspiel“.
