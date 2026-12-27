@@ -67,7 +67,8 @@
 
 ## Datenschutz und Impressum (seit v5.251)
 - Link „Datenschutz“ unter der Startseite öffnet `openPrivacy`. Der Text muss zu dem passen, was die App wirklich tut: Kommt ein Dienst, ein Speicherort
-  oder ein Sende-Weg dazu, dort mitändern. Er verspricht, dass Rückmeldungen per E-Mail nach Erledigung gelöscht werden.
+  oder ein Sende-Weg dazu, dort mitändern. Er verspricht, dass E-Mails nach Erledigung gelöscht werden.
+  Die E-Mail-Adresse dort ist eine verborgene Adresse von iCloud+ (Wunsch des Nutzers): keine echte Adresse in die App schreiben.
 - Ein Impressum fehlt noch: Der Nutzer möchte die private Anschrift nicht veröffentlichen, eine andere zustellfähige gibt es noch nicht.
   Kommt es dazu, heißt der Link „Impressum & Datenschutz“.
 

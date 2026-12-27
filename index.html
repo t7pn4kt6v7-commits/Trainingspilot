@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.252</title>
+<title>Trainingspilot v5.253</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot
-  Version: 5.252 (Stand: siehe Chat-Verlauf)
+  Version: 5.253 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.253 - Datenschutzerklaerung: verborgene E-Mail-Adresse, Text ohne Bewertungen und GitHub-Rueckmeldung (gibt
+         es in der Oberflaeche nicht mehr).
   v5.252 - Alte, abgeschaltete Oberfläche entfernt (Schalter UI_V2/UI_V3 samt altem Plan- und
          Trainingsbildschirm, Taschenmodus, Bewertungsfeldern und zugehörigen CSS-Regeln). Für Nutzer*innen
          ändert sich nichts; die Klassen .ui-v2/.ui-v3 tragen weiter die Gestaltung.
@@ -3553,7 +3555,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.252</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.253</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -5528,7 +5530,7 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.252';
+  var APP_VERSION = '5.253';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
@@ -5875,7 +5877,8 @@ var scriptStartTime = Date.now();
   // v5.251: Datenschutzerklärung. Der Text beschreibt genau, was die App tut - kommt ein Dienst, ein Speicherort oder ein
   // Sende-Weg dazu, muss er hier mitgeändert werden (siehe CLAUDE.md). Ein Impressum fehlt noch bewusst (Anschrift offen).
   function openPrivacy(opener){
-    var mail = '[Adresse folgt]'; // Platzhalter: Hennes nennt noch eine verborgene E-Mail-Adresse, vor Produktiv eintragen
+    var adr = 'treibgut.freesie.6k@icloud.com'; // verborgene Adresse (iCloud+), leitet an das Postfach des Rechteinhabers weiter
+    var mail = '<a href="mailto:' + adr + '">' + adr + '</a>';
     var ov = document.createElement('div');
     ov.className = 'v2-sheet-overlay';
     ov.innerHTML = '<div class="v2-sheet privacy-sheet" role="dialog" aria-modal="true" aria-labelledby="privacy-title" tabindex="-1">' +
@@ -5883,10 +5886,10 @@ var scriptStartTime = Date.now();
       '<h3 id="privacy-title">Datenschutz</h3>' +
       '<p><b>Kurz gesagt:</b> kein Konto, keine Cookies, keine Werbung, keine Auswertung deiner Nutzung.</p>' +
       '<h4>Verantwortlich</h4><p>Hennes Liethmann<br>E-Mail: ' + mail + '</p>' +
-      '<h4>Was auf deinem Gerät bleibt</h4><p>Gespeicherte Pläne, deine letzten Eingaben, Bewertungen und zuletzt genutzte Übungen liegen nur in deinem Browser. Wir können sie nicht sehen. Du löschst sie, indem du in den Browser-Einstellungen die Websitedaten löschst.</p>' +
+      '<h4>Was auf deinem Gerät bleibt</h4><p>Gespeicherte Pläne, deine letzten Eingaben und zuletzt genutzte Übungen liegen nur in deinem Browser. Wir können sie nicht sehen. Du löschst sie, indem du in den Browser-Einstellungen die Websitedaten löschst.</p>' +
       '<h4>Beim Öffnen der App</h4><p>Die App liegt bei GitHub Pages (GitHub B.V., Niederlande, und GitHub, Inc., USA). GitHub speichert dabei deine IP-Adresse aus Sicherheitsgründen. Ohne diese Übertragung lässt sich die App nicht laden (Art. 6 Abs. 1 f DSGVO, Interesse an einem sicheren Betrieb). Für die USA ist GitHub nach dem EU-US-Datenschutzrahmen zertifiziert. Mehr dazu: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutz bei GitHub (Englisch)</a></p>' +
       '<h4>Wenn du einen Plan teilst</h4><p>Der Plan steckt im Link: Datum, Altersklasse, Anzahl der Kinder und Übungen, keine Namen. Wer den Link hat, kann ihn lesen. An uns wird nichts geschickt.</p>' +
-      '<h4>Wenn du Rückmeldung gibst</h4><p>Per E-Mail sehen wir deine Adresse und deinen Text und nutzen beides nur, um zu antworten und die App zu verbessern (Art. 6 Abs. 1 f DSGVO). Danach löschen wir die E-Mail. Über GitHub ist deine Rückmeldung mit deinem GitHub-Namen öffentlich.</p>' +
+      '<h4>Wenn du uns schreibst</h4><p>Wir sehen deine E-Mail-Adresse und deinen Text und nutzen beides nur, um zu antworten und die App zu verbessern (Art. 6 Abs. 1 f DSGVO). Danach löschen wir die E-Mail.</p>' +
       '<h4>Deine Rechte</h4><p>Du kannst Auskunft, Berichtigung, Löschung oder Einschränkung verlangen und der Verarbeitung widersprechen. Eine E-Mail genügt. Beschweren kannst du dich beim Landesbeauftragten für den Datenschutz Niedersachsen.</p>' +
       '<p class="privacy-date">Stand: Dezember 2026</p>' +
       '<button type="button" class="v2-sheet-done">Schließen</button></div>';
