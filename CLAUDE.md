@@ -55,6 +55,8 @@
   `getSuitableExercises`: Kinderzahl (`minKinder`), Ort (`halle`, `nurHalle`), Material (`UNCONFIRMED_MATERIALS`). Neue Auswahlstellen nie direkt über `getExercisePool` bauen.
   Hat ein gewähltes Thema nichts Passendes, nimmt ein neuer Plan die Übung mit der kleinsten Mindestzahl, und der Plan weist darauf hin (`tooFewKidsNotes`).
 - **Eigene Zeiten:** Jede Stelle, die eine Dauer von Hand ändert, ruft `markManualDuration` auf, sonst verteilt `recomputeVisibleDurations` sie neu.
+- **Auslassen (seit v5.249):** Begrüßung und Abschlusskreis behalten ihre Zeit; frei werdende Minuten gehen nur an Übungen und Abschlussspiel (Wunsch des Nutzers).
+  Nur wenn keine Übung und kein Abschlussspiel mehr im Plan ist, werden sie mit verteilt.
 - Gleiche Titel in `jung` und `mittel` (z. B. „Torjäger-Duell“) sind Absicht: Die Fassung in `mittel` ersetzt dort die aus `jung`.
 
 ## Quelle je Übung (seit v5.234)
