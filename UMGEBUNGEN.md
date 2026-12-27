@@ -34,6 +34,7 @@ Veröffentlicht wird nur, was die automatische Prüfung (`node tools/exercises.m
 
 ## Hinweise
 
-- **Testversion neu veröffentlichen:** Steht nach dem Anlegen von `test` noch keine Testversion online, unter *Actions → Veröffentlichen (Produktiv + Test) → Run workflow* einmal von Hand starten.
+- **Fehlermeldung von GitHub per E-Mail:** Meist hat die Prüfung einen Zwischenstand vor dem Zusammenführen angehalten; Test und Produktiv sind dann nicht betroffen. Nur bei „Veröffentlichen“ fehlt eventuell die neueste Version online: den Lauf mit *Re-run failed jobs* wiederholen.
+- **Testversion neu veröffentlichen:** Steht nach dem Anlegen von `test` noch keine Testversion online, unter *Actions → Veröffentlichen (Produktiv + Test) → Run workflow* einmal von Hand starten. Dabei als Branch immer **`main`** wählen (veröffentlicht werden trotzdem beide); mit `test` lehnt GitHub ab und schickt eine Fehlermeldung.
 - **Fehler in der Testversion:** Schlägt die Prüfung für `test` fehl, bleibt die zuletzt veröffentlichte Testversion stehen. Produktiv ist davon nicht betroffen.
 - **Dringender Fehler in Produktiv:** Eine kleine Korrektur darf ausnahmsweise per Pull Request direkt gegen `main` gehen. Danach `main` in `test` übernehmen (Pull Request `main` → `test`), damit beide wieder gleich sind.

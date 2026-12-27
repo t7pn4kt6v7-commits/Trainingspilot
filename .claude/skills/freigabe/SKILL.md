@@ -24,7 +24,9 @@ Feste Vorgabe des Nutzers: Nichts ausführen, was Kosten verursacht.
      Kleine Korrekturen ohne spürbaren Nutzen bekommen kein `--neu`. Das Skript hält die Liste bei höchstens 6 Punkten.
    - Reine Werkzeug-, Dokumentations- oder Workflow-Änderungen bekommen **keine** neue Version.
 2. **Prüfen** (alles muss grün sein):
-   - `node tools/release.mjs check`
+   - immer alle drei Prüfungen aus der Action, **vor dem ersten Push** (dauert wenige Sekunden):
+     `node tools/release.mjs check && node tools/exercises.mjs check && npm ci --prefix tools/agent && node tools/agent/test.mjs`.
+     Jeder rote Lauf schickt dem Nutzer eine Fehlermeldung per E-Mail (26.12.2026: fünf an einem Tag).
    - bei Änderungen an Timer, Ton oder Trainingsansicht: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`
    - bei Übungsänderungen: `node tools/exercises.mjs build` und `node tools/exercises.mjs check`, neue Bilder ansehen
    - bei Änderungen an der Oberfläche: Agent `mobil-pruefer` (oder direkt
