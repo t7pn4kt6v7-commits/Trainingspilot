@@ -101,6 +101,8 @@
   gesperrtem Bildschirm weiter und endet mit der App oder dem Training. Computer: keine Tonspur, beim Wegklicken sofort Ruhe (`silenceSignal`).
   Grenze: Sperren und „nur zum Home-Bildschirm wechseln“ kann eine Web-App nicht unterscheiden. Solange die App offen ist, bleibt der Bildschirm an (Wake Lock).
   Ein verpasster Wechsel steht ohne Ton da. Kurze Töne laufen über *einen* AudioContext (`sessionAudioCtx`), weil das iPhone einen neuen ohne Tipp stumm lässt.
+  Die Spur ist unkomprimiertes WAV (`HORN_PCM`, seit v5.248), kein MP3: Mit der MP3-Spur aus v5.246 meldete der Nutzer am iPhone „Horn sofort, beim Sperren weg“
+  (Ursache nicht eindeutig belegt). „Signal testen“ (nur Testumgebung) zeigt nach dem Entsperren, wie lange der Ton gesperrt weiterlief.
   Prüfung: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`.
 - **Bildunterschriften (seit v5.237):** stehen als Text unter dem Übungsbild (`sceneWrapHtml`), im Bild nur in der Großansicht.
 - **Startfoto nicht beschneiden und nicht verzerren** (Wunsch des Nutzers, 26.12.2026).
