@@ -66,11 +66,11 @@
   Vereinsnamen aus geteilten Links werden nicht übernommen.
 
 ## Datenschutz und Impressum (seit v5.251)
-- Link „Datenschutz“ unter der Startseite öffnet `openPrivacy`. Der Text muss zu dem passen, was die App wirklich tut: Kommt ein Dienst, ein Speicherort
+- Link „Impressum & Datenschutz“ unter der Startseite öffnet `openPrivacy`. Der Text muss zu dem passen, was die App wirklich tut: Kommt ein Dienst, ein Speicherort
   oder ein Sende-Weg dazu, dort mitändern. Er verspricht, dass E-Mails nach Erledigung gelöscht werden.
   Die E-Mail-Adresse dort ist eine verborgene Adresse von iCloud+ (Wunsch des Nutzers): keine echte Adresse in die App schreiben.
-- Ein Impressum fehlt noch: Der Nutzer möchte die private Anschrift nicht veröffentlichen, eine andere zustellfähige gibt es noch nicht.
-  Kommt es dazu, heißt der Link „Impressum & Datenschutz“.
+- **Impressum seit v5.254 bewusst ohne Anschrift** (Entscheidung des Nutzers, 27.12.2026, Hinweis auf das Restrisiko ist gegeben): nur Name und
+  verborgene E-Mail-Adresse. Private Anschrift nie eintragen und nicht erneut danach fragen.
 
 ## Quelle je Übung (seit v5.234)
 - Am Ende jeder geöffneten Übung steht „Quelle: …“, abgeleitet aus `sources` oder `quelle` (`exerciseSourceLabel`, `exerciseSourceFor`). `exercises.mjs check` verlangt eins von beiden.
