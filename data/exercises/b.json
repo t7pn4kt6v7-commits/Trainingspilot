@@ -12171,6 +12171,7 @@
           "scene": {
             "w": 22,
             "l": 16,
+            "frei": true,
             "objScale": 1.8,
             "margin": 1.2,
             "items": [

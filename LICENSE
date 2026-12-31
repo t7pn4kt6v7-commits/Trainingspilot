@@ -16,5 +16,6 @@ Bestandteile Dritter (unter deren eigenen Lizenzen, vom obigen Vorbehalt ausgeno
 
 - Anton (Vernon Adams) und Work Sans (Wei Huang): SIL Open Font License 1.1, https://openfontlicense.org
 - Lucide-Symbole: ISC-Lizenz, https://lucide.dev
+- Figuren der Übungsbilder: mit MakeHuman/MPFB2 erzeugt (CC0), Einzelheiten in tools/figuren/README.md
 - Die Übungsideen sind übliche Spielformen des Jugendfußballs; Quellen stehen, wo genutzt, im Feld `sources` der Übung.
   Die Formulierungen sind eigen.

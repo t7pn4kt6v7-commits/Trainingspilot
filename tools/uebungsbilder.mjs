@@ -56,6 +56,8 @@ const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', 
 
 fs.mkdirSync(opt.out, { recursive: true });
 const br = await chromium.launch();
+// Figuren (data/figuren.json) mit dem Code der App in die Prüfseite legen
+const figurenCode = `(function(){ ${html.slice(a, b)}\n figurenLaden(document.body.innerHTML, ${fs.readFileSync(path.join(ROOT, 'data/figuren.json'), 'utf8')}); })();`;
 const pg = await br.newPage({ viewport: { width: 440, height: 800 }, deviceScaleFactor: 2 });
 let n = 0;
 for (const { tier, kat, ex } of found) {
@@ -69,7 +71,8 @@ for (const { tier, kat, ex } of found) {
     <div style="font-size:12px;color:#444;margin:6px 0">${esc(fill(ex.dims))} · ${esc(fill(ex.materials))}</div>
     <b style="font-size:12px">Aufbau</b>${list('aufbau')}<b style="font-size:12px">Ablauf</b>${list('ablauf', true)}${list('regeln')}
     <div style="font-size:12px"><b>Leichter:</b> ${esc(ex.leichter || '–')}<br><b>Schwerer:</b> ${esc(ex.schwerer || '–')}</div></div>`;
-  await pg.setContent(page); await pg.waitForTimeout(150);
+  await pg.setContent(page);
+  await pg.addScriptTag({ content: figurenCode }); await pg.waitForTimeout(250);
   const file = path.join(opt.out, `${tier}-${ex.id}.png`);
   await (await pg.$('#x')).screenshot({ path: file }); n++;
   console.log(file);

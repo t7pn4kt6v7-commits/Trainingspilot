@@ -46,6 +46,11 @@ function onlyBoldTags(t) { return !/<(?!\/?b>)/.test(t); }
 
 const DATA_START = '<!-- EXERCISE_DATA_START (generiert von tools/exercises.mjs build - nicht von Hand bearbeiten) -->';
 const DATA_END = '<!-- EXERCISE_DATA_END -->';
+// Gerenderte Figuren der Übungsbilder (v5.257): Bilder am Ende von index.html, ihre Maße im Übungs-Code.
+const FIGUREN = path.join(ROOT, 'data', 'figuren.json');
+const FIG_START = '<!-- FIGUREN_DATA_START (generiert von tools/exercises.mjs build - bleibt am Ende der Datei, siehe checkForUpdates) -->';
+const FIG_END = '<!-- FIGUREN_DATA_END -->';
+const MASS_RE = /var FIGUREN_MASS = \{.*?\};/;
 const ENGINE_START = '// EXERCISE_ENGINE_START';
 const ENGINE_END = '// EXERCISE_ENGINE_END';
 
@@ -69,6 +74,14 @@ export function embeddedBlock(data) {
   return `${DATA_START}\n<script type="application/json" id="exercise-data">${json}</script>\n${DATA_END}`;
 }
 
+// Setzt data/figuren.json in den HTML-Text ein: Maße in den Übungs-Code, Bilder ans Ende der Datei.
+export function embedFigures(html, fig = JSON.parse(fs.readFileSync(FIGUREN, 'utf8'))) {
+  const mass = Object.fromEntries(Object.entries(fig).filter(([n]) => n !== 'gras').map(([n, v]) => [n, v.slice(0, 4)]));
+  html = html.replace(MASS_RE, () => `var FIGUREN_MASS = ${JSON.stringify(mass)};`);
+  const { a, b } = between(html, FIG_START, FIG_END, 'Figuren');
+  return html.slice(0, a) + `${FIG_START}\n<script type="application/json" id="figuren-data">${JSON.stringify(fig)}</script>\n${FIG_END}` + html.slice(b);
+}
+
 function between(text, start, end, label) {
   const a = text.indexOf(start);
   const b = text.indexOf(end);
@@ -76,6 +89,8 @@ function between(text, start, end, label) {
   // inner beginnt erst in der Zeile nach der Start-Markierung (dort darf noch ein Kommentar stehen).
   return { a, b: b + end.length, inner: text.slice(text.indexOf('\n', a) + 1, b) };
 }
+
+const FIGUREN_NAMEN = new Set(Object.keys(JSON.parse(fs.readFileSync(FIGUREN, 'utf8'))));
 
 export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
   const errors = [];
@@ -167,6 +182,7 @@ export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
               }
               const svg = h.diagram(k);
               if (typeof svg !== 'string' || !svg.startsWith('<svg') || /NaN|undefined/.test(svg)) throw new Error(`Skizze ungültig bei ${k} Kindern/${t} Trainer*innen`);
+              for (const [, n] of svg.matchAll(/#sp-([\w-]+)/g)) if (!FIGUREN_NAMEN.has(n)) throw new Error(`Figur "${n}" fehlt in data/figuren.json`);
             }
           }
         } catch (e) { err(where, e.message); }
@@ -186,7 +202,7 @@ export function build(data = loadData()) {
   let html = fs.readFileSync(HTML, 'utf8');
   const { a, b } = between(html, DATA_START, DATA_END, 'Übungsdaten');
   html = html.slice(0, a) + embeddedBlock(data) + html.slice(b);
-  fs.writeFileSync(HTML, html);
+  fs.writeFileSync(HTML, embedFigures(html));
   return Object.values(data.tiers).reduce((s, c) => s + Object.values(c).reduce((x, l) => x + l.length, 0), 0);
 }
 
@@ -198,6 +214,7 @@ export function check(data = loadData()) {
   if (html.slice(a, b) !== embeddedBlock(data)) {
     errors.push('index.html ist nicht aktuell - bitte "node tools/exercises.mjs build" ausführen und mit committen');
   }
+  if (embedFigures(html) !== html) errors.push('Figuren in index.html sind nicht aktuell - bitte "node tools/exercises.mjs build" ausführen und mit committen');
   return { errors, warnings };
 }
 

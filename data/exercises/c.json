@@ -10659,6 +10659,7 @@
           "scene": {
             "w": 22,
             "l": 14,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -11687,6 +11688,7 @@
           "scene": {
             "w": 20,
             "l": 14,
+            "frei": true,
             "objScale": 1.8,
             "lines": [
               {

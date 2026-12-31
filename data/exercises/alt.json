@@ -10035,6 +10035,7 @@
           "scene": {
             "w": 18,
             "l": 12,
+            "frei": true,
             "objScale": 1.8,
             "items": [
               {
@@ -10214,6 +10215,7 @@
           "scene": {
             "w": 20,
             "l": 14,
+            "frei": true,
             "objScale": 1.9,
             "items": [
               {
