@@ -164,6 +164,7 @@
         "regeln": [
           "Startpunkt reihum wechseln: so wird aus allen Winkeln geschossen."
         ],
+        "hilfe": "Schießen die Kinder viel zu früh? Leg ein Hütchen als Schusspunkt hin, erst dort darf geschossen werden.",
         "leichter": "Ohne Torhüter*in oder Tor mit zwei Hütchen breiter machen.",
         "schwerer": "Nur mit dem schwächeren Fuß schießen.",
         "quelle": "Eigene Übung"
@@ -314,6 +315,7 @@
           "Erobert <b>V</b> den Ball, ist die Runde vorbei.",
           "Rollen danach weitergeben: A wird V, V wird TW, TW stellt sich bei A an."
         ],
+        "hilfe": "Verliert <b>A</b> fast jeden Zweikampf? Dann startet <b>V</b> zwei Schritte weiter hinten, so bleibt Zeit für den ersten Haken.",
         "leichter": "V verteidigt nur mit halbem Tempo („Schattenverteidiger“).",
         "schwerer": "V startet erst, wenn A den Ball berührt – aber direkt von vorne.",
         "quelle": "Eigene Übung"
@@ -514,6 +516,7 @@
         "regeln": [
           "Danach starten die nächsten Teams. Reihenfolge der Pässe jede Runde ändern, damit jedes Kind einmal schießt."
         ],
+        "hilfe": "Laufen die Teams schon vor dem dritten Pass los? Lass die Pässe laut mitzählen, bei „Drei!“ geht es los.",
         "leichter": "Nur zwei Pässe vor dem Dribbling.",
         "schwerer": "Jeder Pass muss direkt (ohne Stoppen) gespielt werden."
       },
@@ -786,6 +789,7 @@
           "Nur flach schießen, nicht über Kniehöhe.",
           "Welche Gruppe hat nach 3 Minuten die meisten Punkte?"
         ],
+        "hilfe": "Rollt der Ball zwischen den Kegeln durch? Stell die Kegel enger zusammen.",
         "leichter": "Schusslinie näher an die Kegel.",
         "schwerer": "Nur mit dem schwächeren Fuß schießen oder den Ball aus dem Dribbling treffen."
       },
@@ -951,6 +955,7 @@
           "Tor nach einer gelungenen Finte = 2 Punkte, sonst 1 Punkt.",
           "Das nächste Kind startet, sobald die Torhüter*in bereit ist."
         ],
+        "hilfe": "Vergessen die Kinder die Finte vor lauter Tempo? Vor der Zone wird kurz gebremst, erst nach der Finte kommt das Tempo.",
         "leichter": "Ohne Torhüter*in ins leere Tor.",
         "schwerer": "In der Zone steht ein Kind, das sich mitbewegt, aber nicht angreift."
       },
@@ -1139,6 +1144,7 @@
           "In Runde 1 darf mit Ball höchstens drei Schritte gelaufen werden.",
           "Vier Minuten je Runde. Liegt der Ball im Aus, geht es mit einem neuen Ball sofort weiter."
         ],
+        "hilfe": "Kommt kein Team in die Schusszone? Gebt dem Team am Ball ein Kind mehr, das immer mit angreift.",
         "leichter": "Die Schusszonen tiefer machen.",
         "schwerer": "Runde 3 mit Torhüter*innen: Tore zählen nur von außerhalb der Zone."
       }
@@ -1318,6 +1324,7 @@
           "Tore zählen, das Ergebnis ist aber zweitrangig.",
           "Trainer*in ruft ab und zu „Stopp!“: Alle bleiben stehen. Wer war frei und wurde nicht gesehen?"
         ],
+        "hilfe": "Laufen alle zum Ball? Teil das Feld in links und rechts, in jeder Hälfte bleibt mindestens ein Kind je Team.",
         "leichter": "Ein*e Joker*in spielt immer mit dem Team in Ballbesitz.",
         "schwerer": "Höchstens drei Ballkontakte pro Kind.",
         "quelle": "Eigene Übung"
@@ -1444,6 +1451,7 @@
         "regeln": [
           "Ein gelungener Doppelpass zählt wie ein Tor."
         ],
+        "hilfe": "Bleibt <b>A</b> nach dem Pass stehen? Spielt den Doppelpass erst dreimal ohne Gegner und nehmt ihn danach ins Spiel.",
         "leichter": "Gegenspieler*innen dürfen den Doppelpass nicht abfangen, nur stören.",
         "schwerer": "Doppelpass nur mit direktem Rückpass.",
         "quelle": "Eigene Übung"
@@ -1627,6 +1635,7 @@
           "Hineindribbeln zählt nicht – es muss ein Pass sein.",
           "Ist ein Team deutlich unterlegen, bekommt es ein Kind mehr."
         ],
+        "hilfe": "Wartet <b>C</b> die ganze Zeit in der Zone? Sie darf erst betreten werden, wenn der Pass unterwegs ist.",
         "leichter": "Zone 5 m tief.",
         "schwerer": "Jedes Kind darf den Ball nur zweimal berühren."
       },
@@ -1766,6 +1775,7 @@
           "Nach jeder Runde tauschen die Rollen, nicht berühren.",
           "Wer nach 6 Runden vorn liegt, sagt seinen Punktestand an."
         ],
+        "hilfe": "Läuft C dem Schatten einfach davon? C muss alle drei Sekunden etwas Neues machen, dann holt S wieder auf.",
         "leichter": "Weniger Tempo, Chef*in läuft nur geradeaus und in weiten Bögen.",
         "schwerer": "Ein*e zusätzliche Fänger*in jagt die Paare, ein gefangenes Paar wird zum Fänger-Paar."
       },
@@ -1965,6 +1975,7 @@
           "Ruft die Trainer*in „Alle!“, laufen alle durch ein beliebiges Tor.",
           "Wer nach 8 Runden höchstens 2 Minuspunkte hat, gewinnt."
         ],
+        "hilfe": "Drängeln alle am selben Tor? Teil die Gruppe, eine Hälfte läuft zur gerufenen Farbe, die andere zum Tor gegenüber.",
         "leichter": "Nur zwei Farben im Spiel, Tore näher an der Mitte.",
         "schwerer": "Die Trainer*in ruft zwei Farben hintereinander, die Kinder laufen beide Tore der Reihe nach ab."
       },
@@ -2199,6 +2210,7 @@
           "Nach jedem Tor kommt sofort ein neuer Ball.",
           "Zwei Tore hintereinander ins selbe Minitor sind nicht erlaubt."
         ],
+        "hilfe": "Spielen alle nur auf das nächste Tor? Ein Tor zählt doppelt, wenn vorher ein Pass quer durch den Kreis kam.",
         "leichter": "Größerer Kreis, damit mehr Platz bleibt.",
         "schwerer": "Vor jedem Tor müssen zwei Kinder den Ball berührt haben."
       },
@@ -2402,6 +2414,7 @@
           "Den Ball des anderen Spiels darf niemand berühren.",
           "Nach drei Minuten wechseln die Gegner."
         ],
+        "hilfe": "Wird es zu wild? Lass erst ein Spiel laufen und schick das zweite nach einer Minute dazu.",
         "leichter": "Ein größeres Feld wählen.",
         "schwerer": "Nach einem Tor muss das Team das andere Minitor angreifen."
       }
@@ -2560,6 +2573,7 @@
         "regeln": [
           "Danach holt TW einen neuen Ball, die Kinder tauschen die Plätze. Nach einigen Runden neue*r TW."
         ],
+        "hilfe": "Springt der Ball bei A weg? TW rollt langsamer, und A steht schon seitlich, bevor der Ball kommt.",
         "leichter": "A darf den Ball erst in Ruhe stoppen.",
         "schwerer": "Ein Kind aus Rot stört.",
         "quelle": "Eigene Übung"
@@ -2739,6 +2753,7 @@
         "regeln": [
           "Der Rückpass zu TW ist immer erlaubt und eine gute, sichere Lösung."
         ],
+        "hilfe": "Dreht sich niemand nach vorn? Die anderen rufen „Dreh!“, sobald ein Kind Platz hat.",
         "leichter": "Vor dem Aufdrehen mindestens zwei Pässe, kein Zeitdruck.",
         "schwerer": "Ein Kind aus Rot stört im Dreieck.",
         "quelle": "Eigene Übung"
@@ -2938,6 +2953,7 @@
           "Bonuspunkt, wenn vorher alle drei Kinder des Teams den Ball hatten.",
           "Nach ein paar Minuten Gegner wechseln."
         ],
+        "hilfe": "Greifen alle dasselbe Tor an? Halt kurz an und lass das Team zeigen, welches Tor frei ist.",
         "leichter": "Tore zählen aus dem ganzen Feld.",
         "schwerer": "Höchstens drei Ballkontakte pro Kind."
       },
@@ -3108,6 +3124,7 @@
           "Dribbeln über die Mittellinie ohne Pforte bringt keine Punkte.",
           "Die Pforte darf von den Gegner*innen nicht blockiert werden."
         ],
+        "hilfe": "Stehen die Pforten immer zu? Stell eine dritte Pforte dazu, dann gibt es öfter einen freien Weg.",
         "leichter": "Die Pforten werden breiter gestellt.",
         "schwerer": "Vor dem Pforten-Pass muss der Ball mindestens drei Pässe laufen."
       },
@@ -3275,6 +3292,7 @@
           "Gewinnt die Abwehr den Ball, dribbelt sie über die Startlinie und holt einen Punkt.",
           "Nach vier Angriffen tauschen die Paare."
         ],
+        "hilfe": "Passt <b>A</b> viel zu früh? <b>A</b> soll so lange dribbeln, bis nur noch zwei Schritte bis <b>V1</b> fehlen.",
         "leichter": "<b>V2</b> startet zwei Sekunden später.",
         "schwerer": "<b>V2</b> startet auf gleicher Höhe mit <b>A</b>."
       },
@@ -3460,6 +3478,7 @@
           "Nach drei Minuten wechseln die Teams die Aufgabe.",
           "Bei mehr als sieben Kindern spielt Blau zu viert gegen drei oder ihr baut ein zweites Feld auf."
         ],
+        "hilfe": "Verliert Blau den Ball schnell? Die drei stellen sich breiter auf: eins links, eins rechts, eins in der Mitte.",
         "leichter": "Rot darf erst nach dem ersten Pass angreifen.",
         "schwerer": "Blau muss vor dem Schuss alle Kinder am Ball gehabt haben."
       }
@@ -3633,6 +3652,7 @@
         "regeln": [
           "Nach jedem Tor bekommt das andere Team den Ball an seiner Grundlinie."
         ],
+        "hilfe": "Laufen beide zum Ball? Ein Kind ruft „Ich!“ und greift an, das andere bleibt ein paar Schritte dahinter.",
         "leichter": "Feld breiter machen (15 m).",
         "schwerer": "Tor zählt nur, wenn beide Kinder seit dem Ballgewinn den Ball hatten.",
         "quelle": "Eigene Übung"
@@ -3760,6 +3780,7 @@
           "Kommt A an V1 vorbei, greift V2 an.",
           "Nach jeder Aktion Rollen tauschen: A wird V2, V2 wird V1, V1 greift an."
         ],
+        "hilfe": "Steht V2 direkt neben V1? Leg für V2 ein Hütchen schräg dahinter, dort beginnt jede Runde.",
         "leichter": "A darf nur dribbeln, nicht schießen, bis sie/er an V1 vorbei ist.",
         "schwerer": "V2 darf erst eingreifen, wenn V1 ausgespielt ist.",
         "quelle": "Eigene Übung"
@@ -3876,6 +3897,7 @@
           "Nach jedem Tor oder Ballgewinn tauschen die Rollen: Jetzt greift V an.",
           "Reichen die Felder nicht, wechseln sich die Paare ab."
         ],
+        "hilfe": "Schießt A sofort von der eigenen Seite? Ein Tor zählt erst, wenn der Ball über der Mitte des Feldes war.",
         "leichter": "Feld 6 m breit.",
         "schwerer": "Tor zählt nur nach einer Finte.",
         "quelle": "DFB"
@@ -4043,6 +4065,7 @@
           "Erobert V den Ball, dribbelt sie/er zurück über die Grundlinie = 1 Punkt.",
           "Nach jedem Duell Rollen tauschen."
         ],
+        "hilfe": "Bremst A vor V immer ab? Lass A mit mehr Anlauf starten und lob jeden Versuch mit vollem Tempo.",
         "leichter": "V startet erst, wenn A die erste Linie erreicht.",
         "schwerer": "Feld nur 6 m breit."
       },
@@ -4244,6 +4267,7 @@
           "Wer die meisten Tore sammelt, gewinnt.",
           "Keine Grätschen, kein Festhalten."
         ],
+        "hilfe": "Schießen die Kinder den Ball nur wild an die Bank? Lass sie die Bande erst ohne Gegner dreimal ausprobieren.",
         "leichter": "Die Bande darf nicht gespielt werden, die Tore sind breiter.",
         "schwerer": "Ein Tor zählt doppelt, wenn der Ball vorher die Bande berührt hat."
       },
@@ -4432,6 +4456,7 @@
           "Jede geschaffte Zone ist ein Punkt, das Tor gibt zwei Punkte extra.",
           "Danach rücken alle eine Zone weiter, die letzte <b>W</b> wird Dribbler*in."
         ],
+        "hilfe": "Ist in der ersten Zone schon Schluss? Dann darf das Kind in der nächsten Zone trotzdem weitermachen.",
         "leichter": "Die Wächter*innen dürfen nur seitlich laufen.",
         "schwerer": "Das Kind hat zwölf Sekunden für die ganze Bahn."
       },
@@ -4627,6 +4652,7 @@
           "Nach einem Tor startet das andere Kind mit Ball von der Grundlinie.",
           "Ein Duell dauert eine Minute, dann rückt eine Seite einen Platz weiter."
         ],
+        "hilfe": "Prallen die Paare zusammen? Stell die Tore weiter auseinander, dann verteilt sich das Gewimmel.",
         "leichter": "Nach dem Gegentor hat das Kind drei Schritte Vorsprung.",
         "schwerer": "Tore zählen nur nach einer Finte."
       }
@@ -4814,6 +4840,7 @@
         "regeln": [
           "Tor innerhalb der 6 Sekunden = 2 Punkte, später = 1 Punkt."
         ],
+        "hilfe": "Passiert nach dem Ballgewinn nichts? Alle im Team rufen „Los!“, und der erste Schritt geht immer nach vorn.",
         "leichter": "8 Sekunden zählen.",
         "schwerer": "4 Sekunden zählen.",
         "quelle": "Eigene Übung"
@@ -5036,6 +5063,7 @@
         "regeln": [
           "Nach Ballgewinn mindestens zwei Pässe bis zum Tor."
         ],
+        "hilfe": "Ist vorne niemand anspielbar? Ein Kind je Team wartet immer schon in der gegnerischen Hälfte.",
         "leichter": "Ein Pass reicht.",
         "schwerer": "Tor zählt nur, wenn es innerhalb von 8 Sekunden fällt.",
         "quelle": "Eigene Übung"
@@ -5227,6 +5255,7 @@
           "Tor innerhalb von 5 Sekunden nach dem Ballgewinn = 2 Punkte.",
           "Danach geht es mit Ballhalten weiter."
         ],
+        "hilfe": "Schafft niemand die Pässe? Ein Kind spielt immer mit dem Team, das gerade den Ball hat.",
         "leichter": "Vier Pässe in Folge reichen für einen Punkt.",
         "schwerer": "Höchstens zwei Ballkontakte pro Kind."
       },
@@ -5378,6 +5407,7 @@
           "Wer den Reifen vergisst, bekommt einen Minuspunkt für das Team.",
           "Das Team, das nach drei Minuten vorn liegt, gewinnt."
         ],
+        "hilfe": "Vergessen die Kinder den Reifen? Ruf bei jedem Ballverlust laut „Alarm!“, bis sie es selbst tun.",
         "leichter": "Nur zwei Kinder müssen in den Reifen.",
         "schwerer": "Das verteidigende Team hat nur drei Sekunden Zeit, dann ist der Reifen-Alarm vorbei."
       },
@@ -5570,6 +5600,7 @@
           "So geht es ohne Pause hin und her.",
           "Gewinnt das verteidigende Kind den Ball, darf es direkt auf das andere Tor kontern."
         ],
+        "hilfe": "Kommt A nach dem Schuss nicht schnell genug zurück? C dribbelt erst los, wenn A sich umgedreht hat.",
         "leichter": "Das verteidigende Kind startet erst neben dem Tor.",
         "schwerer": "Es wird paarweise im 2 gegen 2 gespielt."
       },
@@ -5737,6 +5768,7 @@
           "Blau dreht sich um und verteidigt jetzt das andere Tor.",
           "Jedes Tor ist ein Punkt. Fällt nach 45 Sekunden kein Tor, wechselt das Team, das länger gespielt hat."
         ],
+        "hilfe": "Gewinnt immer dasselbe Team? Nach drei Siegen in Folge geht es freiwillig raus und bekommt einen Extrapunkt.",
         "leichter": "Das wartende Team zählt vor dem Start laut bis drei.",
         "schwerer": "Tore zählen nur aus der gegnerischen Hälfte."
       },
@@ -5937,6 +5969,7 @@
           "Das Spiel endet, wenn alle sieben Bälle verbraucht sind. Dann werden die Tore gezählt.",
           "Danach sammeln beide Teams um die Wette die Bälle ein und es geht neu los."
         ],
+        "hilfe": "Diskutieren die Teams, wer den Ball holt? Legt vorher fest, welches Kind den nächsten holt, danach ist ein anderes dran.",
         "leichter": "Die Trainer*in rollt den nächsten Ball ein.",
         "schwerer": "Der neue Ball muss mit einem Pass ins Feld kommen."
       }
@@ -6111,6 +6144,7 @@
         "regeln": [
           "Nach ca. 20 Sekunden kurze Pause, dann neue Zahl rufen."
         ],
+        "hilfe": "Vergessen die Kinder ihre Zahl? Alle Zweier ziehen ein Leibchen an.",
         "leichter": "Wer abgeschlagen wird, hilft beim Fangen.",
         "schwerer": "Alle dribbeln dabei mit Ball.",
         "quelle": "Eigene Übung"
@@ -6280,6 +6314,7 @@
         "regeln": [
           "Wer den Ball dabei liegen lässt, darf keinen Zipfel klauen."
         ],
+        "hilfe": "Laufen alle ohne Ball auf Zipfeljagd? Ein Zipfel zählt nur, wenn der eigene Ball dabei nah am Fuß war.",
         "leichter": "Ohne Ball spielen.",
         "schwerer": "Nur mit dem schwächeren Fuß dribbeln.",
         "quelle": "Eigene Übung"
@@ -6442,6 +6477,7 @@
         "regeln": [
           "Nach jedem Durchgang neu aufstellen. Startposition wechseln: sitzen, liegen, mit dem Rücken zueinander."
         ],
+        "hilfe": "Laufen die Falschen los? Zeig beim Rufen zusätzlich mit dem Arm auf die Gruppe, die fängt.",
         "leichter": "Abstand zwischen den Gruppen größer (3 m).",
         "schwerer": "Ruf mit ähnlichen Wörtern einleiten, z. B. „Löwen…zahn!“ – dann darf niemand loslaufen.",
         "quelle": "Aus dem Trainerteam"
@@ -6610,6 +6646,7 @@
           "Wer den eigenen Ball liegen lässt, darf nicht fangen.",
           "Runden von ca. 45 Sekunden, dann kurze Pause."
         ],
+        "hilfe": "Fangen die Fänger*innen niemanden? Mach das Feld kleiner, dann reichen schon wenige schnelle Kontakte.",
         "leichter": "Fänger*innen ohne Ball.",
         "schwerer": "Eine Runde nur mit links, eine nur mit rechts dribbeln."
       },
@@ -6785,6 +6822,7 @@
           "Nur geschlossene Ketten dürfen fangen. Abschlagen dürfen nur die beiden Äußeren mit der freien Hand.",
           "Wer als Letztes frei ist, gewinnt und beginnt die nächste Runde als Fänger*in."
         ],
+        "hilfe": "Reißt die Kette ständig? Lass schon Zweierketten fangen und teilt sie, sobald ein drittes Kind dazukommt.",
         "leichter": "Kleineres Feld – dann haben es die Ketten leichter.",
         "schwerer": "Die Ketten teilen sich nicht, sondern werden immer länger.",
         "quelle": "Bekanntes Kinderspiel"
@@ -6957,6 +6995,7 @@
           "Wer verliert, verlässt die Bahn und stellt sich hinten an.",
           "Einen Punkt gibt es, wenn ein Kind mit einem Fuß im Reifen des anderen Teams steht. Danach beginnt eine neue Runde."
         ],
+        "hilfe": "Startet das nächste Kind zu spät? Es steht schon mit einem Fuß im Reifen und schaut nur auf das Duell.",
         "leichter": "Kürzere Bahn – dann fallen schneller Punkte.",
         "schwerer": "Die Bahn als Slalom legen oder mit Ball am Fuß laufen.",
         "quelle": "Bekanntes Kinderspiel"
@@ -7155,6 +7194,7 @@
           "Jedes Tor zählt einen Punkt für das Team. Erobert die Verteidigung den Ball, darf sie selbst aufs andere Tor schießen.",
           "Nach dem Abschluss oder nach 20 Sekunden zurück auf den Platz – nächste Nummer."
         ],
+        "hilfe": "Ist ein Kind immer viel schneller am Ball? Tausch die Nummern so, dass gleich schnelle Kinder zusammen dran sind.",
         "leichter": "Der Ball liegt näher am Tor, das angegriffen wird.",
         "schwerer": "Zwei Nummern gleichzeitig rufen: 2 gegen 2.",
         "quelle": "Eigene Übung"
@@ -7353,6 +7393,7 @@
           "Aneinander vorbeilaufen ist erlaubt, festhalten nicht.",
           "Wer nach drei Minuten nie Fänger*in war, hat gewonnen."
         ],
+        "hilfe": "Wird kaum jemand gefangen? Nimm ein paar Linien weg oder schick ein zweites Kind zum Fangen.",
         "leichter": "Zwei Fänger*innen – dann wechselt die Rolle schneller.",
         "schwerer": "Niemand darf an einem anderen Kind vorbei: Wer in der Sackgasse steckt, ist gefangen.",
         "quelle": "Bekanntes Kinderspiel"
@@ -7566,6 +7607,7 @@
           "Treffer zählen nur unterhalb der Hüfte. Niemand betritt die andere Hälfte.",
           "Wird die Sanitäter*in getroffen, kann niemand mehr geheilt werden. Nach drei Minuten gewinnt das Team mit mehr freien Kindern."
         ],
+        "hilfe": "Ist die Sanitäter*in sofort getroffen? Zwei Kinder laufen vor ihr her und schützen sie.",
         "leichter": "Zwei Sanitäter*innen je Team.",
         "schwerer": "Die Bälle werden nicht geworfen, sondern flach mit dem Fuß geschossen.",
         "quelle": "Bekanntes Kinderspiel"
@@ -7728,6 +7770,7 @@
           "Geschossen wird erst hinter dem Hütchen.",
           "Nach dem Schuss den eigenen Ball holen und zurück an den Platz."
         ],
+        "hilfe": "Verlieren die Kinder am Hütchen den Ball? Kurz vorher langsamer werden und mit kleinen Kontakten herum.",
         "leichter": "Hütchen näher an die Startlinie stellen.",
         "schwerer": "Mit Torhüter*in spielen oder je zwei Hütchen im Slalom umdribbeln.",
         "quelle": "Eigene Übung"
@@ -7851,6 +7894,7 @@
           "Gefangen = 1 Punkt für die Jäger*in, am Hütchen angekommen = 1 Punkt für das andere Kind.",
           "Nach drei Runden rückt eine Seite einen Platz weiter."
         ],
+        "hilfe": "Zögern die Kinder, weil sie das Ergebnis nicht sofort sehen? Wer gewinnt, ruft laut „Hab dich!“ und läuft los.",
         "leichter": "Der Fluchtweg ist kürzer.",
         "schwerer": "Beide haben einen Ball am Fuß."
       }
@@ -8033,6 +8077,7 @@
         "regeln": [
           "Wie viele Kegel liegen nach 90 Sekunden? Dann Rollen tauschen."
         ],
+        "hilfe": "Stehen schnell alle Kegel wieder? Nimm ein Kind vom Aufstellen weg und gib ihm auch einen Ball.",
         "leichter": "Abstand zum Kegel 2 m.",
         "schwerer": "Nur mit dem schwächeren Fuß passen."
       },
@@ -8209,6 +8254,7 @@
           "Läuft der Ball über die Linie zurück, gibt es keinen Punkt.",
           "Welche Gruppe hat nach 3 Minuten die meisten Punkte?"
         ],
+        "hilfe": "Springt der Ball über den Fuß? Lass die Kinder dem Ball einen kleinen Schritt entgegengehen und den Fuß tief halten.",
         "leichter": "Die Stopp-Linie steht näher an der Wand, der Ball darf mit der Innenseite gestoppt werden.",
         "schwerer": "Den Rückprall direkt mit der Innenseite mitnehmen und in einem Zug zurückdribbeln."
       },
@@ -8408,6 +8454,7 @@
           "Nach 8 Runden gewinnen alle mit höchstens 2 Eisbär-Punkten.",
           "Beim Dribbeln nicht in die Schollen treten."
         ],
+        "hilfe": "Warten Kinder neben einer Scholle? Ruf „Weiterfahren!“, und wer trotzdem parkt, muss zur Scholle gegenüber.",
         "leichter": "Genauso viele Schollen wie Kinder, der Ball darf nach dem Pfiff in der Scholle liegen bleiben.",
         "schwerer": "Nach dem Pfiff dreht jedes Kind den Ball mit der Sohle einmal in der Scholle um sich selbst."
       },
@@ -8567,6 +8614,7 @@
           "Nach 60 Sekunden werden die Denkmäler gezählt, dann kommen neue Fänger*innen.",
           "Wer erlöst, holt seinen Ball und spielt sofort weiter."
         ],
+        "hilfe": "Stehen bald überall Denkmäler? Ein Kind mit Leibchen in anderer Farbe ist nur zum Erlösen da und kann nicht gefangen werden.",
         "leichter": "<b>F</b> läuft ohne Ball, aber nur im Trab.",
         "schwerer": "Erlöst wird nur mit dem schwächeren Fuß."
       },
@@ -8713,6 +8761,7 @@
           "Vier bis sechs Bewegungen reichen für einen Auftritt.",
           "Zwei Gruppen führen sich ihre Choreografie gegenseitig vor und klatschen Applaus."
         ],
+        "hilfe": "Kommen die Kinder aus dem Takt? Macht die Bewegung einmal ohne Ball und halbiert dann das Tempo.",
         "leichter": "Jede Bewegung achtmal wiederholen, bevor die nächste kommt.",
         "schwerer": "Schneller werden oder nur mit dem schwächeren Fuß."
       }
@@ -8838,6 +8887,7 @@
           "Jeder Pass durchs Tor, ohne ein Hütchen zu berühren = 1 Punkt.",
           "Welches Paar hat nach 60 Sekunden die meisten Punkte?"
         ],
+        "hilfe": "Rollt der Ball oft am Tor vorbei? Das Paar geht je einen Schritt näher heran und nach fünf Treffern wieder zurück.",
         "leichter": "Tor 2 m breit.",
         "schwerer": "8 m Abstand oder nur mit dem schwächeren Fuß."
       },
@@ -8966,6 +9016,7 @@
           "Rollt der Ball aus der Bahn, geht es bei null los.",
           "Das beste Paar sagt seine Zahl an, die anderen wollen sie schlagen."
         ],
+        "hilfe": "Kommt der Ball schräg zurück? Beide stellen sich näher nebeneinander und zielen auf denselben Punkt an der Wand.",
         "leichter": "Der Ball darf vor dem nächsten Pass einmal gestoppt werden.",
         "schwerer": "Direkt zurückspielen, ohne den Ball zu stoppen."
       },
@@ -9144,6 +9195,7 @@
           "Auf Pfiff der Trainer*in wechselt die Richtung.",
           "Nach 90 Sekunden: Welche Gruppe hat die meisten Pässe?"
         ],
+        "hilfe": "Kommt das Karussell ins Stocken? Lauft eine Runde ohne Ball, damit jedes Kind seinen Weg kennt.",
         "leichter": "Quadrat verkleinern, Ball darf einmal gestoppt werden.",
         "schwerer": "Nur mit zwei Ballkontakten pro Kind, nach jedem Pass wechselt der Fuß."
       },
@@ -9363,6 +9415,7 @@
           "Ein Pass durch dasselbe Dreieck zählt nicht zweimal hintereinander.",
           "Welches Team hat zuerst acht Punkte? Danach die Farben tauschen."
         ],
+        "hilfe": "Laufen alle dem Ball hinterher? Das Kind, das gerade gepasst hat, läuft sofort zum nächsten Dreieck voraus.",
         "leichter": "Beide Teams dürfen alle Dreiecke nutzen.",
         "schwerer": "Jedes Team stellt ein Störkind ins Feld, das beim anderen Team dazwischengeht."
       },
@@ -9545,6 +9598,7 @@
           "Treffer durch beide Tore = 2 Punkte, nur Minitor = 1 Punkt.",
           "Nach zwei Minuten zählen die Teams zusammen und wechseln die Bahn."
         ],
+        "hilfe": "Geht der Ball durch die Hütchen, aber am Minitor vorbei? Stell das Minitor näher hinter das Hütchentor.",
         "leichter": "Das Hütchentor breiter stellen.",
         "schwerer": "Mit dem schwächeren Fuß oder aus größerer Entfernung passen."
       }
@@ -9744,6 +9798,7 @@
           "Lauftechnik jede Runde wechseln: zwei Kontakte, seitlich, Hopserlauf.",
           "Wer auf die Leiter tritt, macht das Feld noch einmal."
         ],
+        "hilfe": "Stolpern die Kinder in der Leiter? Lauft eine Runde ohne Wettkampf im Gehtempo und zählt die Schritte mit.",
         "leichter": "Slalom weglassen.",
         "schwerer": "Ball mit dem schwächeren Fuß dribbeln."
       },
@@ -9914,6 +9969,7 @@
           "An jeder Station zählt jedes Kind seine gelungenen Kunststücke, die Gruppe addiert.",
           "Wer sein Ergebnis steigert, bekommt einen Zirkus-Applaus."
         ],
+        "hilfe": "Weiß eine Gruppe nicht, was zu tun ist? Ein Kind je Station macht das Kunststück nach jedem Wechsel einmal vor.",
         "leichter": "Der Ball darf zwischendurch angehalten werden, mehr Zeit pro Station.",
         "schwerer": "An jeder Station mit dem schwächeren Fuß arbeiten."
       },
@@ -10061,6 +10117,7 @@
           "Nachmach-Punkt: Wer alle drei Vorlagen richtig macht, bekommt 1 Punkt.",
           "Die meisten Punkte nach 6 Runden gewinnen."
         ],
+        "hilfe": "Kommt N nicht mit? V bleibt nach jeder Bewegung stehen, bis N sie nachgemacht hat.",
         "leichter": "Die Vorleger*in benutzt nur zwei verschiedene Bewegungen und gibt langsamer vor.",
         "schwerer": "Der Ball bleibt immer in Bewegung, nach jedem Pfiff wechselt der Fuß."
       },
@@ -10239,6 +10296,7 @@
           "Gewonnen hat das Team, das zuerst komplett wieder sitzt.",
           "Neue Runde, neue Hand: nur links, nur rechts, beide."
         ],
+        "hilfe": "Rutschen Kinder beim Wenden weg? Stell die Stangen weiter auseinander und lauft eine Runde ohne Wettkampf.",
         "leichter": "Nur zwei Stangen.",
         "schwerer": "Den Hinweg mit Ball am Fuß dribbeln."
       },
@@ -10418,6 +10476,7 @@
           "Bis fünf Punkte, dann wechseln die Paare.",
           "Zwei Farben auf einmal heißt: in dieser Reihenfolge anlaufen."
         ],
+        "hilfe": "Laufen die Kinder zur falschen Farbe? Lass vor dem Start beide auf jede Farbe einmal zeigen.",
         "leichter": "Die Farbe wird gezeigt und gerufen.",
         "schwerer": "Vertauschte Farben: Bei „Rot“ geht es zu Blau und umgekehrt."
       }
@@ -10549,6 +10608,7 @@
         "regeln": [
           "Nach 6 Bällen wechselt die Torhüterrolle."
         ],
+        "hilfe": "Kommt der zweite Ball zu früh? W2 wirft erst, wenn TW wieder in der Mitte steht und hinschaut.",
         "leichter": "Nur rollen, nicht werfen.",
         "schwerer": "Die Werfer*innen schießen flach mit dem Fuß."
       },
@@ -10687,6 +10747,7 @@
           "Immer von unten werfen oder rollen, nie hoch.",
           "Nach fünf Bällen wechselt die Torwart*in, damit alle drankommen."
         ],
+        "hilfe": "Schließt ein Kind beim Fangen die Augen? Ruf „Ball schauen!“ und wirf ganz langsam im Bogen.",
         "leichter": "Weniger Abstand und nur rollende Bälle.",
         "schwerer": "Der Ball kommt mit einer Bodenwelle oder knapp neben die Mitte."
       },
@@ -10825,6 +10886,7 @@
           "Kein Schuss, nur rollende Bälle.",
           "Wer schafft sieben von acht Fängen?"
         ],
+        "hilfe": "Kommt TW nicht rechtzeitig hinüber? Z wartet nach deinem Ruf einen Moment, bevor der Ball rollt.",
         "leichter": "Tore näher zusammen, die Richtung wird vorher abgesprochen.",
         "schwerer": "Zwei Bälle hintereinander und die Tore weiter auseinander."
       },
@@ -10963,6 +11025,7 @@
           "Nach fünf Würfen werden die Aufgaben getauscht.",
           "Welches Paar schafft zuerst zehn Wechsel, ohne dass ein Ball verloren geht?"
         ],
+        "hilfe": "Stoßen die Bälle in der Luft zusammen? Beide spielen den Ball etwas mehr auf ihre rechte Seite.",
         "leichter": "Beide Bälle werden nacheinander gespielt.",
         "schwerer": "Beide werfen, ein Ball fliegt hoch und einer mit Aufsetzer."
       },
@@ -11077,6 +11140,7 @@
           "Nach sechs Bällen wechselt <b>TW</b>.",
           "Gehalten ist ein Punkt für <b>TW</b>, Tor ein Punkt für die Schütz*in."
         ],
+        "hilfe": "Findet TW den Ball nicht? Der Ruf kommt von der Seite, auf der auch geschossen wird, und zwar laut.",
         "leichter": "Der Ball wird gerollt.",
         "schwerer": "<b>TW</b> liegt beim Start auf dem Bauch."
       }
@@ -11176,6 +11240,7 @@
         "regeln": [
           "Höchstens 6 Kopfbälle pro Kind und Einheit, dann Rollen tauschen oder Übung beenden."
         ],
+        "hilfe": "Trifft der Ball oben auf den Kopf? Ohne Köpfen üben: Ball hochwerfen und vor der Stirn mit beiden Händen fangen.",
         "leichter": "Ball nur mit der Stirn „wegstoßen“, ohne Kegel.",
         "schwerer": "Kegel 3 m entfernt."
       },
@@ -11288,6 +11353,7 @@
           "Wer den Ball mit der Stirn trifft, bekommt 1 Punkt, wer ihn zurück in die Hände des Partners bringt, 2 Punkte.",
           "Welches Paar hat die meisten Punkte?"
         ],
+        "hilfe": "Kommt der Wurf zu hart oder schief? W geht einen Schritt näher heran und wirft mit beiden Händen von unten.",
         "leichter": "Abstand 1,5 m, die Kinder dürfen den Kopf nur hinhalten.",
         "schwerer": "Das Paar spielt zwei Kopfberührungen hin und her, Ball immer sanft."
       },
@@ -11466,6 +11532,7 @@
           "Nach jedem Wurf rücken alle eine Rolle weiter.",
           "Wer hat zuerst fünf Tore? Höchstens zehn Kopfbälle je Kind."
         ],
+        "hilfe": "Kommt der Ball nicht bis zum Tor? K darf ein paar Schritte näher ans Tor, die Zahl der Kopfbälle bleibt gleich.",
         "leichter": "<b>K</b> wirft sich den Ball selbst hoch.",
         "schwerer": "<b>K</b> köpft in eine angesagte Ecke."
       }

@@ -173,6 +173,7 @@
         "regeln": [
           "Tiernamen oft wechseln, damit die Kinder ständig reagieren."
         ],
+        "hilfe": "Rennen alle dem Ball nur hinterher? Mach jedes Tier einmal vor und bleib dann zwei Runden beim „Hasen“.",
         "leichter": "Nur zwei Tiere verwenden.",
         "schwerer": "Weitere Tiere ausdenken, z. B. „Frosch“ = Ball mit der Sohle stoppen und hüpfen.",
         "quelle": "Eigene Übung"
@@ -331,6 +332,7 @@
           "Farben in beliebiger Reihenfolge rufen.",
           "Farbe zusätzlich mit Handzeichen zeigen."
         ],
+        "hilfe": "Rollt der Ball bei „Rot“ weiter? Ruf vorher einmal „Gelb“, dann sind die Kinder schon langsamer.",
         "leichter": "Nur „Rot“ und „Grün“.",
         "schwerer": "Bei „Rot“ den Ball stoppen und sich einmal um den Ball drehen.",
         "quelle": "Eigene Übung"
@@ -502,6 +504,7 @@
         "regeln": [
           "Modi oft und in beliebiger Reihenfolge wechseln."
         ],
+        "hilfe": "Fahren alle auf einem Haufen? Stell dich in eine leere Ecke und ruf die Autos zu dir.",
         "leichter": "Nur „Vollgas“ und „Ampel rot“.",
         "schwerer": "„Rückwärtsgang“: Ball mit der Sohle rückwärts ziehen.",
         "quelle": "Eigene Übung"
@@ -691,6 +694,7 @@
         "regeln": [
           "Weitere Rufe: „Tankstelle!“ = Ball an einem Hütchen anhalten, „Waschanlage!“ = einmal um ein Hütchen herum."
         ],
+        "hilfe": "Staut es sich an einer Garage? Dann darf in jeder Garage nur ein Auto parken, das nächste sucht sich eine andere.",
         "leichter": "Mehr Garagen aufstellen.",
         "schwerer": "In jede Garage passt nur ein Auto."
       },
@@ -836,6 +840,7 @@
           "Der Ballon darf den Boden nicht berühren. Fällt er doch, hebt man ihn schnell auf und macht weiter.",
           "Nicht festhalten, nur schlagen und tippen."
         ],
+        "hilfe": "Laufen die Kinder ineinander, weil alle nach oben schauen? Lass sie erst im Stehen tippen und danach nur langsam gehen.",
         "leichter": "Der Ballon darf zwischendurch einmal den Boden berühren.",
         "schwerer": "Zwei Ballons gleichzeitig oder eine Hand hinter dem Rücken."
       },
@@ -1005,6 +1010,7 @@
           "Es wird immer nur ein Ball gleichzeitig geführt, nicht getragen.",
           "Bälle, die im Boot liegen, dürfen nicht weggenommen werden."
         ],
+        "hilfe": "Stoßen in der Mitte alle zusammen? Leg die Fische weiter auseinander, dann hat jedes Kind mehr Platz.",
         "leichter": "Der Ball darf mit der Hand in den Reifen gelegt werden, sobald man das Boot erreicht hat.",
         "schwerer": "Der Ball muss mit der schwächeren Fußseite geführt werden."
       },
@@ -1181,6 +1187,7 @@
           "Danach holt jedes Kind seinen Ball wieder und die Saftbar öffnet neu.",
           "In der zweiten Runde wird die Frucht mit dem Fuß geführt und in den Mixer geschossen."
         ],
+        "hilfe": "Vergessen die Kinder, was die Wörter bedeuten? Spiel eine Runde nur mit „Mixer!“ und nimm „Obst!“ erst danach dazu.",
         "leichter": "Nur das Wort „Mixer!“ benutzen.",
         "schwerer": "Bei „Gemüse!“ setzen sich alle kurz auf ihren Ball."
       }
@@ -1293,6 +1300,7 @@
         "regeln": [
           "Gruppen nicht kleiner als 5 Kinder machen – dann lieber eine Gruppe mit 6."
         ],
+        "hilfe": "Kommt der Ball nicht an? Rückt den Kreis einen großen Schritt enger zusammen.",
         "leichter": "Ball vor dem Pass stoppen und hinlegen.",
         "schwerer": "Richtung wechseln, sobald Trainer*in klatscht.",
         "quelle": "Eigene Übung"
@@ -1395,6 +1403,7 @@
         "regeln": [
           "Am Ende der Reihe geht es rückwärts zurück."
         ],
+        "hilfe": "Kommt die Reihe durcheinander? Lass die Kinder ihre Nummer vor dem Start einmal laut der Reihe nach rufen.",
         "leichter": "Ball vor jedem Pass stoppen und hinlegen.",
         "schwerer": "Reihenfolge mischen: Trainer*in ruft die nächste Nummer.",
         "quelle": "Eigene Übung"
@@ -1576,6 +1585,7 @@
         "regeln": [
           "Welches Team schafft in 2 Minuten die meisten Tore?"
         ],
+        "hilfe": "Stehen beide auf derselben Seite vom Tor? Sag: „Erst rüberlaufen, dann rufen.“ Gepasst wird, wenn der Ruf kommt.",
         "leichter": "Ball vor dem Pass auf die Torlinie legen und aus dem Stand spielen.",
         "schwerer": "Nur mit dem schwächeren Fuß passen."
       },
@@ -1752,6 +1762,7 @@
           "Der Ball wird immer flach gespielt, nicht hochgehoben.",
           "Der Ball darf nur einmal gestoppt werden, dann geht er zurück an die Wand."
         ],
+        "hilfe": "Springt der Ball zu weit zurück? Lass die Kinder sanfter passen, sodass der Ball gerade noch bei ihnen ankommt.",
         "leichter": "Näher an die Wand stellen oder den Ball mit der Hand zurückrollen.",
         "schwerer": "Den Ball ohne Stoppen direkt zurückspielen (Direktspiel)."
       },
@@ -1906,6 +1917,7 @@
           "Der Ball wird flach gespielt.",
           "Wer zu früh losläuft, bevor der Pass gespielt ist, fängt neu an zu zählen."
         ],
+        "hilfe": "Wissen die Kinder nicht, wohin? Lass das Kind ohne Ball vor jedem Pass auf die freie Insel zeigen.",
         "leichter": "Zuerst gehen statt laufen, der Ball wird mit der Hand zugerollt.",
         "schwerer": "Der Ball darf nur einmal gestoppt werden, dann kommt der nächste Pass sofort."
       }
@@ -2006,6 +2018,7 @@
         "regeln": [
           "Turm wieder aufbauen, das nächste Kind startet."
         ],
+        "hilfe": "Trifft lange niemand? Stell zwei oder drei Türme dicht nebeneinander, dann fällt fast immer einer.",
         "leichter": "Näher an den Turm.",
         "schwerer": "Erst schießen, wenn der Ball hinter einer Linie liegt.",
         "quelle": "Eigene Übung"
@@ -2121,6 +2134,7 @@
         "regeln": [
           "Am Ende gemeinsam zählen, wer wie viele Schätze hat – ohne Rangliste."
         ],
+        "hilfe": "Rollt der Ball an den Schätzen vorbei? Leg sie in einer Reihe quer durchs ganze Tor.",
         "leichter": "Näher ans Tor.",
         "schwerer": "Nur mit dem schwächeren Fuß schießen.",
         "quelle": "Eigene Übung"
@@ -2294,6 +2308,7 @@
           "Jeden zweiten Durchgang mit dem anderen Fuß.",
           "Bei mehr als 8 Kindern in zwei Gruppen abwechselnd."
         ],
+        "hilfe": "Laufen Kinder los, während andere noch schießen? Geholt wird erst, wenn du „Regen vorbei!“ rufst.",
         "leichter": "Schusslinie näher ans Tor.",
         "schwerer": "Ball vor dem Schuss einmal mit der Sohle stoppen."
       },
@@ -2452,6 +2467,7 @@
           "Nach dem Schuss bleibt jeder hinter der Linie, bis alle geschossen haben.",
           "Zum Holen geht man, man rennt nicht."
         ],
+        "hilfe": "Fliegen die Bälle hoch? Lass mit der Innenseite schießen und den Ball nur bis zur Matte rollen.",
         "leichter": "Näher an die Matte stellen, ein Treffer zählt, sobald der Ball die Matte berührt.",
         "schwerer": "Ein Hütchen vor der Matte zählt als Bonusziel (3 Punkte) oder es wird mit dem schwächeren Fuß geschossen."
       },
@@ -2676,6 +2692,7 @@
           "Nur in der eigenen Bahn bleiben.",
           "Nach 3 Runden gewinnt die Gruppe mit den meisten Toren."
         ],
+        "hilfe": "Rollt der Ball durch den Reifen? Lass die letzten Schritte davor ganz langsam gehen, wie bei einer Landung.",
         "leichter": "Der Reifen entfällt, der Schuss kommt direkt nach dem Dribbling.",
         "schwerer": "Das Tor wird schmaler gestellt oder man schießt mit dem schwächeren Fuß."
       },
@@ -2825,6 +2842,7 @@
           "Trifft ein Kind nicht, bleibt es einfach auf seiner Linie.",
           "Wer von der weiten Linie trifft, ruft „Burg erobert!“ und fängt vorne neu an."
         ],
+        "hilfe": "Trifft ein Kind mehrmals nicht? Lass es mit nur zwei Schritten Anlauf schießen und stell dich als Ziel hinter das Tor.",
         "leichter": "Näher heran und ein breiteres Tor.",
         "schwerer": "Mit dem anderen Fuß oder aus dem Dribbling schießen."
       },
@@ -3021,6 +3039,7 @@
           "Wer alle vier Höhlen getroffen hat, hat den Drachen besiegt.",
           "Danach zählt die ganze Gruppe zusammen: Wie viele Treffer in zwei Minuten?"
         ],
+        "hilfe": "Schießen alle auf dieselbe Höhle? Schick jedes Kind zum Start an eine andere Feldseite.",
         "leichter": "Ohne Schussplatz, von überall darf geschossen werden.",
         "schwerer": "Die Trainer*in bewacht als Drache eine Höhle."
       }
@@ -3161,6 +3180,7 @@
           "<b>A</b> passt zu einem freien Kind. Wer den Ball bekommt, ist jetzt <b>A</b>."
         ],
         "regeln": [],
+        "hilfe": "Laufen alle zum Ball? Ruf „Einfrieren!“ und frag: „Wo ist gerade niemand?“ Dorthin laufen dann alle.",
         "leichter": "Das Feld größer machen.",
         "schwerer": "Zwei Bälle im Spiel oder ein Kind stört als Fänger*in.",
         "quelle": "Eigene Übung"
@@ -3285,6 +3305,7 @@
           "Fängt <b>F</b> den Pass ab, tauscht <b>F</b> mit <b>A</b>.",
           "Fängerrolle nach 1–2 Minuten wechseln."
         ],
+        "hilfe": "Findet A niemanden zum Anspielen? Wer frei ist, hebt den Arm und ruft den Namen von A.",
         "leichter": "Zwei Bälle im Spiel.",
         "schwerer": "Zwei Fänger*innen.",
         "quelle": "Eigene Übung"
@@ -3430,6 +3451,7 @@
         "regeln": [
           "Fängerrolle regelmäßig wechseln."
         ],
+        "hilfe": "Sind nach kurzer Zeit alle gefangen? Dann zählen Gefangene laut bis zehn und dürfen sich selbst befreien.",
         "leichter": "Ohne Ball spielen.",
         "schwerer": "Zwei Fänger*innen.",
         "quelle": "Eigene Übung"
@@ -3622,6 +3644,7 @@
         "regeln": [
           "Fällt der Ball auf den Boden oder wird abgefangen, bekommt das andere Team den Ball."
         ],
+        "hilfe": "Stehen alle dicht um den Ball? Wer den Ball hat, darf nicht angegriffen werden und bekommt drei Sekunden Zeit zum Schauen.",
         "leichter": "Burg tiefer machen (3 m).",
         "schwerer": "Mit dem Fuß statt mit der Hand spielen."
       },
@@ -3787,6 +3810,7 @@
           "Wer im falschen Haus ankommt, läuft zum richtigen weiter.",
           "Nicht schubsen, an jedem Haus ist Platz für alle."
         ],
+        "hilfe": "Laufen Kinder zum falschen Haus? Geh vor dem Start mit allen einmal jedes Haus ab und macht dort das Tier.",
         "leichter": "Nur zwei Häuser benutzen und die Tiere nacheinander ankündigen.",
         "schwerer": "Auf „Wald!“ rennen alle zurück in die Mitte und machen eine Statue."
       },
@@ -3949,6 +3973,7 @@
           "Die Schollen werden nur getragen, nicht geschoben oder geworfen.",
           "Jedes Kind bleibt in seiner Bahn."
         ],
+        "hilfe": "Rutschen die Schollen weg? Lass die Kinder kleine Schritte machen und erst weitergehen, wenn beide Füße stehen.",
         "leichter": "Die Strecke wird kürzer oder die Schollen dürfen im Wasser abgelegt werden.",
         "schwerer": "Ein Softball wird auf dem Weg mitgetragen."
       },
@@ -4159,6 +4184,7 @@
           "In einer Burg ist jedes Kind sicher.",
           "Nach drei Runden sind alle wieder frei. Wie viele Burgen haben wir gemeinsam erreicht?"
         ],
+        "hilfe": "Trauen sich Kinder nicht aus der Burg? Lauf als Drache erst nur auf eine Seite, dann ist die andere frei.",
         "leichter": "Der Drache darf nur gehen.",
         "schwerer": "Alle dribbeln einen Ball von Burg zu Burg."
       }
@@ -4265,6 +4291,7 @@
           "Nach 30 Sekunden ruft Trainer*in „Wechsel!“: Rollen tauschen.",
           "Reichen die Felder nicht, wechseln sich die Paare ab."
         ],
+        "hilfe": "Ist der Ball sofort weg? Gib A drei Sekunden Vorsprung, bevor V angreifen darf.",
         "leichter": "V darf nur mit halbem Tempo verteidigen.",
         "schwerer": "Wer den Ball 10 Sekunden behält, bekommt einen Punkt.",
         "quelle": "Eigene Übung"
@@ -4387,6 +4414,7 @@
           "Nach 3 Sekunden muss <b>A</b> die Insel wieder verlassen.",
           "Wer den Ball erobert, wird Angreifer*in."
         ],
+        "hilfe": "Bleibt A nur auf der Insel stehen? Zählt gemeinsam laut „Drei, zwei, eins, raus!“.",
         "leichter": "Zwei Inseln in gegenüberliegenden Ecken.",
         "schwerer": "Nur 1 Sekunde auf der Insel.",
         "quelle": "Eigene Übung"
@@ -4491,6 +4519,7 @@
         "regeln": [
           "Nach ca. 20 Sekunden oder wenn der Hund den Ball hat: Rollen tauschen."
         ],
+        "hilfe": "Rennen sich die Paare gegenseitig um? Gib jedem Paar eine eigene Ecke oder mach das Feld größer.",
         "leichter": "Hund darf nur gehen, nicht rennen.",
         "schwerer": "Das Feld kleiner machen.",
         "quelle": "Eigene Übung"
@@ -4607,6 +4636,7 @@
           "Nach jedem Tor oder Ballgewinn tauschen die Rollen.",
           "Reichen die Felder nicht, wechseln sich die Paare ab."
         ],
+        "hilfe": "Kommt A nie an V vorbei? V startet am eigenen Tor und darf erst los, wenn A losdribbelt.",
         "leichter": "V verteidigt nur mit halbem Tempo.",
         "schwerer": "Tore zählen nur mit dem schwächeren Fuß.",
         "quelle": "DFB"
@@ -4738,6 +4768,7 @@
           "<b>R</b> darf sich zuerst nur auf der Linie bewegen, später auch ins Feld kommen.",
           "Nach jedem Versuch Rollen tauschen, nach 2 Minuten neue Paare."
         ],
+        "hilfe": "Bleibt A vor der Linie stehen? Sag nur: „Ist links Platz oder rechts?“ und lass das Kind selbst losziehen.",
         "leichter": "Linie breiter machen.",
         "schwerer": "Ritter*in darf von Anfang an ins Feld."
       },
@@ -4891,6 +4922,7 @@
           "Ohne Schubsen, ohne Festhalten, ohne Grätschen.",
           "Gespielt wird bis 3 Punkte, wer gewinnt, geht ein Feld weiter."
         ],
+        "hilfe": "Ist immer dasselbe Kind zuerst am Ball? Dann startet es sitzend oder das andere Kind beginnt mit Ball.",
         "leichter": "Der Ball darf mit der Hand im Reifen abgelegt werden.",
         "schwerer": "Ein Punkt zählt nur, wenn der Ball 3 Sekunden ruhig im Reifen liegt."
       },
@@ -5058,6 +5090,7 @@
           "Durch das Tor geritten ist ein Punkt für die Reiter*in, weggetippt ist ein Punkt für <b>W</b>.",
           "Die Nächste startet sofort. Nach vier Versuchen neue Torwache."
         ],
+        "hilfe": "Hält die Torwache alles auf? Dann reiten zwei Kinder gleichzeitig los und suchen sich verschiedene Tore.",
         "leichter": "<b>W</b> darf nur Tore berühren, nicht den Ball.",
         "schwerer": "<b>W</b> darf der Reiter*in entgegenlaufen."
       }
@@ -5214,6 +5247,7 @@
         "regeln": [
           "Danach stellt sich die nächste Gruppe an."
         ],
+        "hilfe": "Bleibt A nach dem Pass stehen? Ruf nach dem ersten Pass „Hinterher!“, bis A von allein losläuft.",
         "leichter": "Tore 2 m breit.",
         "schwerer": "Jeder Pass ohne vorher zu stoppen.",
         "quelle": "Eigene Übung"
@@ -5290,6 +5324,7 @@
         "regeln": [
           "Nach jedem Versuch Rollen tauschen."
         ],
+        "hilfe": "Bleibt der Ball an den Beinen hängen? Die Brücken stellen die Füße weiter auseinander und halten ganz still.",
         "leichter": "Näher an die Brücken.",
         "schwerer": "Abwechselnd durch beide Brücken passen.",
         "quelle": "Eigene Übung"
@@ -5464,6 +5499,7 @@
           "Der Ball geht nur per Pass über den Fluss, niemand darf hinüberlaufen.",
           "Nach einem Tor startet das Team, das es kassiert hat, mit einem Anstoß seiner V."
         ],
+        "hilfe": "Kommt der Ball nicht über den Fluss? Nach einem Ballgewinn dürfen die V drei Sekunden lang nicht angegriffen werden.",
         "leichter": "Der Ball darf mit der Hand zugerollt werden.",
         "schwerer": "Vor dem Pass über den Fluss muss jede V den Ball einmal berührt haben."
       },
@@ -5680,6 +5716,7 @@
           "Wer alle vier Häuser besucht hat, ruft „Feierabend!“.",
           "Beim zweiten Mal soll jedes Kind schneller sein als beim ersten Mal."
         ],
+        "hilfe": "Laufen alle zum selben Haus? Gib jedem Kind für den Anfang ein eigenes Haus vor.",
         "leichter": "Nur zwei Häuser.",
         "schwerer": "Die Trainer*in sagt die Reihenfolge der Farben an."
       },
@@ -5847,6 +5884,7 @@
           "Durch das Dreieck laufen ist verboten.",
           "Nach drei Minuten neue Teams mischen."
         ],
+        "hilfe": "Laufen alle dem Ball hinterher? Lass eine Minute 1 gegen 1 spielen, dann hat jedes Kind mehr Platz.",
         "leichter": "Ein Dreieck mit größeren Lücken bauen.",
         "schwerer": "Jede Seite des Dreiecks muss einmal getroffen werden."
       }
@@ -5987,6 +6025,7 @@
         "regeln": [
           "Ohne Ball. Das nächste Kind startet, sobald die Reifen frei sind."
         ],
+        "hilfe": "Staut es sich an der Bank? Lass das nächste Kind erst starten, wenn das vorige von der Bank herunter ist.",
         "leichter": "Über die Bank gehen statt balancieren.",
         "schwerer": "Durch die Reifen auf einem Bein hüpfen.",
         "quelle": "Eigene Übung"
@@ -6125,6 +6164,7 @@
           "Und wieder zurück in die Mitte."
         ],
         "regeln": [],
+        "hilfe": "Laufen alle nur den Schnellsten hinterher? Ruf zwei Zahlen gleichzeitig, jedes Kind wählt eine davon.",
         "leichter": "Trainer*in zeigt die Zahl zusätzlich mit den Fingern.",
         "schwerer": "Zwei Zahlen nacheinander rufen: „Erst 3, dann 5!“",
         "quelle": "Eigene Übung"
@@ -6258,6 +6298,7 @@
         "regeln": [
           "Pfiff in unregelmäßigen Abständen geben."
         ],
+        "hilfe": "Weiß nach dem Pfiff niemand, wer fängt? Halte kurz an, alle Fänger*innen heben die Arme, dann geht es weiter.",
         "leichter": "Nur ein*e Fänger*in.",
         "schwerer": "Alle mit Ball.",
         "quelle": "Eigene Übung"
@@ -6415,6 +6456,7 @@
         "regeln": [
           "Nie mehr als 3–4 Kinder an einem Parcours anstehen lassen."
         ],
+        "hilfe": "Fällt der Ball beim Hüpfen herunter? Lass die Kinder erst ohne Ball hüpfen und nimm ihn in der zweiten Runde dazu.",
         "leichter": "Beidbeinig durch alle Reifen.",
         "schwerer": "Ball hinter dem Rücken oder über dem Kopf halten."
       },
@@ -6574,6 +6616,7 @@
           "Wer etwas verfehlt, versucht es direkt noch einmal.",
           "Die Gruppe mit den meisten Runden in 2 Minuten bekommt einen Punkt."
         ],
+        "hilfe": "Ist es an einer Station immer voll? Bau sie ein zweites Mal daneben auf oder wechselt schneller.",
         "leichter": "Die Bank wird ohne Ball balanciert.",
         "schwerer": "Beim Hüpfen jeden zweiten Reifen auslassen oder auf einem Bein hüpfen."
       },
@@ -6718,6 +6761,7 @@
           "Paare weichen anderen Paaren immer aus.",
           "Der Ball bleibt am Fuß."
         ],
+        "hilfe": "Verliert S den Anschluss? A muss nach jeder Kurve kurz stoppen und bis zwei zählen.",
         "leichter": "Zuerst ohne Ball mitlaufen, später mit Ball.",
         "schwerer": "Der Schatten dribbelt mit dem schwächeren Fuß."
       },
@@ -6884,6 +6928,7 @@
           "Wer hat in einer Minute alle anderen begrüßt?",
           "Jede Runde ein neues Pferd: hüpfen, rückwärts gehen, Seitgalopp."
         ],
+        "hilfe": "Rempeln die Kinder? Vor dem Gruß stehen beide erst still und schauen sich an, dann berühren sich die Schilde.",
         "leichter": "Im Gehen und ohne Zeit.",
         "schwerer": "Den Ball am Fuß führen und zum Gruß die Sohlen auf die Bälle stellen."
       }
@@ -6989,6 +7034,7 @@
         "regeln": [
           "Nach jedem Versuch die Torwartrolle weitergeben."
         ],
+        "hilfe": "Hat das Kind im Tor Angst vor dem Ball? B rollt den Ball mit der Hand, bis es sicher fängt.",
         "leichter": "Ball rollen statt schießen.",
         "schwerer": "Halbhoch werfen statt schießen.",
         "quelle": "Eigene Übung"
@@ -7095,6 +7141,7 @@
         "regeln": [
           "Nach 4–5 Bällen wechselt die Torwartrolle."
         ],
+        "hilfe": "Kommt TW immer zu spät? A wartet, bis TW in der Mitte steht und „Ja!“ ruft.",
         "leichter": "Näher heranrollen.",
         "schwerer": "Ball etwas fester rollen.",
         "quelle": "Eigene Übung"
@@ -7182,6 +7229,7 @@
         "regeln": [
           "Nach 5 Würfen Rollen tauschen."
         ],
+        "hilfe": "Rutscht der Ball durch die Hände? Übt fünf Fänge im Knien, dann sind die Hände schon unten am Ball.",
         "leichter": "Nur rollen.",
         "schwerer": "Abwechselnd flach, halbhoch und etwas seitlich werfen."
       },
@@ -7309,6 +7357,7 @@
           "Fängt T den Ball, gibt es einen Punkt für T, rollt er durchs Tor, einen für den Schützen.",
           "Am Ende hat jedes Kind einmal im Tor gestanden."
         ],
+        "hilfe": "Bleibt T stehen und streckt nur die Arme aus? Sag: „Erst die Füße zum Ball, dann die Hände.“",
         "leichter": "Das Tor schmaler machen, die Schützen rollen etwas langsamer.",
         "schwerer": "Die Schützen rollen abwechselnd, T bekommt den Ball ohne Vorwarnung."
       },
@@ -7435,6 +7484,7 @@
           "Erst niedrig werfen, dann höher. Wer schafft fünf Fänge hintereinander?",
           "Danach zu zweit: Einmal aufprallen lassen, dann fängt das andere Kind."
         ],
+        "hilfe": "Fliegt der Ball schräg weg? Lass die Kinder nur bis Kopfhöhe werfen und dabei die Füße stehen lassen.",
         "leichter": "Der Ball darf vor dem Fangen einmal aufkommen.",
         "schwerer": "Vor dem Fangen in die Hände klatschen oder sich einmal drehen."
       }
@@ -7535,6 +7585,7 @@
         "regeln": [
           "Mitzählen: Wie viele Berührungen schafft die Gruppe?"
         ],
+        "hilfe": "Fällt der Ball sofort herunter? A wirft ihn mit den Händen hoch, die anderen spielen ihn nur einmal weiter.",
         "leichter": "Ball darf einmal aufspringen.",
         "schwerer": "Nur mit dem Fuß.",
         "quelle": "Eigene Übung"
@@ -7643,6 +7694,7 @@
         "regeln": [
           "Der Ball darf einmal aufspringen."
         ],
+        "hilfe": "Kommt der Ball nicht über die Stange? Lass die Kinder mit beiden Händen von unten werfen, bis der Bogen stimmt.",
         "leichter": "Fangen und zurückwerfen erlaubt.",
         "schwerer": "Ball darf nicht aufspringen.",
         "quelle": "Eigene Übung"
@@ -7795,6 +7847,7 @@
           "Wer sich nicht traut, fängt den Ball weiter mit den Händen.",
           "Bälle immer weich und langsam werfen."
         ],
+        "hilfe": "Zuckt ein Kind zurück? Dann bleibt es beim Fangen mit den Händen, die Stirn kommt nur dazu, wenn es selbst möchte.",
         "leichter": "Die Wurfhöhe wird niedriger, A fängt den Ball und berührt ihn dann mit der Stirn aus der Hand.",
         "schwerer": "Der Ball wird nach der Stirn-Berührung noch einmal vom anderen Kind mit der Stirn zurückgeschickt."
       }
@@ -7923,6 +7976,7 @@
         "regeln": [
           "Feld klein halten, damit alle ständig in Aktion sind."
         ],
+        "hilfe": "Halten Kinder ihren Zipfel fest? Alle spielen mit den Händen weg vom Rücken, wer festhält, macht drei Hampelmänner.",
         "leichter": "Trainer*in ist die einzige Jägerin / der einzige Jäger.",
         "schwerer": "Alle dribbeln dabei mit Ball.",
         "quelle": "Bekanntes Kinderspiel"
@@ -8074,6 +8128,7 @@
         "regeln": [
           "Signale selbst vormachen und ruhig übertreiben."
         ],
+        "hilfe": "Machen alle nur nach, was die anderen tun? Lass die Kinder das Wort erst laut wiederholen und dann loslegen.",
         "leichter": "Nur zwei Signale.",
         "schwerer": "Neues Signal ausdenken, z. B. „Wind“ = im Kreis drehen.",
         "quelle": "Bekanntes Kinderspiel"
@@ -8236,6 +8291,7 @@
         "regeln": [
           "Nach ca. 45 Sekunden werden zwei andere Kinder Balldiebe."
         ],
+        "hilfe": "Haben die Balldiebe keine Chance? Mach das Feld kleiner oder schick einen dritten Dieb hinein.",
         "leichter": "Nur ein Balldieb.",
         "schwerer": "Wessen Ball draußen ist, wird Balldieb."
       },
@@ -8388,6 +8444,7 @@
           "Wer abgeschlagen wird, hilft in der nächsten Runde beim Fangen.",
           "Wer als Letztes übrig bleibt, gewinnt und wird neue*r Fischer*in."
         ],
+        "hilfe": "Fängt der Fischer niemanden? Du fängst in der ersten Runde mit und zeigst, wie man den Weg abschneidet.",
         "leichter": "Nur zwei Bewegungsarten zur Wahl stellen: laufen oder hüpfen.",
         "schwerer": "Alle überqueren das Feld mit Ball am Fuß – der Fischer fängt ohne Ball.",
         "quelle": "Bekanntes Kinderspiel"
@@ -8545,6 +8602,7 @@
           "Nach 60 bis 90 Sekunden ist Schluss: Wie viele sind eingefroren?",
           "Dann neue Fänger*innen bestimmen – welches Fänger-Team schafft am meisten?"
         ],
+        "hilfe": "Hilft niemand den Eingefrorenen? Wer eingefroren ist, ruft laut „Hilfe!“, und du lobst jede Befreiung.",
         "leichter": "Befreien durch einfaches Abklatschen statt durch die Beine krabbeln.",
         "schwerer": "Alle freien Kinder dribbeln einen Ball; befreit wird mit einem Pass durch die Beine.",
         "quelle": "Bekanntes Kinderspiel"
@@ -8774,6 +8832,7 @@
           "Hütchen nur mit der Hand umlegen oder aufstellen – nicht treten, nicht festhalten.",
           "Beim Pfiff zählen: Stehen mehr Hütchen, gewinnt Blau; liegen mehr, gewinnt Rot. Dann Rollen tauschen."
         ],
+        "hilfe": "Stehen Kinder ohne Aufgabe herum? Teil jedem Kind eine eigene Ecke zu, in der es anfängt.",
         "leichter": "Mehr Hütchen und ein größeres Feld – dann kommt jedes Kind öfter dran.",
         "schwerer": "Jedes Kind dribbelt einen Ball und darf ein Hütchen nur anfassen, wenn der Ball daneben ruht.",
         "quelle": "Eigene Übung"
@@ -8999,6 +9058,7 @@
           "Immer nur ein Schatz pro Lauf. Schätze werden getragen, nicht geworfen.",
           "Ist die Mitte leer, wird gezählt: Das Team mit den meisten Schätzen gewinnt."
         ],
+        "hilfe": "Laufen Kinder zu früh los? Das nächste Kind stellt einen Fuß ins Lager und startet erst nach dem Abklatschen.",
         "leichter": "Nur zwei Teams und kürzere Wege.",
         "schwerer": "Ist die Mitte leer, darf eine Minute lang bei den anderen Teams geklaut werden – das eigene Lager wird nicht bewacht.",
         "quelle": "Eigene Übung"
@@ -9143,6 +9203,7 @@
         "regeln": [
           "Wer den Ochs zuerst antippt, gewinnt und ist in der nächsten Runde der Ochs."
         ],
+        "hilfe": "Gibt es Streit, wer sich bewegt hat? Nur du entscheidest, und wer zurückmuss, geht nur drei große Schritte zurück.",
         "leichter": "Der Ochs ruft langsam und deutlich.",
         "schwerer": "Alle dribbeln einen Ball – beim Umdrehen muss der Ball unter der Sohle ruhen.",
         "quelle": "Bekanntes Kinderspiel"
@@ -9284,6 +9345,7 @@
           "Immer außen um den Kreis laufen, niemanden festhalten.",
           "Beim Entgegenlaufen rechts aneinander vorbei."
         ],
+        "hilfe": "Rennen Kinder in die falsche Richtung? Zeig beim Antippen zusätzlich mit dem Arm, wohin es geht.",
         "leichter": "Nur „Komm mit!“ spielen.",
         "schwerer": "Immer zwei Kinder stehen Hand in Hand – sie laufen gemeinsam und dürfen nicht loslassen.",
         "quelle": "Bekanntes Kinderspiel"
@@ -9515,6 +9577,7 @@
           "Niemand betritt die andere Hälfte. Bälle, die aus dem Feld rollen, holt die Trainer*in zurück.",
           "Wer nach dem Pfiff noch schießt, bekommt den Ball doppelt angerechnet."
         ],
+        "hilfe": "Ist ein Team immer im Vorteil? Tausch nach jeder Runde zwei Kinder zwischen den Teams aus.",
         "leichter": "Bälle mit der Hand rollen statt schießen.",
         "schwerer": "Nur mit dem schwächeren Fuß schießen.",
         "quelle": "Bekanntes Kinderspiel"
@@ -9706,6 +9769,7 @@
           "Wer abgeschlagen wird, ist in der nächsten Runde auch Wächter*in.",
           "Wer als Letztes frei ist, gewinnt."
         ],
+        "hilfe": "Bleiben Kinder an der Linie stehen? Zähl laut von fünf herunter, bei null müssen alle unterwegs sein.",
         "leichter": "Brücke breiter machen und nur eine Wächter*in.",
         "schwerer": "Alle überqueren die Brücke mit Ball am Fuß – die Wächter*innen müssen den Ball berühren.",
         "quelle": "Eigene Übung"
@@ -9874,6 +9938,7 @@
           "Die Zügel dürfen nicht losgelassen werden.",
           "Welches Gespann ist zuerst wieder hinter der Startlinie?"
         ],
+        "hilfe": "Zieht die Reiter*in zu stark? Lass das Gespann die erste Runde nur traben, die Zügel hängen dabei locker durch.",
         "leichter": "Ohne Zügel: Hand in Hand laufen.",
         "schwerer": "Das Pferd dribbelt dabei einen Ball.",
         "quelle": "Eigene Übung"
@@ -10084,6 +10149,7 @@
           "Immer nur ein Hütchen pro Lauf – es wird hingelegt, nicht geworfen.",
           "Das Team, das zuerst alle Wassereimer beim Feuer hat und sitzt, gewinnt."
         ],
+        "hilfe": "Ist ein Team weit abgeschlagen? Es bekommt in der nächsten Runde einen Wassereimer weniger.",
         "leichter": "Kürzere Strecke und weniger Hütchen.",
         "schwerer": "Das Hütchen auf dem Kopf balancieren oder auf dem Rückweg rückwärts laufen.",
         "quelle": "Eigene Übung"
@@ -10273,6 +10339,7 @@
           "Abkürzen durch das Feld ist nicht erlaubt.",
           "Wer schafft drei Runden, ohne vom Sturm überholt zu werden?"
         ],
+        "hilfe": "Springt der Ball beim Rennen zu weit weg? Ruf „Nebel!“, dann dribbeln alle eine halbe Runde ganz langsam.",
         "leichter": "Der Sturm geht nur, statt zu laufen.",
         "schwerer": "Nur mit dem schwächeren Fuß dribbeln.",
         "quelle": "Eigene Übung"
@@ -10429,6 +10496,7 @@
           "Alle rücken nach jedem Durchgang einen Schritt nach hinten.",
           "Das Team, bei dem zuerst wieder das Startkind vorn steht und alle sitzen, gewinnt."
         ],
+        "hilfe": "Rollt der Ball seitlich aus dem Tunnel? Die Reihe rückt enger zusammen, und das vorderste Kind passt langsamer.",
         "leichter": "Den Ball mit der Hand durch den Tunnel rollen.",
         "schwerer": "Nur mit dem schwächeren Fuß passen.",
         "quelle": "Bekanntes Kinderspiel"
@@ -10594,6 +10662,7 @@
           "Abschlagen nur sanft mit der flachen Hand am Rücken.",
           "Wer von der Linie tritt, wird ebenfalls Löwe."
         ],
+        "hilfe": "Stehen sich Zebras und Löwen im Weg? Wer sich auf einer Linie begegnet, darf vorsichtig aneinander vorbeigehen.",
         "leichter": "Die Zebras dürfen kurz auf einer Kreuzung ausruhen, dort sind sie sicher.",
         "schwerer": "Die Zebras müssen auf einem Bein hüpfen, sobald ein Löwe in ihrer Nähe ist."
       },
@@ -10787,6 +10856,7 @@
           "Das nächste Kind startet, sobald das vorige den Baumstamm erreicht hat.",
           "Nach 5 Minuten gewinnt das Team mit den meisten Schätzen."
         ],
+        "hilfe": "Drängeln die Kinder an der Bank? Dort ist immer nur ein Kind, das nächste wartet im Sumpf.",
         "leichter": "Die Bank wird gelaufen statt balanciert, oder ein Kind balanciert an der Hand der Trainer*in.",
         "schwerer": "Zusätzlich beim Hüpfen einen Ball in beiden Händen tragen."
       }

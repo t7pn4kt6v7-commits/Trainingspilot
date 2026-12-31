@@ -111,6 +111,9 @@
   (Wunsch des Nutzers). Bis 350 px Breite sitzt er etwas weiter rechts, weil „ABSCHLUSSSPIEL“ sonst anstößt.
 - **Laufendes Training (seit v5.237):** Zeit links, „Weiter“ rechts, kein Uhrkreis: Die nächste Übung mit Bild muss ohne Scrollen sichtbar sein.
   Startfoto, Eingaben und gespeicherte Pläne sind so lange ausgeblendet (`.wrap:has(#result .tmv2)`). Der Signalhinweis steht nur bei der ersten Übung, Warnungen immer.
+- **Trainingsende als Uhrzeit (seit v5.256, Wahl des Nutzers):** Oben im Training steht „Ende 18:10“ statt der Restzeit, damit ein späteres Ende nach „+5 Minuten“ auffällt.
+- **„Wenn es nicht klappt“ (seit v5.256, Wahl des Nutzers):** eigener Satz je Übung (Feld `hilfe`) über leichter/schwerer, im Plan und im laufenden Training. Bisher `jung` und `mittel`;
+  D- bis A-Jugend zeigen noch die allgemeine 💡-Blase, bis der Nutzer die ersten Sätze geprüft hat. Die Sätze sind nicht von Trainer*innen geprüft.
 - **Signal im Training (v5.240, geändert v5.246, Entscheidung des Nutzers):** Nebelhorn (`tools/nebelhorn/README.md`). Zu unterscheiden sind „Handy nach dem Start
   in die Tasche stecken“ (Horn muss kommen) und „App schließen“ (Ruhe). Handy/Tablet (`SIGNAL_POCKET`): Tonspur aus dem Zeitplan (`refreshTrack`), sie läuft bei
   gesperrtem Bildschirm weiter und endet mit der App oder dem Training. Computer: keine Tonspur, beim Wegklicken sofort Ruhe (`silenceSignal`).
