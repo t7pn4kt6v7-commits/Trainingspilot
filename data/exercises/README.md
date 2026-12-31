@@ -62,6 +62,7 @@ Wird `index.html` von Hand oder anderswo bearbeitet, darf der Block zwischen `EX
 | `minKinder` | Optional, ganze Zahl von 5 bis 14: So viele Kinder braucht die Übung, damit sie gut funktioniert (alle Rollen besetzt, Spiel mindestens 3 gegen 3, wo es ein Teamspiel ist). Bei weniger Kindern bietet die App sie nicht an, und „Anpassen“ tauscht sie im selben Thema. Fehlt das Feld, geht sie ab 4 Kindern. |
 | `nurHalle` | Optional `true` (nur zusammen mit `halle`): Übung braucht Hallenwand oder Langbank, und der Text nennt keinen brauchbaren Ersatz für draußen. Auf dem Platz bietet die App sie nicht an. |
 | `aufbau`, `ablauf`, `regeln` | Gegliederter Text (seit v5.182, Listen kurzer Sätze). `ablauf` sind die nummerierten Schritte, die Nummern müssen zu den Schritten im Bild passen. Mit `ablauf` entfällt `desc`. Nur `<b>…</b>` als Auszeichnung (z. B. für Rollen **A**, **V**). Keine Feldgrößen hineinschreiben, die stehen schon in `dims`. |
+| `hilfe` | „Wenn es nicht klappt“: Frage mit dem typischen Problem, dann eine Lösung, die sofort geht (höchstens etwa 130 Zeichen). Nicht `leichter` wiederholen. Fehlt das Feld (noch D- bis A-Jugend), zeigt die App die allgemeine 💡-Hilfe. |
 | `leichter`, `schwerer` | Je ein Satz, wie die Übung leichter bzw. schwerer wird. |
 
 ### Formeln

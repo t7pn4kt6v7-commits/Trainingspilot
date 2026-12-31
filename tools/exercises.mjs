@@ -33,7 +33,8 @@ const TEXT_FIELDS = ['title', 'goal', 'desc', 'coachTip', 'materials', 'dims'];
 // v5.182: gegliederter Text. aufbau/ablauf/regeln = Listen kurzer Sätze, leichter/schwerer = je ein Satz.
 // Mit "ablauf" ist "desc" (Fließtext) nicht mehr nötig. Erlaubtes HTML in diesen Feldern: nur <b>…</b>.
 const DETAIL_LISTS = ['aufbau', 'ablauf', 'regeln'];
-const DETAIL_TEXTS = ['leichter', 'schwerer'];
+// hilfe: „Wenn es nicht klappt“ (v5.256), ersetzt bei dieser Übung die allgemeine 💡-Blase.
+const DETAIL_TEXTS = ['hilfe', 'leichter', 'schwerer'];
 // halle: true = funktioniert in der Sporthalle (kleines Feld, keine Flanken/langen Bälle). Bei „Halle“ nimmt die App nur solche Übungen.
 // nurHalle: true = braucht Hallenwand oder Langbank ohne brauchbaren Ersatz, wird auf dem Platz nicht angeboten.
 // minKinder: Übung braucht mindestens so viele Kinder. „Anpassen“ tauscht sie darunter. Fehlt das Feld, geht sie ab 4 (kleinste Zahl der App).

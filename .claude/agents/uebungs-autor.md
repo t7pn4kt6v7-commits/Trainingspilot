@@ -45,6 +45,7 @@ und alles, was dir unsicher vorkam.
 - `aufbau`, `ablauf`, `regeln`: Listen kurzer, ganzer Sätze. `ablauf` sind die nummerierten Schritte – **jede Nummer im
   Bild (`step`) muss genau zu diesem Schritt passen**, und jeder Schritt mit Bewegung sollte seine Nummer im Bild haben.
 - Keine Feldgrößen im Text, die stehen in `dims`. Nur `<b>…</b>` als Auszeichnung (z. B. Rollen **A**, **V**, **F**).
+- `hilfe` („Wenn es nicht klappt“): typisches Problem als kurze Frage, dann eine Lösung, die sofort geht, ohne lange Wartezeit. Höchstens etwa 130 Zeichen, nicht dasselbe wie `leichter`.
 - `leichter` und `schwerer`: je ein Satz. `coachTip`: ein konkreter Hinweis, worauf die Trainer*in achtet.
 - Geschlechtergerecht wie im Bestand: „Trainer*in“, „Fänger*innen“.
 - `materials`: Gegenstände mit ` · ` trennen, jeder beginnt mit einer Menge (Formel erlaubt). Gegenstände **ohne Zusatz**

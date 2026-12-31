@@ -124,6 +124,7 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
     function lst(t, a, ord){ if(a && a.length){ h += '<b class="t">' + t + '</b><' + (ord ? 'ol' : 'ul') + '>' + a.map(function(s){ return '<li>' + rich(s) + '</li>'; }).join('') + '</' + (ord ? 'ol' : 'ul') + '>'; } }
     lst('Aufbau', e.aufbau); lst('Ablauf', e.ablauf, true); lst('Regeln', e.regeln);
     if(!e.ablauf && e.desc){ h += '<p>' + esc(e.desc) + '</p>'; }
+    if(e.hilfe){ h += '<p><b>Wenn es nicht klappt:</b> ' + rich(e.hilfe) + '</p>'; }
     if(e.leichter){ h += '<p><b>Leichter:</b> ' + rich(e.leichter) + '</p>'; }
     if(e.schwerer){ h += '<p><b>Schwerer:</b> ' + rich(e.schwerer) + '</p>'; }
     if(e.coachTip){ h += '<div class="tip"><b>Darauf achten:</b> ' + esc(e.coachTip) + '</div>'; }
