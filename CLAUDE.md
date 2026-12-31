@@ -25,6 +25,14 @@
   Nach dem Umstellen alle Bilder ansehen (Überdeckungen, abgeschnittene Beschriftungen).
   Neue oder überarbeitete Übungen über den Agenten `uebungs-autor` (`.claude/agents/uebungs-autor.md`);
   Prüfbilder: `NODE_PATH=$(npm root -g) node tools/uebungsbilder.mjs <id>,<id>`.
+- **Figuren und bewegte Großansicht (seit v5.257, Wahl des Nutzers: „Bewegt in der Großansicht“):** Kinder, Hütchen und Ball sind gerenderte Bilder
+  (`data/figuren.json`, Werkstatt `tools/figuren/README.md`), von `exercises.mjs build` ans **Ende** von `index.html` gesetzt (`figuren-data`), ihre Maße als `FIGUREN_MASS` in
+  den Übungs-Code. Sie müssen am Ende bleiben: Die Update-Prüfung bricht den Abruf davor ab (`textOhneBilder`) und spart so gut 1 MB mobile Daten je Prüfung.
+  Bilder verweisen nur auf die Figuren (`<use href="#sp-…">`); wer ein Übungsbild anzeigt, ruft vorher `figurenLaden(svg)` auf (macht `sceneWrapHtml`), sonst fehlen die Kinder.
+  In Plan und Training steht das Bild still, nach dem Antippen läuft die Übung ab (`filmStart`), nicht bei „Bewegung reduzieren“. Der Ablauf entsteht allein aus `moves`/`step`
+  (`szenenFilm`); `"frei": true` an der Szene lässt Kinder ohne Pfeil frei laufen. Kein eigener Knopf. Pfeile führen von selbst um Hütchen herum (`szeneWeg`).
+  Bild-Elemente im Film nur ein- und ausblenden, nie neu anlegen: Neu geladene Bilder könnten auf dem iPhone flackern (Vorsichtsmaßnahme, nicht am Gerät belegt).
+  Ältere gespeicherte Pläne bekommen beim Lesen die neuen Bilder (`neueBilder`).
 - **Erklärvideo** (Werkstatt `tools/video/`, Anleitung `tools/video/README.md`): Das Video entsteht aus `drehbuch.json` + der echten App.
   Agent `video-produzent` (`.claude/agents/video-produzent.md`, Skill `/erklaervideo`) hält es aktuell; `node tools/video/pruefung.mjs [--technik]`
   zeigt, was veraltet ist (läuft bei PRs auch als Action „Video-Aktualität“). **Bei Änderungen an Knöpfen, Beschriftungen oder neuen

@@ -8032,6 +8032,7 @@
           "scene": {
             "w": 18,
             "l": 12,
+            "frei": true,
             "items": [
               {
                 "t": "cone",

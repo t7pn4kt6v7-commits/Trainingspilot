@@ -14,6 +14,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -190,6 +191,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -349,6 +351,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -521,6 +524,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -710,6 +714,7 @@
           "scene": {
             "w": 12,
             "l": 9,
+            "frei": true,
             "caption": "Bälle in der Luft = Luftballons",
             "items": [
               {
@@ -1026,6 +1031,7 @@
           "scene": {
             "w": 16,
             "l": 11,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -2858,6 +2864,7 @@
           "scene": {
             "w": 16,
             "l": 13,
+            "frei": true,
             "items": [
               {
                 "t": "goal",
@@ -3323,6 +3330,7 @@
           "scene": {
             "w": 12,
             "l": 9,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -6182,6 +6190,7 @@
           "scene": {
             "w": 12,
             "l": 9,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -6632,6 +6641,7 @@
           "scene": {
             "w": 14,
             "l": 9,
+            "frei": true,
             "caption": "A = Anführer*in · S = Schatten",
             "items": [
               {
@@ -6777,6 +6787,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -7865,6 +7876,7 @@
           "scene": {
             "w": 10,
             "l": 7,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -7993,6 +8005,7 @@
           "scene": {
             "w": 10,
             "l": 7,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -8146,6 +8159,7 @@
           "scene": {
             "w": 12,
             "l": 9,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -8462,6 +8476,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",

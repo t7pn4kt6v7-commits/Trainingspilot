@@ -5988,6 +5988,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -6161,6 +6162,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -6495,6 +6497,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -6663,6 +6666,7 @@
           "scene": {
             "w": 16,
             "l": 11,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
@@ -8270,6 +8274,7 @@
           "scene": {
             "w": 14,
             "l": 10,
+            "frei": true,
             "caption": "Reifen = Eisschollen (Halle: auch Turnmatten) · T = Trainer*in",
             "items": [
               {
@@ -8471,6 +8476,7 @@
           "scene": {
             "w": 16,
             "l": 11,
+            "frei": true,
             "items": [
               {
                 "t": "cone",
