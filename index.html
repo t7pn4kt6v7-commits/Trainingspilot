@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.258</title>
+<title>Trainingspilot v5.259</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot
-  Version: 5.258 (Stand: siehe Chat-Verlauf)
+  Version: 5.259 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.259 - Abspielknopf am Uebungsbild auf allen Geraeten klein und rund, ebenso im Uebungskatalog (Wunsch des
+         Nutzers).
   v5.258 - Ablauf ansehen: Abspielknopf am Uebungsbild, Film aus einem Drehbuch je Uebung (scene.film, regie)
          statt aus den Pfeilen, bewegte 3D-Figuren mit WebGL (data/modelle.json, buehne, filmStart), laufender
          Schritt im Text hervorgehoben. szenenFilm und die Laufbilder run1-3/5-7 entfernt. exercises.mjs check
@@ -2518,9 +2520,7 @@
   .ex-vary b{color:var(--pitch);}
   .ui-v2 .diagram-wrap.is-scene{position:relative;cursor:zoom-in;}
   /* oben rechts, weil das Feld nach hinten schmaler wird: dort verdeckt der Knopf nichts */
-  .film-btn{position:absolute;right:8px;top:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;margin:0;padding:0;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(6,10,7,.72);color:#fff;font-family:'Work Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
-  .film-btn span{display:none;}
-  @media (min-width:700px){.film-btn{width:auto;padding:0 16px 0 11px;} .film-btn span{display:inline;}}
+  .film-btn{position:absolute;right:8px;top:8px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(6,10,7,.72);color:#fff;font-family:'Work Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
   .film-btn svg,.sz-play svg{width:20px;height:20px;margin:0 !important;flex:none;fill:#F2B134;}
   .scene-zoom{position:fixed;inset:0;z-index:2000;background:#060A07 !important;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:12px;font-family:'Work Sans',sans-serif;}
   .sz-bild{position:relative;flex:none;width:min(100%,1100px,calc(78vh * 1.586));aspect-ratio:460 / 290;border-radius:14px;overflow:hidden;}
@@ -3588,7 +3588,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.258</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.259</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -5953,7 +5953,7 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.258';
+  var APP_VERSION = '5.259';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
@@ -9049,7 +9049,7 @@ var scriptStartTime = Date.now();
     if(scene){ figurenLaden(svg); }
     var m = scene ? svg.match(/<text[^>]*class="scene-cap"[^>]*>([^<]*)<\/text>/) : null;
     var key = scene ? (svg.match(/ data-sz="([^"]*)"/) || [])[1] : '', sc = key ? szeneZu(key) : null;
-    return '<div class="diagram-wrap' + (scene ? ' is-scene' : '') + (m ? ' has-cap' : '') + '">' + svgIn + (sc && sc.film ? '<button type="button" class="film-btn" aria-label="Ablauf ansehen">' + FILM_PLAY + '<span>Ablauf ansehen</span></button>' : '') + '</div>' + (m ? '<p class="scene-caption">' + m[1] + '</p>' : '');
+    return '<div class="diagram-wrap' + (scene ? ' is-scene' : '') + (m ? ' has-cap' : '') + '">' + svgIn + (sc && sc.film ? '<button type="button" class="film-btn" aria-label="Ablauf ansehen">' + FILM_PLAY + '</button>' : '') + '</div>' + (m ? '<p class="scene-caption">' + m[1] + '</p>' : '');
   }
   function tmMaterialHtml(materials){
     var items = String(materials || '').split(' · ').map(function(t){ return t.trim(); }).filter(Boolean);
