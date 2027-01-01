@@ -116,6 +116,8 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
     CATS.forEach(function(c){ var o = document.createElement('option'); o.value = c[0]; o.textContent = c[1]; catsEl.appendChild(o); });
     var nHalle = all.filter(function(x){ return x.e.halle; }).length, nNeu = all.filter(function(x){ return isNeu(x.e); }).length;
     $('stand').textContent = all.length + ' Übungen · davon ' + nHalle + ' für die Halle · ' + nNeu + ' neu (letzte 60 Tage)' + (v ? ' · App-Version ' + v[1] : '');
+    // Direkter Link auf eine Suche, z. B. uebungen.html#q=mit%20ton (alle Übungen mit gesprochener Erklärung)
+    try{ var h = /^#q=(.+)$/.exec(location.hash); if(h){ $('f-q').value = decodeURIComponent(h[1]); } }catch(err){}
     apply();
   }).catch(function(){ fail('Die Übungen konnten nicht geladen werden. Bitte die Seite neu laden.'); });
 
@@ -128,7 +130,7 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
     try{ mat = eng.compileTemplate(e.materials || '')(k); }catch(err){ mat = e.materials || ''; }
     try{ if(e.diagram && e.diagram.scene){ svg = eng.diagramScene(e.diagram.scene); if(eng.figurenLaden){ eng.figurenLaden(svg); } } }catch(err){ svg = ''; }
     var h = '<article class="ex" id="ex-' + esc(x.tier + '-' + e.id) + '"><div class="eh"><div class="meta">' + esc(TIER_NAME[x.tier]) + ' · ' + esc(CAT_NAME[x.cat]) + '</div>' +
-      '<h2>' + esc(e.title) + '</h2><div>' + (e.halle ? '<span class="bd h">🏠 Halle</span>' : '') + (isNeu(e) ? '<span class="bd n">🆕 neu ' + esc(e.added) + '</span>' : '') + '</div></div>';
+      '<h2>' + esc(e.title) + '</h2><div>' + (e.halle ? '<span class="bd h">🏠 Halle</span>' : '') + (mitTon(e) ? '<span class="bd h">🔊 Mit Ton</span>' : '') + (isNeu(e) ? '<span class="bd n">🆕 neu ' + esc(e.added) + '</span>' : '') + '</div></div>';
     if(svg){ h += '<div class="scene"><div class="film">' + svg + '</div>' + (eng.filmStart && e.diagram.scene.film ? '<button type="button" class="play" data-film="' + esc(x.tier + '-' + e.id) + '" aria-label="Ablauf ansehen">' + PLAY + '</button>' : '') + '</div>'; }
     h += '<div class="mat">' + esc(dims) + (dims && mat ? ' · ' : '') + esc(mat) + ' <i>(bei ' + k + ' Kindern)</i></div><div class="eb">';
     if(e.goal){ h += '<p><b>' + esc(e.goal) + '</b></p>'; }
@@ -144,6 +146,7 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
     if(e.sources && e.sources.length){ h += '<div class="src">Zum Nachlesen: ' + e.sources.map(function(u){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 44)) + '</a>'; }).join(' · ') + '</div>'; }
     return h + '</div></article>';
   }
+  function mitTon(e){ return !!(e.diagram && e.diagram.scene && e.diagram.scene.ton); }
   function apply(){
     var t = $('f-tier').value, c = $('f-cat').value, q = $('f-q').value.trim().toLowerCase();
     var hh = $('f-halle').getAttribute('aria-pressed') === 'true', nn = $('f-neu').getAttribute('aria-pressed') === 'true';
@@ -152,6 +155,7 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
       if(c && x.cat !== c){ return false; }
       if(hh && !x.e.halle){ return false; }
       if(nn && !isNeu(x.e)){ return false; }
+      if(q === 'mit ton'){ return mitTon(x.e); }
       if(q){ var s = (x.e.title + ' ' + JSON.stringify([x.e.aufbau, x.e.ablauf, x.e.regeln, x.e.desc, x.e.goal])).toLowerCase(); if(s.indexOf(q) < 0){ return false; } }
       return true;
     });
