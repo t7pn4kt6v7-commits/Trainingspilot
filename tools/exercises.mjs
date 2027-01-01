@@ -51,6 +51,9 @@ const FIGUREN = path.join(ROOT, 'data', 'figuren.json');
 const FIG_START = '<!-- FIGUREN_DATA_START (generiert von tools/exercises.mjs build - bleibt am Ende der Datei, siehe checkForUpdates) -->';
 const FIG_END = '<!-- FIGUREN_DATA_END -->';
 const MASS_RE = /var FIGUREN_MASS = \{.*?\};/;
+// 3D-Körper und Bewegungen der abgespielten Übungen (seit v5.258), stehen ebenfalls am Ende von index.html.
+const MODELLE = path.join(ROOT, 'data', 'modelle.json');
+const CLIPS_RE = /var CLIPS = \{.*?\}\};/;
 const ENGINE_START = '// EXERCISE_ENGINE_START';
 const ENGINE_END = '// EXERCISE_ENGINE_END';
 
@@ -78,8 +81,11 @@ export function embeddedBlock(data) {
 export function embedFigures(html, fig = JSON.parse(fs.readFileSync(FIGUREN, 'utf8'))) {
   const mass = Object.fromEntries(Object.entries(fig).filter(([n]) => n !== 'gras').map(([n, v]) => [n, v.slice(0, 4)]));
   html = html.replace(MASS_RE, () => `var FIGUREN_MASS = ${JSON.stringify(mass)};`);
+  const modelle = JSON.parse(fs.readFileSync(MODELLE, 'utf8'));
+  const clips = Object.fromEntries(Object.entries(modelle.clips).map(([n, c]) => [n, { n: c[0], lp: c[1] }]));
+  html = html.replace(CLIPS_RE, () => `var CLIPS = ${JSON.stringify(clips)};`);
   const { a, b } = between(html, FIG_START, FIG_END, 'Figuren');
-  return html.slice(0, a) + `${FIG_START}\n<script type="application/json" id="figuren-data">${JSON.stringify(fig)}</script>\n${FIG_END}` + html.slice(b);
+  return html.slice(0, a) + `${FIG_START}\n<script type="application/json" id="figuren-data">${JSON.stringify(fig)}</script>\n<script type="application/json" id="modelle-data">${JSON.stringify(modelle)}</script>\n${FIG_END}` + html.slice(b);
 }
 
 function between(text, start, end, label) {

@@ -159,7 +159,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Jedes Kind dribbelt mit eigenem Ball zwischen den Hütchen"
+            "caption": "Jedes Kind dribbelt mit eigenem Ball zwischen den Hütchen",
+            "film": "1: A+5,6/7,6.4|b2+8,4.4/6.6,3.6|b3+4,1.4/2.4,3|b4+9,7/10,5|b5+4,6.4/3.2,5.6; 2: T\"Elefant!\"; 3: A>9.6,7|b2>3.8,4.6|b3>1.6,6|b4>12.6,3.4|b5>6.6,8.6; A?o1|b2?o2|b3?o3|b4?o4|b5?o5; 2: T\"Hase!\"; 3: A+10.4,7.4#langsam|b2+2.6,5#langsam|b3+1.8,7#langsam|b4+12.8,2.4#langsam|b5+7.6,8.8#langsam"
           }
         },
         "aufbau": [
@@ -319,7 +320,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Rot = stopp · Gelb = langsam · Grün = schnell"
+            "caption": "Rot = stopp · Gelb = langsam · Grün = schnell",
+            "film": "1: A+5,5.6/7,5.4|b2+8,3/10,1.2|b3+4.6,1.4/2.6,2.6|b4+9.6,7/10,5.6|b5+2,7/3.4,6; 2: T\"Rot!\"; A&b2&b3&b4&b5#sohle; T\"Grün!\"; A+9.4,3.6/8,2.6#sprint|b2+12.6,2/12.6,4.6#sprint|b3+1.4,5/2.4,7.6#sprint|b4+12,8.6/8,8.8#sprint|b5+6,6/6.4,4#sprint; T\"Gelb!\"; A+6.4,1.6#langsam|b2+11.6,5.8#langsam|b3+3.6,8.4#langsam|b4+6.6,8.4#langsam|b5+5.4,3#langsam"
           }
         },
         "aufbau": [
@@ -492,7 +494,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Jedes Kind ist ein Auto mit Ball"
+            "caption": "Jedes Kind ist ein Auto mit Ball",
+            "film": "1: A+2.6,2/6,1|b2+10,1.4/12.4,3|b3+11.6,8/8,9|b4+6.4,8.6/2.6,8|b5+7,3/5.6,4; 2: T\"Vollgas!\"; 3: A+11,1/13,4#sprint|b2+12.6,7.6/11,9#sprint|b3+2.6,9#sprint|b4+1.6,3.4#sprint|b5+8.6,5/8.4,7.6#sprint; 2: T\"Ampel rot!\"; 3: A&b2&b3&b4&b5#sohle; T\"Hupe!\"; A\"Tut tut!\"|b3\"Tuut!\""
           }
         },
         "aufbau": [
@@ -679,7 +682,8 @@
                 ]
               }
             ],
-            "caption": "Minitore = Garagen"
+            "caption": "Minitore = Garagen",
+            "film": "1: A+6,4.4/8,5|b2+5,1.4/3,2|b3+9,8/7,8.4|b4+6.6,3.4/9,3.4|b5+12.6,4/12.4,7; 2: T\"Garage!\"; 3: A+10,9.3#sprint|b2+0.8,4.9#sprint|b3+4.2,9.3#sprint|b4+12,4.2/13.2,4.8#sprint|b5+11.2,8.4#sprint; A&b2&b3&b4#sohle; A+9,7.4|b2+2.8,5|b3+4.6,7|b4+11.4,4.4"
           }
         },
         "sources": [
@@ -824,7 +828,8 @@
                 "step": 2,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: b1=4.6,4.8|r1=7.4,2.2|b2=7,4.6|r2=2,4.4|b3=9.6,5.6|r3=10.4,3; 2: t1\"Nur Kopf!\"; b1*b1|r1*r1|b2*b2|r2*r2|b3*b3|r3*r3; 3: t1\"Stopp!\""
           }
         },
         "sources": [
@@ -992,7 +997,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: b1?o1|b2?o4|r1?o3|r2?o5; 2: b1+2,4.6|b2+2,5.6|r1+14,4.6|r2+14,5.6; b1&b2&r1&r2#sohle; 3: b1~6,5.4|r1~9,3|b3?o7|r3?o6; 4: t1\"Stopp, zählen!\""
           }
         },
         "sources": [
@@ -1173,7 +1179,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "„Obst!“ = tauschen · „Mixer!“ = ab ins Tor"
+            "caption": "„Obst!“ = tauschen · „Mixer!“ = ab ins Tor",
+            "film": "1: b1=5.4,5.4/5,7|b2=8,9.4|b3=8,5|b4=12.6,2|b5=13,5; 2: t1\"Obst!\"; b3~9.6,3.6|b4=11,3.4; b3@b4|b4@b3; 3: t1\"Mixer!\"; b1=11,5|b2=12.4,7.6|b3=13,4.4|b4=13,2.8|b5=13.4,5.8; b5@16.4,5.8|b3@16.4,5.2|b1@16.4,5.4"
           }
         },
         "sources": [
@@ -1292,7 +1299,8 @@
                 ]
               }
             ],
-            "caption": "Gruppe im Kreis · 3–4 m Abstand"
+            "caption": "Gruppe im Kreis · 3–4 m Abstand",
+            "film": "1: A\"Ben!\"; A>B; 2: B\"Lea!\"; B>b3; b3\"Tom!\"; b3>b4; b4>b5; b5>A"
           }
         },
         "aufbau": [
@@ -1394,7 +1402,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Reihe mit ca. 3 m Abstand · Nummern 1, 2, 3 …"
+            "caption": "Reihe mit ca. 3 m Abstand · Nummern 1, 2, 3 …",
+            "film": "1: b1\"Zwei!\"; b1>b2; 2: b2\"Drei!\"; b2>b3; b3\"Vier!\"; b3>b4; b4\"Fünf!\"; b4>b5"
           }
         },
         "aufbau": [
@@ -1573,7 +1582,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Paare · Hütchentore ca. 1,5 m breit"
+            "caption": "Paare · Hütchentore ca. 1,5 m breit",
+            "film": "1: A>B; r1>r2; 2: B+7.4,5/8.4,6.4/10.2,5.4|A~4,6/3.6,7.6; B+6.4,7.5; B>A; r2+12.6,3.4/11.4,5/9,4.6|r1~7,3.6; r2>r1"
           }
         },
         "sources": [
@@ -1745,7 +1755,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: A>2.4,8.6; 2: o1>B; 3: B>2.5,8.6; o1>A; A>2.4,8.6; o1>B; 4: B\"Drei!\""
           }
         },
         "sources": [
@@ -1900,7 +1911,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: A>B; 2: A~3.5,2.6; 3: B>A; B~1.1,6; 4: A>B; A~6.1,6; B>A"
           }
         },
         "sources": [
@@ -2010,7 +2022,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Hütchen-Turm ca. 6–8 m vor dem Tor"
+            "caption": "Hütchen-Turm ca. 6–8 m vor dem Tor",
+            "film": "1: A+4.2,2.9; 2: A!h1; A\"Treffer!\""
           }
         },
         "aufbau": [
@@ -2126,7 +2139,8 @@
                 "bend": 0.6
               }
             ],
-            "caption": "Bunte Hütchen = Schätze im Tor"
+            "caption": "Bunte Hütchen = Schätze im Tor",
+            "film": "1: A?o1; A!h2; 2: A~8.9,2.9; A#bueck; A~2,1.2"
           }
         },
         "aufbau": [
@@ -2293,7 +2307,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Minitore nebeneinander · Schusslinie 5–6 m davor"
+            "caption": "Minitore nebeneinander · Schusslinie 5–6 m davor",
+            "film": "1: T\"Gewitter!\"; 2: b1!g1|b2!g2|b3!g3; 3: b1?o1|b2?o2|b3?o3; b1+9.8,0.9/5.6,0.9|b2+9.8,3.2/5.6,3.4|b3+9.8,7.2/5.6,7.2"
           }
         },
         "sources": [
@@ -2450,7 +2465,8 @@
                 "step": 2,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: t1\"Los!\"; r1!3.2,8.8|r2!4.6,8.8|b1!10,8.8|b2!11.8,8.8; 2: r1\"Holen!\"; r1?o1|r2?o2|b1?o3|b2?o4; 3: r1+2.6,2.4|r2+4.6,2.4|b1+9.6,2.4|b2+11.7,2.4; 4: t1\"Vier Treffer!\""
           }
         },
         "sources": [
@@ -2674,7 +2690,8 @@
                 "step": 4,
                 "at": 0.6
               }
-            ]
+            ],
+            "film": "1: A+1.8,5.4; A#sohle; 2: A\"3, 2, 1, Start!\"; A+1.8,8.6; 3: A!1.8,11.3; 4: A?o1; A+3.2,9/3.3,2/2.6,0.9"
           }
         },
         "sources": [
@@ -2827,7 +2844,8 @@
                 "dash": true,
                 "color": "#FFE29A"
               }
-            ]
+            ],
+            "film": "1: b1!17.4,5; 2: b2!17.4,5.4; 3: b1~16.4,3.4/9.4,1.2|b2~16,6.6/9,8.6; b3!17.4,4.8"
           }
         },
         "sources": [
@@ -3026,7 +3044,8 @@
                 "bend": -0.4
               }
             ],
-            "caption": "Dribbeln, schießen, zur nächsten Höhle"
+            "caption": "Dribbeln, schießen, zur nächsten Höhle",
+            "film": "1: b1+8,7.4/11.4,6.6|b2+8.6,1.8/8,2.6|b3+14,8.6/13,8.6|b4+5,11.4/7.8,10.6; 2: b1#sohle; b1!16.3,6.5|b2!8,-0.4|b4!8,13.4; 3: b1?o1|b2?o2|b4?o4; b1+12,9/9,10.8|b2+4,1.6/3.6,5.8|b4+4,11/3.4,7"
           }
         },
         "sources": [
@@ -3174,7 +3193,8 @@
                 ]
               }
             ],
-            "caption": "Frei = weg vom Mitspieler, Platz für den Pass"
+            "caption": "Frei = weg vom Mitspieler, Platz für den Pass",
+            "film": "1: T\"Frei!\"; 2: b2~8.5,2.2|b3~7.5,5.2|b4~10,7.4|b5~3.4,7.6; 3: A>b2; T\"Frei!\"; A~5,2/5.6,1.4|b3~10.4,4.6|b5~6,6.6; b2>b3"
           }
         },
         "aufbau": [
@@ -3297,7 +3317,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "F = Fänger*in blockiert den Passweg"
+            "caption": "F = Fänger*in blockiert den Passweg",
+            "film": "1: F~6.6,4.3; B~8.6,2.8/8.2,2; 2: A>B; F~5.6,2.4; b3~4.6,6.8; A~2,5.6/3,6.8; B>b3"
           }
         },
         "aufbau": [
@@ -3445,7 +3466,8 @@
                 "at": 0.1
               }
             ],
-            "caption": "F = Fänger*in · Gefangene stehen als Spinne"
+            "caption": "F = Fänger*in · Gefangene stehen als Spinne",
+            "film": "1: F~6.6,4.7/7.2,5; A#jubel2; F~8.8,3; 2: b2+2.4,6.2; b2+3.4,5.4; b3+9.8,4.4/8.2,5.4"
           }
         },
         "aufbau": [
@@ -3633,7 +3655,8 @@
                 "at": 0.55
               }
             ],
-            "caption": "Ball wird mit den Händen geworfen · Blau spielt nach rechts"
+            "caption": "Ball wird mit den Händen geworfen · Blau spielt nach rechts",
+            "film": "1: A@B|r1~6.6,6.2; 2: C~13.9,4.8|r3~12.6,2.6; 3: B@C|r2~9.2,6.4; C#jubel1"
           }
         },
         "sources": [
@@ -3795,7 +3818,8 @@
                 "step": 2,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: t1\"Bär!\"; 2: b1~4.4,3.2#kriech|r1~5.6,3.8#kriech|b2~7,3.6#kriech|r2~5,2.4#kriech|r3~4,4.6#kriech; 3: b1\"Da!\"; 4: b1~7,4.8|r1~8.2,5.2|b2~9.4,4.4|r2~7.5,3.6|r3~5.6,5.6; t1\"Frosch!\"; 2: b1&r1&b2&r2&r3~r3.2,-1.6#huepf"
           }
         },
         "sources": [
@@ -3958,7 +3982,8 @@
                 "step": 2,
                 "at": 0.3
               }
-            ]
+            ],
+            "film": "1: b1#bueck|r1#bueck|b2#bueck|r2#bueck; 2: b1~2.8,1.5#geh|r1~5,3.5#geh|b2~2.6,5.5#geh|r2~2.4,7.5#geh; b1#bueck|r1#bueck|b2#bueck|r2#bueck; b1~4.4,1.5#geh|r1~6.6,3.5#geh|b2~4,5.5#geh|r2~3.6,7.5#geh; 3: r2\"Platsch!\"; 2: b1#bueck|r1#bueck|b2#bueck; 4: b1~6,1.5#geh|r1~8.2,3.5#geh|b2~5.4,5.5#geh"
           }
         },
         "sources": [
@@ -4172,7 +4197,8 @@
                 "step": 3
               }
             ],
-            "caption": "Drache brüllt: ab in eine andere Burg!"
+            "caption": "Drache brüllt: ab in eine andere Burg!",
+            "film": "1: T\"Roaar!\"; 2: b1~11.8,2.4/12.8,2.7|b2~3.4,8.6/3.1,10.8|b3~13.1,10.8|b4~10.6,11.2/12.6,11.4|b5~8.4,9/6.6,6|T~9,8; 3: b5\"Erwischt!\"; b5~7,7.2"
           }
         },
         "sources": [
@@ -4285,7 +4311,8 @@
                 "at": 0.35
               }
             ],
-            "caption": "Pro Paar ein kleines Feld · ein Ball"
+            "caption": "Pro Paar ein kleines Feld · ein Ball",
+            "film": "1: A+3.6,1/5,1.2|V~4,2.4; 2: V~5,2.2|A+5.2,3/4,4/2,3.8|V~3.6,3.4; A+1,2.6/1.6,1.2; V<A"
           }
         },
         "aufbau": [
@@ -4407,7 +4434,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Ecke mit Hütchen = Rettungsinsel"
+            "caption": "Ecke mit Hütchen = Rettungsinsel",
+            "film": "1: A+2.8,0.9/4.2,1.8/4.4,3.1|V~3.4,2.4; A\"Sicher!\"; 2: A+3,3.6/1.4,3|V~2.4,2.6; V<A"
           }
         },
         "aufbau": [
@@ -4514,7 +4542,8 @@
                 "bend": 0.3
               }
             ],
-            "caption": "K = Katze mit Ball · H = Hund"
+            "caption": "K = Katze mit Ball · H = Hund",
+            "film": "1: K+6.6,2/7.8,3.6/7.4,5.4|H~4,2.6/6,3.4; 2: H~6.6,5.4|K+5.4,6/3,5.4/1.6,4; H~3.4,5; H<K"
           }
         },
         "aufbau": [
@@ -4630,7 +4659,8 @@
                 "at": 0.35
               }
             ],
-            "caption": "Kleines Feld mit zwei Minitoren"
+            "caption": "Kleines Feld mit zwei Minitoren",
+            "film": "1: A+2.4,1/3.9,0.9|V~3.2,1.6; 2: A!5.3,1.9; V?o1; V+4.6,2.6; 1: V+3,3.4/1.6,3.2|A~2.4,2.4; 2: V!-0.3,2"
           }
         },
         "aufbau": [
@@ -4757,7 +4787,8 @@
                 ]
               }
             ],
-            "caption": "R = Ritter*in bewacht die Linie"
+            "caption": "R = Ritter*in bewacht die Linie",
+            "film": "1: A+3,2.4/4.2,1.8|R~5.3,2.3; 2: A+5.2,0.9/6.8,0.8|R~5.5,1.6; A#jubel1"
           }
         },
         "sources": [
@@ -4907,7 +4938,8 @@
                 "step": 1,
                 "at": 0.4
               }
-            ]
+            ],
+            "film": "1: A?o1|V~3.6,2.3; b2?o2|r2~11.6,2.2; 2: A+5.2,1.6|V~4.6,2.6; A#sohle; 3: b2+9.8,1|r2~10.2,2; r2<b2; r2+8.9,2; 4: r2#sohle"
           }
         },
         "sources": [
@@ -5078,7 +5110,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "W bewacht drei Tore: welches ist frei?"
+            "caption": "W bewacht drei Tore: welches ist frei?",
+            "film": "1: b1+5,4.4; 2: W~7.4,4.6; 3: b1+5.6,3.4/5.4,2.4; b1+7.4,1.9/12,1.8|W~7.4,2.9; b1#sohle; 1: W~7.4,5"
           }
         },
         "sources": [
@@ -5240,7 +5273,8 @@
                 "bend": -1.2
               }
             ],
-            "caption": "Zwei Hütchentore (ca. 1 m) · am Ende ein Minitor"
+            "caption": "Zwei Hütchentore (ca. 1 m) · am Ende ein Minitor",
+            "film": "1: A>B; A~5,4.8/9.8,5.3; 2: B>A; 3: A!g1; B~9,3"
           }
         },
         "aufbau": [
@@ -5319,7 +5353,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "Zwei Kinder mit gegrätschten Beinen = Brücken"
+            "caption": "Zwei Kinder mit gegrätschten Beinen = Brücken",
+            "film": "1: A>0.7,6.2; A~0.9,2.8/1,5.8; A\"Durch!\"; A?o1; A+3.5,6.2; A>6.6,0.6"
           }
         },
         "aufbau": [
@@ -5484,7 +5519,8 @@
                 "step": 1,
                 "at": 0.4
               }
-            ]
+            ],
+            "film": "1: b1?o1|r1~3.4,4.4; r1<b1; 2: r1>r3; 3: r3+13.4,3.8/14,4.2|b3~14.4,4.6; r3!16.2,5; 4: t1\"Wechsel!\""
           }
         },
         "sources": [
@@ -5704,7 +5740,8 @@
                 "step": 2
               }
             ],
-            "caption": "Vier Häuser, freie Reihenfolge"
+            "caption": "Vier Häuser, freie Reihenfolge",
+            "film": "1: b1+11.4,3.4/12.9,2.4|b2+8,3.4/9.6,8/12.9,10.4|b3+6,9.6/3.2,10.6|b4+8.6,5.4/4.4,4/3,2.8; 2: b1&b2&b3&b4#sohle; 3: b1+13.6,8/13.2,10.8|b2+8.4,11/3.4,11|b3+2.8,6/3,3|b4+8,1.8/12.6,2.8; b1&b2&b3&b4#sohle"
           }
         },
         "sources": [
@@ -5872,7 +5909,8 @@
                 "at": 0.75
               }
             ],
-            "caption": "Tore zählen von allen drei Seiten"
+            "caption": "Tore zählen von allen drei Seiten",
+            "film": "1: b1+11.6,1.4/14,1.4|r1~13,2.8|b2~11.6,7.6; 2: b1>b2; 3: b2+12.4,8.4/15,8|r2~13.6,7.2; b2!14.6,4.8"
           }
         },
         "sources": [
@@ -6018,7 +6056,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Reifen · Bank · Slalom · Abklatschen"
+            "caption": "Reifen · Bank · Slalom · Abklatschen",
+            "film": "1: A~4.2,2.5#huepf; 2: A~8.8,2.5#balance; 3: A~10,3/11,2/12,3/13,2.2/14.3,2.5; A\"Geschafft!\"; 1: b2~4.2,2.5#huepf"
           }
         },
         "aufbau": [
@@ -6159,7 +6198,8 @@
                 "at": 0.3
               }
             ],
-            "caption": "Nummerierte Hütchen rund um die Mitte"
+            "caption": "Nummerierte Hütchen rund um die Mitte",
+            "film": "1: T\"Drei!\"; 2: b1~9.6,1.7|b2~10,2.3|A~9.8,0.9|b4~9.1,2.4|b5~10.6,2.5; 3: b1~5.2,4.3|b2~6.6,4.2|A~6,5.4|b4~5,5.5|b5~7.2,5.5; 1: T\"Sechs!\"; 2: b1~2,6.9|b2~2.5,6.3|A~2,8.2|b4~1.4,6.5|b5~2.8,7.4"
           }
         },
         "aufbau": [
@@ -6293,7 +6333,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "F = Fänger*in · auf Pfiff tauschen die Rollen"
+            "caption": "F = Fänger*in · auf Pfiff tauschen die Rollen",
+            "film": "1: r1~6.4,5.2|A~9,6/10.6,5; r2~9,3.2|b2~11,5/10.4,6.4; 2: T\"Wechsel!\"; 3: A~8,4/6.4,4.4|r1~3,4.6/1.4,3; A~3,3.4|b2~9.6,3.2|r2~6.4,1.4"
           }
         },
         "aufbau": [
@@ -6445,7 +6486,8 @@
                 "at": 0.15
               }
             ],
-            "caption": "Ball mit beiden Händen vor dem Bauch halten"
+            "caption": "Ball mit beiden Händen vor dem Bauch halten",
+            "film": "1: A~4.2,2.5#huepf; 2: A~6,2.9/7,2.1/8,2.9/9.2,2.5; 3: A~11.6,2.5#huepf; 4: A+12.4,4.2/8,4.5/0,4.2; A>b2"
           }
         },
         "sources": [
@@ -6600,7 +6642,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: b1=8.2,3.5#balance; 2: r1~12.4,3.5#huepf; 3: b2+15,3.2/16.5,3.8/18,3.2/19.2,2.8; 4: t1\"Wechsel!\"; b1~7.4,4.6|r1~13.8,3.6|b2~13,5.6/2,5.6/0.6,3.6"
           }
         },
         "sources": [
@@ -6748,7 +6791,8 @@
                 "step": 2,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: b1+5,4.2/6.4,6/4.2,7.2|r1?o2; 2: r1+4,4/5.8,5.8/4.8,6.9; 3: t1\"Stopp!\"; b1#sohle|r1#sohle; r1\"Zwei Schritte!\"; 4: r1+2.4,6/2,4|b1+3.6,6.4/2.6,5"
           }
         },
         "sources": [
@@ -6920,7 +6964,8 @@
                 "step": 3
               }
             ],
-            "caption": "Laufen, bremsen, Schilde antippen"
+            "caption": "Laufen, bremsen, Schilde antippen",
+            "film": "1: b1=5,3.8|b4=9.4,3.8|b5=5.6,8|b6=8.8,7.6; 2: b2=6.8,5|b3=7.9,5; b2=6.4,5|b3=8.2,5; 3: b2\"Seid gegrüßt!\"|b3\"Seid gegrüßt!\"; b2=6.2,6.4/6.2,7.4|b3=8.6,4.6|b1=4,6"
           }
         },
         "sources": [
@@ -7031,7 +7076,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Gruppe mit 3–4 Kindern · kleines Tor"
+            "caption": "Gruppe mit 3–4 Kindern · kleines Tor",
+            "film": "1: A@B#fuss; 2: B!TW; TW_A; 1: A@B#fuss; 2: B!6.9,3.6|TW\\6.5,3.7"
           }
         },
         "aufbau": [
@@ -7138,7 +7184,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "Zwei Hütchen ca. 2 m auseinander vor dem Tor"
+            "caption": "Zwei Hütchen ca. 2 m auseinander vor dem Tor",
+            "film": "1: TW%5.4,1.1/5.4,2.9/5.4,2; 2: A_TW; TW_A; 1: TW%5.4,2.9; 2: A_5.9,2.2|TW\\5.5,2.3"
           }
         },
         "aufbau": [
@@ -7224,7 +7271,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "Hütchentor ca. 2 m · Abstand 3–4 m"
+            "caption": "Hütchentor ca. 2 m · Abstand 3–4 m",
+            "film": "1: W@TW; TW\"Torwart!\"; TW_W; W_TW; TW\"Torwart!\""
           }
         },
         "sources": [
@@ -7345,7 +7393,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: b1_T; 2: T%12.4,2.8; 3: T_b2; 1: b2_T; 4: t1\"Wechsel!\""
           }
         },
         "sources": [
@@ -7476,7 +7525,8 @@
               }
             ],
             "moves": [],
-            "caption": "Spannen, hoch damit, an den Bauch"
+            "caption": "Spannen, hoch damit, an den Bauch",
+            "film": "1: b1&b2&b3&b4&b5#hocke1; 2: b1@b1|b2@b2|b3@b3|b4@b4|b5@b5; 3: b1\"Gefangen!\"; 1: b1&b2&b3&b4&b5#hocke1; 2: b1@b1|b2@b2|b3@b3|b4@b4|b5@b5"
           }
         },
         "sources": [
@@ -7582,7 +7632,8 @@
                 "at": 0.7
               }
             ],
-            "caption": "Kleiner Kreis · leicht entlüfteter Ball"
+            "caption": "Kleiner Kreis · leicht entlüfteter Ball",
+            "film": "1: A@b2; 2: b2*b3; b3*b4; b4*A; A*b3; b3^b2"
           }
         },
         "aufbau": [
@@ -7691,7 +7742,8 @@
                 "at": 0.7
               }
             ],
-            "caption": "Stange auf Hütchen-Türmen als Netz"
+            "caption": "Stange auf Hütchen-Türmen als Netz",
+            "film": "1: A@B; 2: B@A; 1: A@r1; 2: r1@b2; b2@B"
           }
         },
         "aufbau": [
@@ -7784,6 +7836,24 @@
                 "y": 6.8,
                 "team": "t",
                 "step": 4
+              },
+              {
+                "t": "ball",
+                "x": 2.1,
+                "y": 1.9,
+                "z": 0.9
+              },
+              {
+                "t": "ball",
+                "x": 6.1,
+                "y": 1.9,
+                "z": 0.9
+              },
+              {
+                "t": "ball",
+                "x": 10.1,
+                "y": 1.9,
+                "z": 0.9
               }
             ],
             "moves": [
@@ -7835,7 +7905,8 @@
                 "z0": 1.5,
                 "z1": 1
               }
-            ]
+            ],
+            "film": "1: B@A; A@B; 2: B@A; 3: A*B; 4: B\"Wechsel!\""
           }
         },
         "sources": [
@@ -7975,7 +8046,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "Gelber Zipfel = Leibchen im Hosenbund"
+            "caption": "Gelber Zipfel = Leibchen im Hosenbund",
+            "film": "1: A~4.2,4.6/5.4,4.2|w1~6.2,2.6/7.4,3.2; 2: B~9.3,5.4; B#hampel2; B~8,6/6.5,4.4"
           }
         },
         "aufbau": [
@@ -8127,7 +8199,8 @@
                 ]
               }
             ],
-            "caption": "Feuer = wegrennen · Wasser = auf etwas klettern · Blitz = hinsetzen"
+            "caption": "Feuer = wegrennen · Wasser = auf etwas klettern · Blitz = hinsetzen",
+            "film": "1: b1~2,5.6/4,6/5.4,4.6|A~6.6,1.6/8.2,2.8|b3~5.6,3/3.6,2|b4~1.2,3.4/2.6,1.6|b5~8.8,5.2/7,5.8; 2: T\"Blitz!\"; 3: b1&A&b3&b4&b5#sitz2; 2: T\"Wasser!\"; 3: b1~7,6|A~8,2|b3~2.4,2.4|b4~1.8,1.6|b5~8.4,6"
           }
         },
         "aufbau": [
@@ -8286,7 +8359,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "D = Balldieb*in ohne Ball"
+            "caption": "D = Balldieb*in ohne Ball",
+            "film": "1: r1<A; 2: r1>12.7,3.2; 3: A?o1; A#sohle|A#sohle|A#sohle; A+10.6,2/8.6,1.4"
           }
         },
         "sources": [
@@ -8442,7 +8516,8 @@
                 ]
               }
             ],
-            "caption": "F = Fischer*in · alle bewegen sich so, wie der Fischer es sagt"
+            "caption": "F = Fischer*in · alle bewegen sich so, wie der Fischer es sagt",
+            "film": "1: b2\"Wie tief ist das Wasser?\"|F\"Zehn Meter!\"; 2: F\"Hüpfen!\"; 3: b1~15,1#huepf|b2~15,3.2#huepf|b3~10,6.4#huepf|b4~15,8#huepf|b5~15,9.3#huepf|F~10.7,6.1#huepf"
           }
         },
         "aufbau": [
@@ -8601,7 +8676,8 @@
                 ]
               }
             ],
-            "caption": "F = Fänger*in · Arme hoch = eingefroren"
+            "caption": "F = Fänger*in · Arme hoch = eingefroren",
+            "film": "1: r1~5.6,2.6|b3~8,1.6/9.4,2.8|r2~11.3,5.4/11.4,3.9; 2: b4#jubel1.2; 3: b5~7.3,6.9/7.9,6.9|b5~8.4,5/10,4|b1~6,7.6/4.6,8.6"
           }
         },
         "aufbau": [
@@ -8831,7 +8907,8 @@
                 ]
               }
             ],
-            "caption": "Rot kippt Hütchen um · Blau stellt sie wieder auf"
+            "caption": "Rot kippt Hütchen um · Blau stellt sie wieder auf",
+            "film": "1: T\"Los!\"; 2: r1~2.4,2.5|r2~7.8,3.1|r3~6.3,5.2; r1&r2&r3#bueck; 3: b1~4.7,1.7|b2~12.4,5.4|b3~7.8,7.9; b1&b2&b3#bueck; 2: r1~3.2,4.5|r2~9.7,2|r3~5,7.1; r1&r2&r3#bueck"
           }
         },
         "aufbau": [
@@ -9057,7 +9134,8 @@
               }
             ],
             "margin": 1.2,
-            "caption": "Vier Teams · je ein Reifen als Lager · Schätze in der Mitte"
+            "caption": "Vier Teams · je ein Reifen als Lager · Schätze in der Mitte",
+            "film": "1: T\"Los!\"; 2: b1~4.8,5|r1~7.2,5.2|y1~4.6,7.2|w1~7.5,7.1; b1&r1&y1&w1#bueck; b1~1.3,0.7|r1~10.7,0.7|y1~1.2,11.2|w1~10.7,11.2; 3: b1~-1,0.6|r1~13,0.6|y1~-1,11.6|w1~13,11.6|b2~5,4.8|r2~7.2,5|y2~4.8,7.3|w2~7.4,7.2"
           }
         },
         "aufbau": [
@@ -9203,7 +9281,8 @@
                 "at": 0.55
               }
             ],
-            "caption": "O = Ochs · wer sich beim Umdrehen bewegt, geht zurück zum Start"
+            "caption": "O = Ochs · wer sich beim Umdrehen bewegt, geht zurück zum Start",
+            "film": "1: O\"Eins, zwei, drei, Ochs am Berg!\"; 2: b1~9,1.7|b2~12.2,3.5|b3~10,5.8|b4~13,7|b5~7.6,8.6; 3: b1~10.2,1.7; b1~2,1.3; 2: b2~14.2,4|b3~12.4,5.6|b4~14.3,6.4|b5~10.6,8.2"
           }
         },
         "aufbau": [
@@ -9344,7 +9423,8 @@
                 "at": 0.35
               }
             ],
-            "caption": "L = Läufer*in · Gelb = angetippt · beide rennen um den Kreis"
+            "caption": "L = Läufer*in · Gelb = angetippt · beide rennen um den Kreis",
+            "film": "1: L~6,1.7; L\"Komm mit!\"; 2: L~10.6,2.6/11,6.4/10,10.3/6,11.3|y1~6.6,1.7/10.2,3/10.6,6.4/9.6,10/6.4,11.2; L~2.2,10.2/1,6.4/2.4,2.6/5.8,2.6|y1~2.6,10.4/1.2,7/2.2,3.2; 3: y1~4.4,1.4"
           }
         },
         "aufbau": [
@@ -9576,7 +9656,8 @@
                 ]
               }
             ],
-            "caption": "Jedes Team schießt alle Bälle ins andere Feld"
+            "caption": "Jedes Team schießt alle Bälle ins andere Feld",
+            "film": "1: T\"Los!\"; 2: b1>11.6,2|b2>10.6,5|r1>4.8,3.2|r3>5,9|r2>6.6,7; b1?o5|r1?o9|b3?o3; b1>13,4|r1>3.4,4.6|b3>12.4,7.4; b4>10.4,9|r4>6,2.8"
           }
         },
         "aufbau": [
@@ -9768,7 +9849,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "W = Wächter*in · gefangen wird nur auf der Brücke"
+            "caption": "W = Wächter*in · gefangen wird nur auf der Brücke",
+            "film": "1: T\"Los!\"; 2: b1~6.4,1.2/14.8,1.2|b2~6,4.2/14.8,4|b3~6,5.6/14.8,5.8|b4~5.8,7/7.4,6.6|b5~5.6,9.2; 3: r2~7.5,7.2|r1~9.4,3; b5~14.8,9.2"
           }
         },
         "aufbau": [
@@ -9937,7 +10019,8 @@
             ],
             "noField": true,
             "margin": 0.9,
-            "caption": "Vorne das Pferd, hinten die Reiter*in · an der Wendemarke tauschen"
+            "caption": "Vorne das Pferd, hinten die Reiter*in · an der Wendemarke tauschen",
+            "film": "1: T\"Los!\"; 2: b1~13.2,1.2|b2~12.3,1.2|r1~13.2,3.6|r2~12.3,3.6|b3~13.2,6|b4~12.3,6; 3: b2~13.9,2.6/12.6,2.2|b1~14.6,2.4/13.4,2.3|r2~13.9,5/12.6,4.6|r1~14.6,4.8/13.4,4.7|b4~13.9,7.3/12.6,6.9|b3~14.6,7.2/13.4,7; b2~1.6,2.2|b1~2.5,2.2|r2~1.6,4.6|r1~2.5,4.6|b4~1.6,6.9|b3~2.5,6.9"
           }
         },
         "aufbau": [
@@ -10148,7 +10231,8 @@
             ],
             "noField": true,
             "margin": 0.9,
-            "caption": "Links die Wassereimer (Hütchen) · rechts das Feuer (leerer Reifen)"
+            "caption": "Links die Wassereimer (Hütchen) · rechts das Feuer (leerer Reifen)",
+            "film": "1: T\"Los!\"; 2: b1&r1&y1#bueck; b1~13.3,1.6|r1~13.3,4|y1~13.3,6.4; b1&r1&y1#bueck; 3: b1~1.8,2.4|r1~1.8,4.8|y1~1.8,7.2; b2~13.3,1.6|r2~13.3,4.1|y2~13.3,6.5"
           }
         },
         "aufbau": [
@@ -10338,7 +10422,8 @@
               }
             ],
             "margin": 1.6,
-            "caption": "T = Trainer*in als Sturm · alle dribbeln außen ums Feld"
+            "caption": "T = Trainer*in als Sturm · alle dribbeln außen ums Feld",
+            "film": "1: b1+7.4,-0.9|b2+13,-0.9/14.9,0.8|b3+14.9,5.4|b4+14.8,10.8/13,11|b5+5.4,11|b6+0,11; 2: T~-0.9,11/3.6,11|b6+1,6.6/6,5.4; b6#sohle|b6#sohle; 3: T\"Wechsel!\"|b6+2,10.9; b1+3,-0.9|b2+10,-0.9|b3+14.9,2|b4+14.9,8|b5+9,11|b6+5,11"
           }
         },
         "aufbau": [
@@ -10495,7 +10580,8 @@
             ],
             "noField": true,
             "margin": 0.9,
-            "caption": "Ball durch den Tunnel aus Beinen · das letzte Kind dribbelt nach vorn"
+            "caption": "Ball durch den Tunnel aus Beinen · das letzte Kind dribbelt nach vorn",
+            "film": "1: t1\"Los!\"; b1>b4|r1>r4; 2: b4#sohle|r4#sohle; 3: b4+7,1.2/2,1.2/1.5,2.4|r4+7,7/2,7/1.5,5.8; b4>b3|r4>r3"
           }
         },
         "aufbau": [
@@ -10655,7 +10741,8 @@
                 "step": 1,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: b1~10.8,2.5|b2~10,7#huepf|b4~7,4.6#huepf|b7~13,6; 2: r1~6.6,2.5/9.6,2.5|r2~4,7.2; 3: b1\"Gefangen!\"; b1~7.8,2.5; 4: t1\"Noch sieben frei!\""
           }
         },
         "sources": [
@@ -10848,7 +10935,8 @@
                 "at": 0.5,
                 "bend": 0.3
               }
-            ]
+            ],
+            "film": "1: b1~6.8,3#kriech; 2: b1~12,3#balance; 3: b1~15.3,3#huepf; 4: b1~16.5,1.3/17.5,4.7/18.6,1.5/19,5.6; b1#bueck; b1~17,7.3/1,7.3"
           }
         },
         "sources": [
