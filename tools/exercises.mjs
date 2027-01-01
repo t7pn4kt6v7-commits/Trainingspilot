@@ -51,6 +51,9 @@ const FIGUREN = path.join(ROOT, 'data', 'figuren.json');
 const FIG_START = '<!-- FIGUREN_DATA_START (generiert von tools/exercises.mjs build - bleibt am Ende der Datei, siehe checkForUpdates) -->';
 const FIG_END = '<!-- FIGUREN_DATA_END -->';
 const MASS_RE = /var FIGUREN_MASS = \{.*?\};/;
+// 3D-Körper und Bewegungen der abgespielten Übungen (seit v5.258), stehen ebenfalls am Ende von index.html.
+const MODELLE = path.join(ROOT, 'data', 'modelle.json');
+const CLIPS_RE = /var CLIPS = \{.*?\}\};/;
 const ENGINE_START = '// EXERCISE_ENGINE_START';
 const ENGINE_END = '// EXERCISE_ENGINE_END';
 
@@ -78,8 +81,11 @@ export function embeddedBlock(data) {
 export function embedFigures(html, fig = JSON.parse(fs.readFileSync(FIGUREN, 'utf8'))) {
   const mass = Object.fromEntries(Object.entries(fig).filter(([n]) => n !== 'gras').map(([n, v]) => [n, v.slice(0, 4)]));
   html = html.replace(MASS_RE, () => `var FIGUREN_MASS = ${JSON.stringify(mass)};`);
+  const modelle = JSON.parse(fs.readFileSync(MODELLE, 'utf8'));
+  const clips = Object.fromEntries(Object.entries(modelle.clips).map(([n, c]) => [n, { n: c[0], lp: c[1] }]));
+  html = html.replace(CLIPS_RE, () => `var CLIPS = ${JSON.stringify(clips)};`);
   const { a, b } = between(html, FIG_START, FIG_END, 'Figuren');
-  return html.slice(0, a) + `${FIG_START}\n<script type="application/json" id="figuren-data">${JSON.stringify(fig)}</script>\n${FIG_END}` + html.slice(b);
+  return html.slice(0, a) + `${FIG_START}\n<script type="application/json" id="figuren-data">${JSON.stringify(fig)}</script>\n<script type="application/json" id="modelle-data">${JSON.stringify(modelle)}</script>\n${FIG_END}` + html.slice(b);
 }
 
 function between(text, start, end, label) {
@@ -134,6 +140,10 @@ export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
           if (structured) {
             const want = ex.ablauf.map((_, i) => i + 1).join(',');
             const got = [...new Set(steps)].sort((a, b) => a - b).join(',');
+            // „Ablauf ansehen“: Das Drehbuch (film) muss ebenfalls jeden Schritt des Textes zeigen.
+            const film = typeof sc.film === 'string' ? [...new Set([...sc.film.matchAll(/(?:^|;)\s*(\d+):/g)].map((m) => +m[1]))].sort((a, b) => a - b).join(',') : '';
+            if (!film) err(where, 'Szene: "film" fehlt (Drehbuch für „Ablauf ansehen“, siehe data/exercises/README.md)');
+            else if (film !== want) err(where, `Schritte im Film (${film}) passen nicht zum Ablauf (${want})`);
             if (want !== got) err(where, `Schritte im Bild (${got || 'keine'}) passen nicht zum Ablauf (${want})`);
           }
         }
@@ -165,13 +175,20 @@ export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
   const engine = between(html, ENGINE_START, ENGINE_END, 'Übungs-Engine').inner;
   const ctx = { console: { error: (...a) => errors.push('Engine: ' + a.join(' ')) }, DATA: data };
   vm.createContext(ctx);
-  vm.runInContext(engine + '\n;this.hydrate = hydrateExercise; this.setT = setTrainerCount;', ctx);
+  vm.runInContext(engine + '\n;this.hydrate = hydrateExercise; this.setT = setTrainerCount; this.regie = regie;', ctx);
   for (const [tier, cats] of Object.entries(data.tiers)) {
     for (const [cat, list] of Object.entries(cats)) {
       for (const ex of list) {
         const where = `${tier}/${cat}/${ex.title}`;
         let h;
         try { h = ctx.hydrate(ex); } catch (e) { err(where, e.message); continue; }
+        if (ex.diagram.scene && ex.diagram.scene.film) {
+          try {
+            const r = ctx.regie(ex.diagram.scene);
+            r.fehler.forEach((f) => err(where, `Film: ${f}`));
+            if (!(r.dauer >= 3 && r.dauer <= 25)) err(where, `Film dauert ${r.dauer.toFixed(1)} s (erlaubt 3 bis 25)`);
+          } catch (e) { err(where, 'Film: ' + e.message); }
+        }
         try {
           for (let t = 1; t <= 4; t++) {
             ctx.setT(t);

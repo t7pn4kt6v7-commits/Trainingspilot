@@ -91,19 +91,17 @@ const SCHRITTE = [
       const s = '#phase-card-2 .v2-sum'; if (!(await p.$(s))) return 'nicht gefunden';
       await p.$eval(s, x => x.click()); await p.waitForTimeout(500);
       await p.$eval('#phase-card-2', x => x.scrollIntoView({ block: 'start' })); await p.waitForTimeout(300); } },
-  { id: 'grossansicht', titel: 'Übungsbild groß (bewegt)', tu: async p => {
+  { id: 'grossansicht', titel: 'Übung läuft ab', tu: async p => {
       const s = '#phase-card-2 .diagram-wrap.is-scene'; if (!(await p.$(s))) return 'nicht gefunden';
-      // v5.257: Jede Figur, auf die ein Bild verweist, muss in der Seite liegen, und die Großansicht muss laufen
+      // Jede Figur, auf die ein Bild verweist, muss in der Seite liegen
       const fehlt = await p.evaluate(() => [...document.querySelectorAll('.is-scene use')].filter(u => !document.querySelector(u.getAttribute('href'))).length);
       if (fehlt) return fehlt + ' Figuren fehlen im Bild';
-      await p.$eval(s, x => x.click()); await p.waitForTimeout(300);
-      const stand = () => p.$eval('.scene-zoom svg', x => [...x.querySelectorAll('image')].filter(i => i.style.visibility === 'visible').map(i => i.getAttribute('transform')).join());
-      // Übungen ganz ohne Wege (zum Beispiel Pfeil und Bogen) bleiben als Standbild; ein Fehler im Film steht in der Konsole
-      if (!(await p.$('.scene-zoom svg image'))) return;
-      const vorher = await stand(); let laeuft = false;
-      for (let i = 0; i < 12 && !laeuft; i++) { await p.waitForTimeout(300); laeuft = (await stand()) !== vorher; }
-      if (!laeuft) return 'Übung bewegt sich nicht'; },
-    danach: async p => { await p.click('.scene-zoom button'); await p.waitForTimeout(200); } },
+      // v5.258: „Ablauf ansehen“ spielt die Übung ab, der laufende Schritt ist im Text hervorgehoben
+      await p.$eval(s + ' .film-btn', x => x.click());
+      try { await p.waitForSelector('.scene-zoom.laeuft canvas', { state: 'attached', timeout: 8000 }); await p.waitForSelector('.sz-text button.an', { timeout: 15000 }); } catch (e) { return 'Übung läuft nicht ab'; }
+      await p.$eval('.sz-play', x => x.click()); await p.waitForTimeout(200);
+      if ((await p.$eval('.sz-play', x => x.textContent)) !== 'Weiter') return 'Anhalten geht nicht'; },
+    danach: async p => { await p.click('.sz-zu'); await p.waitForTimeout(200); } },
   { id: 'wechseln', titel: 'Übung oben: Dauer, Wechseln, Auslassen', tu: async p => {
       const s = '#phase-card-2 .ex-ctl'; if (!(await p.$(s))) return 'nicht gefunden';
       await p.$eval(s, x => x.scrollIntoView({ block: 'center' })); await p.waitForTimeout(300); } },
@@ -129,7 +127,7 @@ const SCHRITTE = [
 ];
 
 fs.mkdirSync(opt.out, { recursive: true });
-const br = await chromium.launch();
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const bericht = []; let fehler = 0;
 
 for (const g of opt.geraete) {

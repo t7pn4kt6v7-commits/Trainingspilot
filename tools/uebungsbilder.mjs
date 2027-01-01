@@ -4,6 +4,7 @@
 //
 //   node tools/uebungsbilder.mjs <id>[,<id>...]            bestimmte Übungen (alle Altersstufen werden durchsucht)
 //   node tools/uebungsbilder.mjs --datei mittel [--kategorie aufwaermen]
+//   --film: zusätzlich der Ablauf („Ablauf ansehen“) als Bildfolge, sechs Bilder je Übung
 //   Optionen: --kinder 14 (für Formeln, Standard 14) · --out <Ordner> (Standard: <tmp>/trainingspilot-bilder)
 //
 // Braucht Playwright mit Chromium (in Claude-Code-Cloud-Sitzungen vorinstalliert, dort mit
@@ -27,6 +28,7 @@ for (let i = 0; i < argv.length; i++) {
   if (a === '--datei') opt.datei = argv[++i];
   else if (a === '--kategorie') opt.kat = argv[++i];
   else if (a === '--kinder') opt.kinder = Number(argv[++i]);
+  else if (a === '--film') opt.film = true;
   else if (a === '--out') opt.out = argv[++i];
   else opt.ids.push(...a.split(',').filter(Boolean));
 }
@@ -55,9 +57,11 @@ const fill = t => { if (!t) return ''; try { return eng.compileTemplate(t)(opt.k
 const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
 
 fs.mkdirSync(opt.out, { recursive: true });
-const br = await chromium.launch();
+// Die Kinder im Film zeichnet die Grafikkarte (WebGL); ohne Grafikkarte rechnet der Prozessor
+const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 // Figuren (data/figuren.json) mit dem Code der App in die Prüfseite legen
-const figurenCode = `(function(){ ${html.slice(a, b)}\n figurenLaden(document.body.innerHTML, ${fs.readFileSync(path.join(ROOT, 'data/figuren.json'), 'utf8')}); })();`;
+const figurenCode = `(function(){ ${html.slice(a, b)}\n figurenLaden(document.body.innerHTML, ${fs.readFileSync(path.join(ROOT, 'data/figuren.json'), 'utf8')});
+ if(${!!opt.film}){ filmStart.daten = ${fs.readFileSync(path.join(ROOT, 'data/modelle.json'), 'utf8')}; buehne.foto = true; filmStart.warten = true; window.__film = filmStart; } })();`;
 const pg = await br.newPage({ viewport: { width: 440, height: 800 }, deviceScaleFactor: 2 });
 let n = 0;
 for (const { tier, kat, ex } of found) {
@@ -68,11 +72,21 @@ for (const { tier, kat, ex } of found) {
     <div id="x" style="padding:12px"><div style="font-size:11px;color:#667;letter-spacing:.06em;text-transform:uppercase">${tier} · ${kat} · ${ex.id}</div>
     <h3 style="margin:2px 0 8px">${esc(ex.title)}</h3>
     <div style="background:#2E5339;border-radius:12px;overflow:hidden">${eng.diagramScene(sc)}</div>
+    ${opt.film ? '<div id="film" style="font-size:0;margin:6px -2px 0"></div>' : ''}
     <div style="font-size:12px;color:#444;margin:6px 0">${esc(fill(ex.dims))} · ${esc(fill(ex.materials))}</div>
     <b style="font-size:12px">Aufbau</b>${list('aufbau')}<b style="font-size:12px">Ablauf</b>${list('ablauf', true)}${list('regeln')}
     <div style="font-size:12px"><b>Leichter:</b> ${esc(ex.leichter || '–')}<br><b>Schwerer:</b> ${esc(ex.schwerer || '–')}</div></div>`;
   await pg.setContent(page);
   await pg.addScriptTag({ content: figurenCode }); await pg.waitForTimeout(250);
+  if (opt.film && sc.film) await pg.evaluate(async sc => {
+    const wo = document.getElementById('film');
+    for (let i = 0; i < 6; i++) {
+      const c = document.createElement('div'); c.style.cssText = 'position:relative;display:inline-block;width:204px;height:129px;margin:2px;overflow:hidden'; wo.append(c);
+      const f = window.__film(c, sc); for (const e of c.children) e.style.cssText += ';position:absolute;inset:0;width:100%;height:100%';
+      await f.fertig; f.zeige(0.4 + (f.film.dauer - 1.1) * i / 5);
+      const cv = c.querySelector('canvas'), im = new Image(); im.style.cssText = cv.style.cssText; im.src = cv.toDataURL(); await im.decode(); cv.replaceWith(im); f.ende();
+    }
+  }, sc);
   const file = path.join(opt.out, `${tier}-${ex.id}.png`);
   await (await pg.$('#x')).screenshot({ path: file }); n++;
   console.log(file);

@@ -61,16 +61,19 @@ und alles, was dir unsicher vorkam.
 - Beschriftungen (`label`, `say`, `caption`, Linien-`label`) dürfen nichts verdecken und nicht abgeschnitten sein.
   `caption` kurz halten (eine Zeile).
 - Wege: `dribble` mit Ball, `run` ohne Ball, `pass` für Pässe. Nummern mit `step`, Position mit `at`.
+- **Film (`film`, Pflicht):** Drehbuch für „Ablauf ansehen“, Sprache im README unter „Film“. Satz für Satz nach `ablauf` schreiben:
+  Wer tut was, in welcher Reihenfolge, wohin? Gerufene Farbe, Zahl oder Richtung muss zum gezeigten Ziel passen. Auch zeigen, was nach der Aktion passiert
+  (Rollen wechseln, zurück zum Start), wenn es im Text steht.
 
 ## Prüfen (Pflicht, bevor du fertig meldest)
 
 ```bash
 node tools/exercises.mjs build
 node tools/exercises.mjs check
-NODE_PATH=$(npm root -g) node tools/uebungsbilder.mjs <id>,<id> --kinder 14
+NODE_PATH=$(npm root -g) node tools/uebungsbilder.mjs <id>,<id> --film --kinder 14
 ```
 
 Jedes erzeugte Bild mit `Read` **ansehen** und prüfen: Überdeckungen, abgeschnittene Beschriftungen, passen die
-Nummern zum Ablauf, ist das Material plausibel (Zeile unter dem Bild)? Bei Bedarf mit `--kinder 8` und `--kinder 20`
+Nummern zum Ablauf, zeigt die Bildfolge genau das, was im Text steht, ist das Material plausibel (Zeile unter dem Bild)? Bei Bedarf mit `--kinder 8` und `--kinder 20`
 gegenprüfen. Fehler beheben und erneut rendern, bis alles stimmt. Keine anderen Dateien als die Übungsdateien und
 `index.html` (durch `build`) ändern.

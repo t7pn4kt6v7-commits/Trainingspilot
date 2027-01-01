@@ -125,7 +125,8 @@
                 "bend": -0.6
               }
             ],
-            "caption": "Zwei Hütchentore ca. 10 m auseinander"
+            "caption": "Zwei Hütchentore ca. 10 m auseinander",
+            "film": "1: A+4,2.2|B+6,3.8; A#sohle|B#sohle; A+5.6,1.2|B+4.4,4.8; 2: A+8,1.6/10.8,3|B+2,4.2/-0.8,3"
           }
         },
         "aufbau": [
@@ -279,7 +280,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Slalom (ca. 2,5 m) · Doppelpass mit P · Sprint zum Ziel"
+            "caption": "Slalom (ca. 2,5 m) · Doppelpass mit P · Sprint zum Ziel",
+            "film": "1: T\"Los!\"; A+3,3.3/5.5,2.7/8,3.3/10.5,2.7/13.6,3.2; 2: A>P; 3: A~18,3.2#sprint|P>A; 4: A+21.4,3#sprint"
           }
         },
         "aufbau": [
@@ -411,7 +413,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "A dribbelt, B sprintet ohne Ball · Pylonentor nach ca. 20 m"
+            "caption": "A dribbelt, B sprintet ohne Ball · Pylonentor nach ca. 20 m",
+            "film": "1: T\"Los!\"; A+5,3.1|B~4,6.8; 2: A+20.2,4.7|B~10,6.2/20,5.7#sprint; 3: A+21,4.8; A!24.9,5"
           }
         },
         "sources": [
@@ -560,7 +563,8 @@
               }
             ],
             "noField": true,
-            "caption": "Beide weichen nach rechts aus"
+            "caption": "Beide weichen nach rechts aus",
+            "film": "1: A+5.6,3.8|B+9.4,4.4; 2: A#sohle|B#sohle; A+7.4,2.6/8.8,2.3|B+7.6,5.4/6.2,5.9; 3: A+13.6,3.4#sprint|B+1.4,4.8#sprint"
           }
         },
         "sources": [
@@ -759,7 +763,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Alle Paare spielen gleichzeitig"
+            "caption": "Alle Paare spielen gleichzeitig",
+            "film": "1: t1\"Los!\"; 2: b1+4,2.6/2,3.2|r1~5.6,3.4/3.6,3.8|b2+14.4,7/17,9|r2~14.6,9.2/17.4,10|r3+4,9.6/2,9.8|b3~3.2,8.4/1.8,8.6|b4~16,3|r4~15,4.4; b1!0.1,3.2|b2!19.9,9.6|r3!0.1,9.8; 3: b1?o1|b2?o2|r3?o3; b1+4,4/8,3|b2+15,7|r3+5,10.6/9,9.6"
           }
         },
         "sources": [
@@ -959,7 +964,8 @@
                 "at": 0.65
               }
             ],
-            "caption": "Drei Wege vorbei: Finte, Doppelpass, Hinterlaufen"
+            "caption": "Drei Wege vorbei: Finte, Doppelpass, Hinterlaufen",
+            "film": "1: A+4.4,3.2; A#sohle; A+5.2,1.6/8,2.2; 2: A>B; A~10.6,2/14.6,3.1|w0.8; B>A; 3: C+12,10; D~9.4,7.4/15.6,7.8#sprint; C>D"
           }
         },
         "sources": [
@@ -1107,7 +1113,8 @@
                 "at": 0.8
               }
             ],
-            "caption": "Zwei Gruppen auf den gegenüberliegenden Seiten (ca. 30 m)"
+            "caption": "Zwei Gruppen auf den gegenüberliegenden Seiten (ca. 30 m)",
+            "film": "1: A>b2; b2>b3; b3>A; A>b2; 2: B\"Seite!\"; b2^B; 3: B>b4; b4>b5; b5>B; B^A"
           }
         },
         "aufbau": [
@@ -1221,7 +1228,8 @@
                 "at": 0.3
               }
             ],
-            "caption": "Kreis ca. 12 m · P presst in der Mitte"
+            "caption": "Kreis ca. 12 m · P presst in der Mitte",
+            "film": "1: A>b2; b2>b3; b3>b4; 2: T\"Tempo!\"; b4>b5; b5>A; A>b3; b3>b2; b2>b4; T\"Ruhig!\""
           }
         },
         "aufbau": [
@@ -1367,7 +1375,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "A spielt auf B, B lässt auf C prallen, C spielt in den Lauf von A"
+            "caption": "A spielt auf B, B lässt auf C prallen, C spielt in den Lauf von A",
+            "film": "1: A>B; 2: A~9,9.4|B>C; 3: A~18,8.4/24.4,8#sprint|w0.5; 4: C>A; A#sohle"
           }
         },
         "sources": [
@@ -1525,7 +1534,8 @@
               }
             ],
             "noField": true,
-            "caption": "A sagt an, M dreht auf"
+            "caption": "A sagt an, M dreht auf",
+            "film": "1: A\"Links!\"; A>M; 2: M+9.4,5/9.6,4.4; 3: M>B; 4: A~7.4,5.6|M~9.4,0.8; B\"Rechts!\"; B>A"
           }
         },
         "sources": [
@@ -1684,6 +1694,11 @@
                 "w": 1.8,
                 "h": 1,
                 "d": 0.8
+              },
+              {
+                "t": "ball",
+                "x": 24.6,
+                "y": 13.9
               }
             ],
             "moves": [
@@ -1740,7 +1755,8 @@
               }
             ],
             "noField": true,
-            "caption": "Zwei Teams spielen gespiegelt um die Wette"
+            "caption": "Zwei Teams spielen gespiegelt um die Wette",
+            "film": "1: b1>B|r1>r2; 2: B+11,2.6|r2+15,13.4; B>C|r2>r3; 3: C>D|r3>r4; D+2.6,12.4|r4+23.4,3.6; 4: D!11.3,8.2|r4!14.7,7.8; b1~10.4,1.6|B~9.8,13.6|C~2.2,13.8|r1~15.6,14.4|r2~16.2,2.4|r3~23.8,2.2"
           }
         },
         "sources": [
@@ -1979,7 +1995,8 @@
                 "w": 11,
                 "h": 11
               }
-            ]
+            ],
+            "film": "1: b1>b4|r1>r3|w1>w3; b4>b1|r3>r1|w3>w4; 2: T\"Zwei!\"; 3: b2~13.6,1.8#sprint|r2~24.6,4#sprint|w2~30,-0.4/12,-0.6/7,1#sprint; b1>b3|r1>r4|w4>w1"
           }
         },
         "sources": [
@@ -2117,7 +2134,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Drei Zuspielpunkte · Annahme im Lauf, Abschluss"
+            "caption": "Drei Zuspielpunkte · Annahme im Lauf, Abschluss",
+            "film": "1: Z1>10.4,8.6|A~9.3,11.4; 2: A~10.2,9.2#sprint; A?o1; 3: A!19.9,7|TW\\19.2,7.4; A~12.4,8.4#langsam|TW~19,8"
           }
         },
         "aufbau": [
@@ -2239,7 +2257,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Abschluss aus ca. 20–22 m"
+            "caption": "Abschluss aus ca. 20–22 m",
+            "film": "1: Z>A; 2: A+3.6,6.7; 3: A!23.9,6.5|TW\\23.2,6.8"
           }
         },
         "aufbau": [
@@ -2394,7 +2413,8 @@
                 "at": 0.3
               }
             ],
-            "caption": "Zwei Tore gegenüber (ca. 35 m) · im Wechsel"
+            "caption": "Zwei Tore gegenüber (ca. 35 m) · im Wechsel",
+            "film": "1: A+21,8.6/25,9.2; 2: A!y2; 3: y2_32,11.4|A~31,11; A?o1; A!34.9,8.8"
           }
         },
         "sources": [
@@ -2648,7 +2668,8 @@
                 "color": "#FFE29A",
                 "labelAlign": "end"
               }
-            ]
+            ],
+            "film": "1: b1>b2; b1~4.6,6.4|b2>b1; b1!5.2,12.9|y1\\5.2,12; 2: b3>b4; b3~17.4,7.8|b4+18.4,8.6; b4!17,12.9; 3: b5@b6#fuss; b6+30,7.8; b6!28.8,12.9|y2\\28.8,12"
           }
         },
         "sources": [
@@ -2834,7 +2855,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "Nummer hören, Ball mitnehmen, treffen"
+            "caption": "Nummer hören, Ball mitnehmen, treffen",
+            "film": "1: S~8.4,5.8; r1>S; 2: T\"Zwei!\"; 3: S+10.4,6.2/11.4,6.5; S!17.9,7; 1: S~10,7.6; r4>S; 2: T\"Vier!\"; 3: S+7.6,7.4; S!0.1,7"
           }
         },
         "sources": [
@@ -3001,7 +3023,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Vorlegen ist das Startsignal"
+            "caption": "Vorlegen ist das Startsignal",
+            "film": "1: A>7.4,4.9; A~4.4,4.2/7,4.9|V~4,7.6/7.6,6.8#sprint; 2: A?o1; A+10,5.8/12.6,6.3|V~10.4,7.2/12.4,7.4; 3: A!19.9,5.2|TW\\19.2,5.4"
           }
         },
         "sources": [
@@ -3171,7 +3194,8 @@
                 "at": 0.3
               }
             ],
-            "caption": "Drei Längszonen · Pass über einen Gegner hinweg in eine andere Zone zählt doppelt"
+            "caption": "Drei Längszonen · Pass über einen Gegner hinweg in eine andere Zone zählt doppelt",
+            "film": "1: B~19.4,3.6|r1~10.4,11.4; 2: A>B; B\"Doppelpunkt!\"; 1: b3~26,11; 2: B>b3"
           }
         },
         "aufbau": [
@@ -3316,7 +3340,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Erst starten, wenn Z wirklich spielbereit ist"
+            "caption": "Erst starten, wenn Z wirklich spielbereit ist",
+            "film": "1: Z#sohle; A~19,4.8/24.4,6.2#sprint|w0.5; 2: Z>A; A+27,7; 1: Z?o1"
           }
         },
         "aufbau": [
@@ -3503,7 +3528,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "Zwei Hütchentore pro Grundlinie, weit außen"
+            "caption": "Zwei Hütchentore pro Grundlinie, weit außen",
+            "film": "1: A^B|r1~10.4,4.8; 2: B+19,16/26.8,17/28.8,17|r3~21,14; B\"Zwei Punkte!\""
           }
         },
         "sources": [
@@ -3663,7 +3689,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Blau (4) hält den Ball gegen Rot (2) · nach jedem Pass Position wechseln"
+            "caption": "Blau (4) hält den Ball gegen Rot (2) · nach jedem Pass Position wechseln",
+            "film": "1: A>B; 2: A~6,1.6/12.4,1.6#sprint|r1~9,3.8; 3: C~4,7; 4: B>A; A+14.6,2"
           }
         },
         "sources": [
@@ -3854,7 +3881,8 @@
                 "color": "#FFE29A",
                 "labelAlign": "end"
               }
-            ]
+            ],
+            "film": "1: I>A; 2: I~8,4.4/11,1.6/17,1.4#sprint|V~14.4,5; 3: A+13.6,6.6; I~19,2.4#sprint|A>I; 4: I+21.4,3; I!27.9,6.2"
           }
         },
         "sources": [
@@ -4080,7 +4108,8 @@
                 "w": 8,
                 "h": 7
               }
-            ]
+            ],
+            "film": "1: b1>b2; b2>b3|r2~13.2,8.2; 2: b3>b4; 3: b1~8,12/10,15.6|b2~8,10/11.4,3.6|b3~12,11; b4>b3; b3>b1"
           }
         },
         "sources": [
@@ -4197,7 +4226,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "V verteidigt mit fairem Körpereinsatz"
+            "caption": "V verteidigt mit fairem Körpereinsatz",
+            "film": "1: A+4.4,3.2|V~5.4,3.9; 2: A+6.4,2.8/8,3.2|V~6.5,3.5/8,4; V<A"
           }
         },
         "aufbau": [
@@ -4345,7 +4375,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "V1 greift an, V2 verschiebt und sichert ab"
+            "caption": "V1 greift an, V2 verschiebt und sichert ab",
+            "film": "1: A+6.8,3.8; 2: V1%7.9,4.2; 3: V2%9.6,6.2; A+7.4,5; A>B; V2%9,8.4|V1%9.4,6.4; V2<B"
           }
         },
         "aufbau": [
@@ -4491,7 +4522,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "V lenkt A auf die schwächere Seite · nach Ballgewinn Konter auf die Minitore"
+            "caption": "V lenkt A auf die schwächere Seite · nach Ballgewinn Konter auf die Minitore",
+            "film": "1: A+7,8.4; 2: V~10.6,8; A+9.4,6.6/11,5.4|V%12,6.4; 3: V<A; V+8,4.6/5,4; V!0.1,3.2"
           }
         },
         "sources": [
@@ -4670,7 +4702,8 @@
                 ]
               }
             ],
-            "caption": "Langbank umgelegt, Sitzfläche zum Feld = Bande"
+            "caption": "Langbank umgelegt, Sitzfläche zum Feld = Bande",
+            "film": "1: A>V; V>A; V~5.4,4.6; 2: A>6.4,0.5; o1>9.2,3|A~5,5.8/8.4,4.6#sprint; 3: A?o1; A+10.6,3.8; A!13.9,4"
           }
         },
         "sources": [
@@ -4892,7 +4925,8 @@
                 "color": "#FFE29A",
                 "labelAlign": "end"
               }
-            ]
+            ],
+            "film": "1: y1>A; A+7.4,2.4|r1~7.8,4.6; A>B; 2: B+14.6,8.2/17.6,6.4|r2~16.6,7.8; B>C; 3: C+26.6,4|r3~26.8,5.4; C!29.9,6.2|y2\\29.1,6.4"
           }
         },
         "sources": [
@@ -5089,7 +5123,8 @@
                 "dash": true,
                 "color": "#FFE29A"
               }
-            ]
+            ],
+            "film": "1: b3>b1; 2: b1+6.6,4.8/5.2,4.2|r1~5,5.2; r1<b1; 3: r1>r2; r2+21,9/23,8.6|b2~22.8,7.6; r2!27.9,7.4|y2\\27.1,7.3"
           }
         },
         "sources": [
@@ -5326,7 +5361,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Tor zählt nur, wenn der Ball vorher über einen Außenkorridor lief"
+            "caption": "Tor zählt nur, wenn der Ball vorher über einen Außenkorridor lief",
+            "film": "1: A>B|r1~13,8; 2: B+19,1.8/24,2.6#sprint|r2~25.4,4.6; 3: B>C; 4: C+30,10.6; C!39.9,13|y2\\39.1,13.2"
           }
         },
         "aufbau": [
@@ -5515,7 +5551,8 @@
                 "at": 0.75
               }
             ],
-            "caption": "R = feste Anspielstation im Rückraum"
+            "caption": "R = feste Anspielstation im Rückraum",
+            "film": "1: r1?o1; A<r1; 2: A>R|r2~12,13; 3: R>b3|r3~24,17; b3+23,15; b3>b4; b4+30,9; b4!37.9,12|y2\\37.1,12.4"
           }
         },
         "aufbau": [
@@ -5696,7 +5733,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Aufbauzone (4 + TW gegen 3) · Z wartet in der Mittelzone"
+            "caption": "Aufbauzone (4 + TW gegen 3) · Z wartet in der Mittelzone",
+            "film": "1: TW>A|r1~7.4,7.6; 2: A>b4|r2~11.6,20.4|r3~14,17; 3: b4>Z; Z\"Punkt!\""
           }
         },
         "sources": [
@@ -5863,7 +5901,8 @@
                 "at": 0.55
               }
             ],
-            "caption": "E = Einkick · durch ein Hütchentor dribbeln = 1 Punkt"
+            "caption": "E = Einkick · durch ein Hütchentor dribbeln = 1 Punkt",
+            "film": "1: E#bueck|r1\"Eins, zwei, drei...\"; 2: A~10.4,3#sprint|B~6.6,3.2#sprint|r1~7.8,5; 3: E>A; 4: A+14,2.6|r2~15,5.4|E~10,1.4; A+18.6,3.4/20.8,3.8"
           }
         },
         "sources": [
@@ -6056,7 +6095,8 @@
                 "at": 0.78
               }
             ],
-            "caption": "Rot deckt Mann gegen Mann · TW ist die freie Anspielstation"
+            "caption": "Rot deckt Mann gegen Mann · TW ist die freie Anspielstation",
+            "film": "1: TW_A; 2: r1~7.4,2.1; A>TW; 3: TW>C|r3~7.6,11.6; 4: C+13,10/19,9.6/20.8,9.6"
           }
         },
         "sources": [
@@ -6230,7 +6270,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "Von Z zu Z durch die Pressenden"
+            "caption": "Von Z zu Z durch die Pressenden",
+            "film": "1: b1>A; 2: A>B|r1~7.6,7; B>C|r2~13,7.4; C>A; A+9.4,1.6; A>C; 3: C>b2; b2\"Punkt!\""
           }
         },
         "sources": [
@@ -6405,7 +6446,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "Drei gegen eins, vier Pässe, dann Abschluss"
+            "caption": "Drei gegen eins, vier Pässe, dann Abschluss",
+            "film": "1: A>B; 2: R~6.6,2.6|C~9.6,7.4; B>A; A>C|R~6.4,5.6; B~9.6,2.4|C>B; 3: B>C; C!15.9,7.9"
           }
         },
         "sources": [
@@ -6571,7 +6613,8 @@
                 "dash": true,
                 "color": "#FFE29A"
               }
-            ]
+            ],
+            "film": "1: b1>b3; b3>A|r1~6,7; A>b1; b1>b3; 2: A~12,2.6/15.6,4; 3: b3>A; b1~8,1.6/13,1.2|b3~10,8.6/14,8.6|r1~11,5.4/14.4,5.4; A>b3"
           }
         },
         "sources": [
@@ -6701,7 +6744,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "Leiter · niedrige Hürden · seitliche Sprünge · 10-m-Sprint"
+            "caption": "Leiter · niedrige Hürden · seitliche Sprünge · 10-m-Sprint",
+            "film": "1: A~0.9,2; A~4.6,2#knie; 2: A~5.5,2/9.2,2#huepf; A~10.2,1.3/10.2,2.7#huepf; 3: A~15.4,2#sprint|b2~0.9,2/4.4,2#knie"
           }
         },
         "aufbau": [
@@ -6785,17 +6829,18 @@
                 "t": "dribble",
                 "from": [
                   3.6,
-                  2.3
+                  2.9
                 ],
                 "to": [
-                  1,
-                  1.6
+                  3.5,
+                  5
                 ],
                 "step": 2,
                 "at": 0.6
               }
             ],
-            "caption": "R ruft, A dribbelt sofort in die Richtung"
+            "caption": "R ruft, A dribbelt sofort in die Richtung",
+            "film": "1: R\"Links!\"; 2: A+3.4,4.9#sprint; 1: R\"Rechts!\"; 2: A+3.3,1.3#sprint; 1: R\"Stopp!\"; 2: A#sohle"
           }
         },
         "aufbau": [
@@ -6937,7 +6982,8 @@
                 "at": 0.75
               }
             ],
-            "caption": "Leiter · Slalom mit Ball · 15 m Sprint · Steilpass in die Zielzone"
+            "caption": "Leiter · Slalom mit Ball · 15 m Sprint · Steilpass in die Zielzone",
+            "film": "1: A~0.9,4; A~4.6,4#knie; 2: A?o1; A+7,4.5/8.5,3.5/10,4.5/11.2,4; 3: A~26,4#sprint|w1.3; 4: B>A; A>B"
           }
         },
         "sources": [
@@ -7114,7 +7160,8 @@
               }
             ],
             "noField": true,
-            "caption": "Farbe hören, wenden, abschließen"
+            "caption": "Farbe hören, wenden, abschließen",
+            "film": "1: T\"Blau!\"; 2: b1+6,2.6/9,4.6/9.8,3.8|r1+6,7.8/9,9.6/9.8,8.8; 3: b1!16.9,2.5|r1!16.9,7.5; b2~0.8,2.4|r2~0.8,7.6"
           }
         },
         "sources": [
@@ -7337,7 +7384,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Klatschen lassen, Hindernis, neu anbieten"
+            "caption": "Klatschen lassen, Hindernis, neu anbieten",
+            "film": "1: r1>A|r4>b3; A>r1|b3>r4; 2: A~7.6,3.8; A~8,4/9.2,4.6/10.4,4#huepf|b3~6.6,7; b3~5.8,6/3,6#huepf; 3: A~14,5/16.8,5.6|b3~4,9/7.4,11; r2>A|r3>b3"
           }
         },
         "sources": [
@@ -7460,7 +7508,8 @@
               }
             ],
             "noField": true,
-            "caption": "Verlierer*in flieht, Sieger*in verfolgt"
+            "caption": "Verlierer*in flieht, Sieger*in verfolgt",
+            "film": "1: b1\"Schere!\"|r1\"Papier!\"; 2: r1~15.6,2#sprint|w0.35; 3: b1~13.8,2.1#sprint; b1\"Hab dich!\"; 1: b2\"Stein!\"|r2\"Schere!\"; 2: r2~15.6,6.8#sprint|w0.35; 3: b2~13.6,6.9#sprint"
           }
         },
         "sources": [
@@ -7580,7 +7629,8 @@
                 "dash": true
               }
             ],
-            "caption": "Gestrichelt: der Winkel, den TW verkürzt"
+            "caption": "Gestrichelt: der Winkel, den TW verkürzt",
+            "film": "1: TW%18.2,6.9; 2: S!19.9,7|TW\\19.2,7; 1: TW?o1; TW_h2; S~3.6,7.4; TW%18.2,8; 2: S?o1; S!19.9,9|TW\\19.2,8.9"
           }
         },
         "aufbau": [
@@ -7709,7 +7759,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "TW coacht laut, dann Abschlag in eine Zielzone"
+            "caption": "TW coacht laut, dann Abschlag in eine Zielzone",
+            "film": "1: TW\"Rechts raus!\"; 2: V1~8.5,2.5; V2~8,11; 3: TW@b3#fuss; b3#sohle"
           }
         },
         "aufbau": [
@@ -7839,7 +7890,8 @@
                 "bend": 0.5
               }
             ],
-            "caption": "A läuft allein auf TW zu · V setzt von hinten nach"
+            "caption": "A läuft allein auf TW zu · V setzt von hinten nach",
+            "film": "1: A~9.4,6.5|Z>A; 2: A+14,6.8/18.6,7.3#sprint|V~13.4,6.2/16.8,6.6#sprint; 3: TW~21.4,7.6; 4: A!25.9,9.4|TW\\21.6,8.8"
           }
         },
         "sources": [
@@ -7979,7 +8031,8 @@
                 "at": 0.2
               }
             ],
-            "caption": "Block: ein Knie am Boden, anderes Bein seitlich gestreckt"
+            "caption": "Block: ein Knie am Boden, anderes Bein seitlich gestreckt",
+            "film": "1: A+7,3.8/5.4,3.7; 2: TW~3.4,4; 3: TW#bereit1; 4: A!TW|TW#tackl; TW_5,5.4"
           }
         },
         "sources": [
@@ -8092,6 +8145,11 @@
                 "y": 12.2,
                 "team": "b",
                 "label": "R"
+              },
+              {
+                "t": "ball",
+                "x": 10.3,
+                "y": 6.5
               }
             ],
             "moves": [
@@ -8146,7 +8204,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Abwurf ins Hütchentor in höchstens 4 Sekunden = 1 Punkt"
+            "caption": "Abwurf ins Hütchentor in höchstens 4 Sekunden = 1 Punkt",
+            "film": "1: S!TW; 2: TW#trag1; 3: L~10,1.6/13,2|R~9,12/14,12; 4: TW_R; R+16,12"
           }
         },
         "sources": [
@@ -8301,7 +8360,8 @@
               }
             ],
             "noField": true,
-            "caption": "Blau = vor · Rot = zur Seite"
+            "caption": "Blau = vor · Rot = zur Seite",
+            "film": "1: T\"Blau!\"; 2: TW~3,5; 3: b1_4.6,4.9|TW~3.8,5; TW?o1#hand; TW_4.6,8.2; 4: TW%1.6,6.6; r1!0.4,7.4|TW\\1.4,7.4; 1: T\"Rot!\"; 2: TW%1.4,3.2"
           }
         },
         "sources": [
@@ -8405,7 +8465,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "W wirft hoch zwischen A und B (ca. 3 m Abstand)"
+            "caption": "W wirft hoch zwischen A und B (ca. 3 m Abstand)",
+            "film": "1: W@A; 2: A*1,0.4; W~1.6,1.4; W?o1#hand; W=3,4.6; 1: W@B; 2: B*5,0.6"
           }
         },
         "aufbau": [
@@ -8518,7 +8579,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "F flankt von außen (12–15 m), K kommt im Lauf"
+            "caption": "F flankt von außen (12–15 m), K kommt im Lauf",
+            "film": "1: K~12,9.4#sprint; 2: K~15.5,8.6#sprint|F^K; 3: K*19.9,9.4|y1\\19.2,8.9; K~16.4,9.4#langsam"
           }
         },
         "aufbau": [
@@ -8626,7 +8688,8 @@
                 "at": 0.75
               }
             ],
-            "caption": "Abstand ca. 6 m · drei Schritte Anlauf · Lightball"
+            "caption": "Abstand ca. 6 m · drei Schritte Anlauf · Lightball",
+            "film": "1: K~5.4,1.5|w0.3; 2: W@K; 3: K*W; 1: K~7,1.5; K~5.4,1.5|w0.3; 2: W@K; 3: K*W"
           }
         },
         "sources": [
@@ -8787,7 +8850,8 @@
               }
             ],
             "noField": true,
-            "caption": "A wirft, B und C köpfen, D schießt"
+            "caption": "A wirft, B und C köpfen, D schießt",
+            "film": "1: A@B; 2: B*C; C*D; 3: D+14,6.6; D!18.9,5.6|TW\\18.3,5.4; 1: A~1.6,5"
           }
         },
         "sources": [
@@ -8956,7 +9020,8 @@
                 "color": "#FFE29A",
                 "label": "Konterlinie"
               }
-            ]
+            ],
+            "film": "1: b2~12.4,6.8/14.2,8|b1@b2; 2: b2*TW; 3: TW_12.6,7|b4~12,7; b4?o1; b4!19.9,9|TW\\19.2,8.8"
           }
         },
         "sources": [
@@ -9158,7 +9223,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Nach Ballgewinn sofort mindestens drei Spieler*innen nach vorne"
+            "caption": "Nach Ballgewinn sofort mindestens drei Spieler*innen nach vorne",
+            "film": "1: r1?o1; A<r1; 2: B~20,4.6/26,4.5#sprint|C~20,20.6/26,21#sprint|A+17.4,11.6; 3: A>B; B+30,6.4; B!39.9,12|y2\\39.1,12.2"
           }
         },
         "aufbau": [
@@ -9359,7 +9425,8 @@
                 ]
               }
             ],
-            "caption": "Zusätzliches Kontertor in jeder Hälfte · zählt 8 Sekunden lang"
+            "caption": "Zusätzliches Kontertor in jeder Hälfte · zählt 8 Sekunden lang",
+            "film": "1: r1?o1; A<r1; 2: t1\"Acht, sieben, sechs...\"; 3: A>B; B+24,8/26.4,11.4|r3~24.6,11.6; B!28.3,12.9"
           }
         },
         "aufbau": [
@@ -9551,7 +9618,8 @@
               }
             ],
             "margin": 1.2,
-            "caption": "Blau verliert den Ball in der Zone und presst sofort"
+            "caption": "Blau verliert den Ball in der Zone und presst sofort",
+            "film": "1: A~20.8,10.2; 2: t1\"Sechs, fünf, vier...\"; 3: B~20.4,12.6; A<R; A>b4; b4+31,12; b4!34.9,11.4|y2\\34.1,11.4"
           }
         },
         "sources": [
@@ -9755,7 +9823,8 @@
                 ]
               }
             ],
-            "caption": "R verliert den Ball und muss erst die Bank antippen"
+            "caption": "R verliert den Ball und muss erst die Bank antippen",
+            "film": "1: R?o1; R+12.6,5; A<R; 2: R~13.4,1.2#sprint|A+12.4,7.4; R#bueck; 3: A+15,7/19,7.4|b4~21.6,10.4|r4~20.8,9.6; A>b4; b4!25.9,8.6|y2\\25.1,8.5"
           }
         },
         "sources": [
@@ -9945,7 +10014,8 @@
                 ]
               }
             ],
-            "caption": "T = Trainer*in mit Ballvorrat am Rand"
+            "caption": "T = Trainer*in mit Ballvorrat am Rand",
+            "film": "1: A+17.2,4; A!21.9,6.5|y2\\21.1,6.6; 2: T>R; 3: R+4.4,4.6|b2~9,8/6,6.4|A~12,4; R!0.1,6.4|y1\\0.9,6.5"
           }
         },
         "sources": [
@@ -10113,7 +10183,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "Schießen, umdrehen, verteidigen"
+            "caption": "Schießen, umdrehen, verteidigen",
+            "film": "1: b1+8,4/13,4.8|A~15.4,5.6; b1!21.9,5.9|TW\\21.1,6; 2: r1+8,9.6/11.6,8.4|b1~13.4,6.8; r1+14.6,7.6|b1~15.6,7; r1!21.9,7|TW\\21.1,7; 3: b2~5,2.2/10,3|b3?o1"
           }
         },
         "sources": [
@@ -10288,7 +10359,8 @@
                 "bend": -0.6
               }
             ],
-            "caption": "Erst 2 gegen 1, dann kommt H dazu"
+            "caption": "Erst 2 gegen 1, dann kommt H dazu",
+            "film": "1: A+7.6,3.4|B~8,8.4|V~9.4,5; A>B; 2: H~12.4,3.4/10.8,6|B+9.6,8|V~9.8,6.8; 3: V<B; V+7,6.4; V>4,6|H~5.4,5.4#sprint; H?o1; H!0.1,5.5"
           }
         },
         "sources": [
@@ -10492,7 +10564,8 @@
                 "bend": 0.4
               }
             ],
-            "caption": "Schuss von B, dann startet C"
+            "caption": "Schuss von B, dann startet C",
+            "film": "1: A?o3; A>B; A~4,11/12,7.6; 2: B+17,3.6/12.6,6.4|A%10.8,7.4; B+8,5/5,4.4; B!0.1,3.8; 3: C?o1; C+5,1.2/10,2.4#sprint; 4: B~8,4/13,3.8; C+17,3.2; C!23.9,3.6"
           }
         },
         "sources": [
@@ -10630,7 +10703,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Bahnen von ca. 20 m"
+            "caption": "Bahnen von ca. 20 m",
+            "film": "1: A~9,1.5#knie|b2%12,4.5|b3~15,7.5; 2: A&b2&b3#balance1.4; 3: A~10.4,1.5#huepf|b2~13.4,4.5#huepf|b3~16.4,7.5#huepf; A~17,1.5#sprint|b2~19,4.5#sprint|b3~19.4,7.5#sprint"
           }
         },
         "aufbau": [
@@ -10779,7 +10853,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "Jede*r mit eigenem Ball · Tempo auf Zuruf"
+            "caption": "Jede*r mit eigenem Ball · Tempo auf Zuruf",
+            "film": "1: A+6.4,3.4/8.5,4.6|b2+11,10|b3+16.6,4.4|b4+17,8.6|b5+5,9.4; 2: T\"Antritt!\"; 3: A+13.5,5.6#sprint|b2+14.6,11.4#sprint|b3+18.6,7#sprint|b4+13,7.6#sprint|b5+2.4,6.4#sprint; T\"Stopp!\"; A&b2&b3&b4&b5#sohle"
           }
         },
         "aufbau": [
@@ -10902,7 +10977,8 @@
                 "at": 0.25
               }
             ],
-            "caption": "Rondo 4 gegen 1 im Quadrat (ca. 10 × 10 m)"
+            "caption": "Rondo 4 gegen 1 im Quadrat (ca. 10 × 10 m)",
+            "film": "1: A>b2|M~7,4; 2: b2>b4|M~4.4,5; b4>b3|M~4,6.8; b3>A|M~5,3.6; A>b4|M~3.4,4.2"
           }
         },
         "sources": [
@@ -11104,7 +11180,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Vier Aufgaben, ein Ball je Paar"
+            "caption": "Vier Aufgaben, ein Ball je Paar",
+            "film": "1: b1?o1#hand; b1=5.4,10.4|r1~5.6,7.6; b1@r1; b1~7.4,10.4|r1=7.4,7.6; 2: r2#balance0.8; b2?o2#hand; b2@r2; r2@b2; 3: b3#balance1|r3#balance1; b3\"Punkt!\"; 4: b4~11,0.6/12.2,0.6#huepf; b4#balance1"
           }
         },
         "sources": [
@@ -11308,7 +11385,8 @@
                 ]
               }
             ],
-            "caption": "Zwei Bälle · Pass spielen und nachlaufen"
+            "caption": "Zwei Bälle · Pass spielen und nachlaufen",
+            "film": "1: A>B|b4>D; 2: A~6,1.6/11.2,1.6|b4~7,9.2/1.6,9; 3: B+12.4,3.4|D+0.6,7.2; B>b5|D>b2"
           }
         },
         "sources": [
@@ -11483,7 +11561,8 @@
                 ]
               }
             ],
-            "caption": "Erst Hand, dann Fuß · Acht Pässe = 1 Punkt"
+            "caption": "Erst Hand, dann Fuß · Acht Pässe = 1 Punkt",
+            "film": "1: A@B|r2~10.4,5.4|b4~7.4,9.4; 2: T\"Fuß!\"; 3: B@B#fuss; B>C|r2~11.6,4; C+12.6,3.6; C>b4; b4>A"
           }
         },
         "added": "2026-12-24",
@@ -11650,7 +11729,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "E = gerufene Farbe · V = Farbe schräg gegenüber"
+            "caption": "E = gerufene Farbe · V = Farbe schräg gegenüber",
+            "film": "1: b1&b2&r1&r2#hampel1; 2: T\"Rot!\"; 3: b1~0.7,7.4#sprint|b2~0.5,6.6#sprint; b1&b2#bueck; 4: b1~3.6,5.2|b2~3,3.4|r1~9.4,0.9#sprint|r2~9.2,0.2#sprint; r1&r2#bueck; r1~7,5|r2~6,2.8"
           }
         },
         "sources": [
@@ -11923,7 +12003,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Vier Boxen in den Ecken · in jeder eine Aufgabe"
+            "caption": "Vier Boxen in den Ecken · in jeder eine Aufgabe",
+            "film": "1: b1+7,5.4|A+13,4.4|b3+10.6,9|b4+5.8,7.4|b5+3.8,10.2|B+15.6,10.4|b7+14,7.2; T\"Boxenstopp!\"; 2: A+17.8,1.4#sprint|b1+2,1.8#sprint|b4+2.4,2.6#sprint|b5+1.8,12#sprint|b3+2.8,12.6#sprint|B+18,12#sprint|b7+18.6,2.4#sprint; A&b1&b4&b5&b3&B&b7#sohle; 3: A+14,4|b1+5,4.6|b4+6,7|b5+4.4,10|b3+7.4,10|B+15.6,10|b7+16,6"
           }
         },
         "sources": [

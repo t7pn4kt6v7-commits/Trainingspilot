@@ -148,7 +148,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "Drei Startpunkte · TW = Torhüter*in"
+            "caption": "Drei Startpunkte · TW = Torhüter*in",
+            "film": "1: A+9.4,6.6; 2: A!16.2,4.9|TW\\15.3,5; 3: A~14.9,6|TW~15.8,4.6; TW?o1; TW+13,2.4/4,3; 1: b2~3.6,6.1"
           }
         },
         "aufbau": [
@@ -298,7 +299,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "A = Angreifer*in · V = Verteidiger*in · Z = Zuspiel"
+            "caption": "A = Angreifer*in · V = Verteidiger*in · Z = Zuspiel",
+            "film": "1: Z>A; 2: A+7.6,5.4/9.8,3.8/11.8,3.6|V~9.9,5.2; 3: A!16.3,5.2|V~12,5|TW\\15.4,5.3"
           }
         },
         "aufbau": [
@@ -496,7 +498,8 @@
                 "step": 3
               }
             ],
-            "caption": "Blau links gegen Rot rechts · beide spielen gleichzeitig"
+            "caption": "Blau links gegen Rot rechts · beide spielen gleichzeitig",
+            "film": "1: A>B|r1>r2; B>C|r2>r3; C>A|r3>r1; 2: A+8,3.6/14.6,4.6|r1+12,4/7.6,5.2; 3: A!20.3,5; r1!-0.3,5"
           }
         },
         "sources": [
@@ -767,7 +770,8 @@
                 "step": 3,
                 "at": 0.6
               }
-            ]
+            ],
+            "film": "1: A!4,7.9|r1!8,7.9|w1!12.4,7.9; 2: A~3.6,7.1|r1~7.7,7.1|w1~12,7.1; A#bueck|r1#bueck|w1#bueck; A?o1|r1?o2|w1?o3; 3: A+1,6/0.6,2/1.6,0.8|r1+5.8,6/5.4,2/6.4,0.8|w1+10.8,6/10.4,2/11.4,0.8; A>b2|r1>r2|w1>w2; b2!3,7.9|r2!8.6,7.9|w2!13.4,7.9"
           }
         },
         "sources": [
@@ -934,7 +938,8 @@
                 "w": 4.6,
                 "h": 4.8
               }
-            ]
+            ],
+            "film": "1: b1+7.2,5; 2: b1+8,5.6#langsam; 3: b1+9,4/11.8,3.2#sprint; b1!18.2,4.3|TW\\17.3,4.2; 4: b1~17,5|TW~17.9,4.2; TW?o1; TW+12,1.4/1,3.6"
           }
         },
         "sources": [
@@ -1124,7 +1129,8 @@
                 "w": 6,
                 "h": 13
               }
-            ]
+            ],
+            "film": "1: b1@b3|b2~18,9.6; b3=19.6,3.6; 2: b3@24.3,6; 3: b1~13,5; b3?o1#hand; b3@b2#fuss; b2+20,8; b2!24.3,6.8|r3~21.6,7.4"
           }
         },
         "sources": [
@@ -1309,7 +1315,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "B löst sich vom Gegner und wird frei"
+            "caption": "B löst sich vom Gegner und wird frei",
+            "film": "1: B~17.2,9.6|r2~19.4,10.4; 2: A>B; B+21,8.6|r3~21,6; B!28.4,10.6|y2\\27.4,11"
           }
         },
         "aufbau": [
@@ -1436,7 +1443,8 @@
                 "at": 0.55
               }
             ],
-            "caption": "Ausschnitt aus dem Spiel: Doppelpass A – B – A"
+            "caption": "Ausschnitt aus dem Spiel: Doppelpass A – B – A",
+            "film": "1: r1~4.8,6.2|A>B; 2: A~6,7.2/9,7/11.8,6.4; 3: B>A; A+14.4,5.6"
           }
         },
         "aufbau": [
@@ -1614,7 +1622,8 @@
                 "at": 0.62
               }
             ],
-            "caption": "Blau spielt nach rechts · Punkt = Pass in der Zone stoppen"
+            "caption": "Blau spielt nach rechts · Punkt = Pass in der Zone stoppen",
+            "film": "1: A>B|r1~9,7.8; 2: C~18.3,8.1|r2~14,4.4; 3: B>C; C#sohle; C\"Punkt!\""
           }
         },
         "sources": [
@@ -1753,7 +1762,8 @@
                 "bend": 0.4,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: C~5,1.6/7,2; 2: S~4.4,2/5.9,2.2; 1: C~8,2.4#huepf; 2: S~6.9,2.5#huepf; 1: C~9.6,4.4/7.6,5/5,5.6; 2: S~8.4,3.6/8,4.9/6.1,5.3; 3: T\"Stopp!\"; S#steh1"
           }
         },
         "sources": [
@@ -1953,7 +1963,8 @@
                 "step": 2,
                 "at": 0.8
               }
-            ]
+            ],
+            "film": "1: T\"Rot!\"; A~2.3,1.6/2.2,0|b2~2.9,1.7/2.8,0|b3~1.7,1.7/1.5,0|r1~2.6,2.6/2.4,0.6|r2~3.2,2.4/3.1,0.6|r3~2,3.2/2,1.3; 2: A~5,2/5.4,4.2|b2~6.4,5.6|b3~6,3.3|r1~7.4,4.8|r2~8.3,3.8|r3~4,3/7.8,6; 3: T\"Minuspunkt!\""
           }
         },
         "sources": [
@@ -2189,7 +2200,8 @@
               }
             ],
             "noField": true,
-            "caption": "Alle vier Tore zählen für beide Teams"
+            "caption": "Alle vier Tore zählen für beide Teams",
+            "film": "1: T?o1; T>b1; 2: b1>b2; b2+12.2,3.6|r2~9.6,2.6|r1~8,2; 3: b2+13.4,5.4/14.8,7.2|r2~12.6,6.4; b2!17.2,8"
           }
         },
         "sources": [
@@ -2394,7 +2406,8 @@
                 "at": 0.3
               }
             ],
-            "caption": "Zwei Spiele kreuzen sich"
+            "caption": "Zwei Spiele kreuzen sich",
+            "film": "1: T\"Los!\"; 2: b1+8.4,6.4/11,6.6|b2~11.6,9.6|r1~12.6,5.6|y1+10.8,9/10.4,6.4|y2~12.4,3|w1~7,3.2; 3: b1+13.6,7.6|y1+9.6,3.4; b1!18.3,8|y1!9,-0.3"
           }
         },
         "sources": [
@@ -2557,7 +2570,8 @@
                 "at": 0.55
               }
             ],
-            "caption": "TW eröffnet, das Team spielt aufs Tor gegenüber"
+            "caption": "TW eröffnet, das Team spielt aufs Tor gegenüber",
+            "film": "1: TW_A; 2: A+9.4,3.4; 3: A>C; 4: C+15,7.2; C!20.3,7"
           }
         },
         "aufbau": [
@@ -2738,7 +2752,8 @@
                 ]
               }
             ],
-            "caption": "Dreieck mit ca. 5 m Abstand vor dem eigenen Tor"
+            "caption": "Dreieck mit ca. 5 m Abstand vor dem eigenen Tor",
+            "film": "1: TW>A; 2: A>B; B>C; C>A; A>C; 3: C+15.4,7.2; C!20.3,7"
           }
         },
         "aufbau": [
@@ -2929,7 +2944,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Blau spielt nach rechts · Tore zählen nur aus der Schusszone"
+            "caption": "Blau spielt nach rechts · Tore zählen nur aus der Schusszone",
+            "film": "1: A+5.6,12.2|r3~8.4,11; 2: A>B|r1~13,11; 3: B+16,15.6/20,15.6|r2~18,10; 4: B!25.3,16"
           }
         },
         "sources": [
@@ -3103,7 +3119,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: A>B|r1~12.4,4.6; 2: b3~11.6,4.4/12.4,3.4|B>b3; 3: b3+15.4,4.6|r1~14,6; b3!20.3,6"
           }
         },
         "sources": [
@@ -3271,7 +3288,8 @@
                 "step": 4
               }
             ],
-            "caption": "V2 kommt zu Hilfe: also schnell!"
+            "caption": "V2 kommt zu Hilfe: also schnell!",
+            "film": "1: A+9,4|B~9.8,8.6|V1~11.2,4.9; 2: V2~5,11/8,10.2; 3: A>B|V1~11.4,6.4; 4: B+13,8|V2~10.6,9.2; B!18.3,6"
           }
         },
         "sources": [
@@ -3458,7 +3476,8 @@
                 "at": 0.7
               }
             ],
-            "caption": "Blau: großes Tor · Rot: zwei Minitore"
+            "caption": "Blau: großes Tor · Rot: zwei Minitore",
+            "film": "1: b1>b2|r1~9.4,5.6; 2: b2+11,10.4/15,9.4|r2~15.8,7.6; b2!TW; 3: TW_r1; r1+5,4|b1~5.6,5.4; r1!-0.3,2.6"
           }
         },
         "sources": [
@@ -3636,7 +3655,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Blau verteidigt links und greift rechts an"
+            "caption": "Blau verteidigt links und greift rechts an",
+            "film": "1: A?o1|r1~6.9,4; 2: B~6.4,8.6/9,7.6; 3: A>B|r2~9.6,4.6; 4: B!12.3,7.5"
           }
         },
         "aufbau": [
@@ -3764,7 +3784,8 @@
                 "at": 0.2
               }
             ],
-            "caption": "A greift an · V1 und V2 verteidigen das Minitor"
+            "caption": "A greift an · V1 und V2 verteidigen das Minitor",
+            "film": "1: A+4.6,4.8; 2: V1~5.8,5; 3: V2~7.4,6.1; V2\"Ich sichere!\"; A+6.2,3.6/7.2,3.8|V1%6.9,4.4; V2<A"
           }
         },
         "aufbau": [
@@ -3883,7 +3904,8 @@
                 "at": 0.35
               }
             ],
-            "caption": "Kleines Feld (ca. 4 × 4 m) mit zwei Minitoren"
+            "caption": "Kleines Feld (ca. 4 × 4 m) mit zwei Minitoren",
+            "film": "1: A+2.4,1/3.9,0.9|V~3.2,1.6; 2: A!5.3,1.9; V?o1; V+4.6,2.6; 1: V+3,3.4/1.6,3.2|A~2.4,2.4; 2: V!-0.3,2"
           }
         },
         "aufbau": [
@@ -4044,7 +4066,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "A = Angreifer*in mit Ball · V = Verteidiger*in · Tor = 3 Punkte"
+            "caption": "A = Angreifer*in mit Ball · V = Verteidiger*in · Tor = 3 Punkte",
+            "film": "1: V#bereit1; 2: A+4,3.4/5.4,1.8/7.6,1.6|V~5.6,2.8; A+12.2,3.2|V~10,3; 3: A!15.3,4"
           }
         },
         "sources": [
@@ -4243,7 +4266,8 @@
                 "step": 3,
                 "at": 0.9
               }
-            ]
+            ],
+            "film": "1: A+4.8,3|B~5.8,3.6; 2: A>4.9,0.6|A~6,2; o1>A|B~6.2,3.6; 3: B<A; B+4,3.6/2,3.2; B>w1"
           }
         },
         "sources": [
@@ -4436,7 +4460,8 @@
                 "color": "#FFE29A",
                 "labelAlign": "end"
               }
-            ]
+            ],
+            "film": "1: b1+3.8,3.4/5,1.8/7.4,2|r1%5.2,2.8; 2: b1+9.6,3.4/10.8,6.2/13.2,6.4|r2%10.8,5.2; b1+15.4,5.6/17,2.4/19,2.8|r3%16.8,3.6; 3: b1!22.3,4"
           }
         },
         "sources": [
@@ -4632,7 +4657,8 @@
                 ]
               }
             ],
-            "caption": "Alle Duelle laufen gleichzeitig"
+            "caption": "Alle Duelle laufen gleichzeitig",
+            "film": "1: T\"Los!\"; 2: b1+9,1.8/13,2.6|r1~10,3.2/13.4,3.8|r2~10.8,9.9|b2+7,10.6/4,10.4; b2!-0.3,10|b3+17.4,4.8/19,5; 3: b3+19.4,7/19.8,9.4|r3~19.6,4.4/20.4,7.6; b3!22.3,10|b1+18,3; b1!22.3,3"
           }
         },
         "sources": [
@@ -4825,7 +4851,8 @@
                 ]
               }
             ],
-            "caption": "Blau spielt nach rechts · T = Trainer*in zählt laut"
+            "caption": "Blau spielt nach rechts · T = Trainer*in zählt laut",
+            "film": "1: r1?o1; A<r1; 2: T\"Sechs, fünf, vier...\"; 3: A>B; B+17.4,10|r3~15.4,7; B!20.3,10"
           }
         },
         "aufbau": [
@@ -5047,7 +5074,8 @@
                 "at": 0.55
               }
             ],
-            "caption": "Blau erobert den Ball in der eigenen Hälfte und spielt nach rechts"
+            "caption": "Blau erobert den Ball in der eigenen Hälfte und spielt nach rechts",
+            "film": "1: r1?o1; A<r1; 2: A>B; 3: C~15.8,5.2|B>C; 4: C+18.8,6.6|r4~19,5; C!24.3,7.4|y2\\23.3,7.6"
           }
         },
         "aufbau": [
@@ -5234,7 +5262,8 @@
                 ]
               }
             ],
-            "caption": "Rot hält den Ball · Blau fängt ab und kontert"
+            "caption": "Rot hält den Ball · Blau fängt ab und kontert",
+            "film": "1: r1>r3; r3>r2; r2>r4; r4>r1; 2: A~10.4,6.6; r1>A; 3: A+15,7.6/19,9.4|r3~17,7.6; A!21.5,10"
           }
         },
         "sources": [
@@ -5386,7 +5415,8 @@
                 "step": 2,
                 "at": 0.7
               }
-            ]
+            ],
+            "film": "1: A~4,2.6|C#sohle; A~3.5,3.9|b2~3.4,5|b3~3.7,4.4; 2: C+4.6,2.2/2.4,2.6; C!-0.3,4.3; 3: b3\"Alle drin!\"; A~2.2,3.4; A?o1; A+6,3"
           }
         },
         "sources": [
@@ -5579,7 +5609,8 @@
                 "at": 0.6
               }
             ],
-            "caption": "Schuss vorbei? A muss sofort verteidigen"
+            "caption": "Schuss vorbei? A muss sofort verteidigen",
+            "film": "1: A+10.6,4.2/14,3.8|B~13,5.4; A!20.3,6; 2: C+14,9.4; 3: A~11.6,8.6; C+9.6,8/5,6.6|A~8,6.6; C!-0.3,6; 4: B~18,7.8/19.4,11.8"
           }
         },
         "sources": [
@@ -5747,7 +5778,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Tor für Blau: Rot raus, Weiß rein"
+            "caption": "Tor für Blau: Rot raus, Weiß rein",
+            "film": "1: b1+13,5|r2~13,6.6; b1!18.3,6; 2: r1~14.6,-1|r2~16.2,-1; 3: w1?o2; w1+12.4,9|w2~13.8,10.4|b2~9.6,8; w1>w2"
           }
         },
         "sources": [
@@ -5949,7 +5981,8 @@
                 ]
               }
             ],
-            "caption": "Ball weg? Sofort den nächsten holen"
+            "caption": "Ball weg? Sofort den nächsten holen",
+            "film": "1: b1+17,5.2|r3~18.4,6.8; b1!22.3,6.3; 2: t1\"Der bleibt liegen!\"; 3: r2~10.2,13; r2?o6; r2+7.4,10.6; r1~7.4,5|r2>r1; r1+3.4,6; r1!-0.3,6.5"
           }
         },
         "sources": [
@@ -6130,7 +6163,8 @@
                 ]
               }
             ],
-            "caption": "Zahlen 1 und 2 abwechselnd verteilen"
+            "caption": "Zahlen 1 und 2 abwechselnd verteilen",
+            "film": "1: w1~4.6,4.4/5.6,3|w2~4.8,6/3.4,6.4|w3~5.6,8.8/7.4,7.4|w4~10,8.6/9,7|w5~6.8,3.4/7.6,5|w6~11,3.8/10.4,2|w7~2.4,3.6/3.6,2|w8~10.6,5.8/12,4.8; 2: T\"Zwei!\"; 3: w1~7.4,1.4/9,1.2|w7~5,2/7.8,1.9|w3~9.4,8.8/12,8.8|w4~10.6,8|w6~13,1.2/13.4,3.6|w5~10.4,3/12.4,3.4|w8~13.4,6.4|w2~5,8; w8\"Erwischt!\"|w4~12.8,7.2"
           }
         },
         "aufbau": [
@@ -6302,7 +6336,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Gelber Zipfel = Leibchen im Hosenbund"
+            "caption": "Gelber Zipfel = Leibchen im Hosenbund",
+            "film": "1: A+4,4.4|w1+6.8,5/8,4|b2+10.8,8.4/12.6,7.4|w2+10.4,1.8/8.4,1.6|b3+5,9/3.4,7.6; 2: A+5.8,4.6/7,4.4|w1+9.4,3.4; A\"Hab ihn!\"; 3: B+15.4,0.4/14,-0.9/8,-0.9|b3+2.4,5.4|b2+11,5.4|w2+6,2"
           }
         },
         "aufbau": [
@@ -6464,7 +6499,8 @@
                 "at": 0.7
               }
             ],
-            "caption": "Blau = Löwen · Rot = Tiger · Abstand ca. 2 m"
+            "caption": "Blau = Löwen · Rot = Tiger · Abstand ca. 2 m",
+            "film": "1: T\"Löwen!\"; 2: r1~13,1.9#sprint|r2~13,4.7#sprint|r3~13,7.5#sprint|b1~9,2|b2~9,4.7|b3~9,7.4; 3: r1~17.2,1.8#sprint|r2~17.2,4.8#sprint|r3~17.2,7.6#sprint|b1~15.4,1.9#sprint|b2~15.6,4.7#sprint|b3~15,7.5#sprint; 1: r1~10,2|r2~10,4.7|r3~10,7.4|b1~8,2|b2~8,4.7|b3~8,7.4; T\"Tiger!\"; 2: b1~5,2#sprint|b2~5,4.7#sprint|b3~5,7.4#sprint|r1~9,2|r2~9,4.7|r3~9,7.4; 3: b1~0.8,2#sprint|b2~0.8,4.7#sprint|b3~0.8,7.4#sprint|r1~2.6,2#sprint|r2~2.4,4.7#sprint|r3~2.8,7.4#sprint"
           }
         },
         "aufbau": [
@@ -6630,7 +6666,8 @@
                 "at": 0.3
               }
             ],
-            "caption": "F = Fänger*in mit Leibchen · alle dribbeln"
+            "caption": "F = Fänger*in mit Leibchen · alle dribbeln",
+            "film": "1: b1+8.4,6.6/8.8,8.4|b2+12.6,4.6/11,5.4|b3+5,8.8/5.8,7|b4+9.8,3.6/8,4.4|b5+11,9|r2+12,6.8; 2: r1+5.4,5/7,4.9; b4\"Erwischt!\"; b4+6.6,2.6/4.8,2|r1+8.6,3/10,2|b2+12.6,6.6|b3+3.6,5.6/2,4|b1+6.6,9.2"
           }
         },
         "sources": [
@@ -6810,7 +6847,8 @@
                 ]
               }
             ],
-            "caption": "Rot = Fänger-Ketten, Hand in Hand · Blau = noch frei"
+            "caption": "Rot = Fänger-Ketten, Hand in Hand · Blau = noch frei",
+            "film": "1: r3~8.6,3.6|r2~7.7,3.2|r1~6.8,2.8|b1~10.6,2.6/12,1.4; r3~9.6,6.6|r2~8.8,6.1|r1~8,5.6; 2: b4\"Erwischt!\"; b4~10.4,7; 3: r1~5.4,4.2|r2~6.2,4.7|r3~11.4,5.6|b4~12.2,5.2|b1~13.6,3.4; r1~3.9,2.2|r2~4.7,2.7|r3~13.2,4.9|b4~14,4.5"
           }
         },
         "aufbau": [
@@ -6983,7 +7021,8 @@
             ],
             "noField": true,
             "margin": 0.9,
-            "caption": "Wer gewinnt, läuft weiter · wer verliert, schickt das nächste Kind los"
+            "caption": "Wer gewinnt, läuft weiter · wer verliert, schickt das nächste Kind los",
+            "film": "1: b1~2.4,4.2|r1~15.6,4.2; b1~4,4.2/6,4.2|r1~14,4.2/12,4.2; 2: b4\"Schere!\"|r4\"Papier!\"; 3: b4~13.2,4.1|r4~10,2; r4\"Los!\"; r1~13.9,4.2"
           }
         },
         "aufbau": [
@@ -7182,7 +7221,8 @@
               }
             ],
             "margin": 1.1,
-            "caption": "Blau greift das rechte Tor an, Rot das linke"
+            "caption": "Blau greift das rechte Tor an, Rot das linke",
+            "film": "1: T\"Drei!\"; 2: b3~9.6,4.9|r3~9.2,6.8; 3: b3?o1; b3+14,5|r3~13,6.2; b3!18.3,5.5"
           }
         },
         "aufbau": [
@@ -7381,7 +7421,8 @@
                 ]
               }
             ],
-            "caption": "F = Fänger*in · alle laufen nur auf den Linien"
+            "caption": "F = Fänger*in · alle laufen nur auf den Linien",
+            "film": "1: F#steh1; 2: F~7,5/10,5|b2~13.9,5/13.9,7; F~7.2,5|b3~7,0/10,0|b5~0,5/2,5; F~4,5|b1~0.2,5/0.2,3; 3: b1\"Erwischt!\"; b1~3.4,5/6.8,5"
           }
         },
         "aufbau": [
@@ -7595,7 +7636,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "S = Sanitäter*in · Arme hoch = getroffen"
+            "caption": "S = Sanitäter*in · Arme hoch = getroffen",
+            "film": "1: r1?o2; r1~10.4,6.8; r1?o2; r1@6.2,6.8#fuss; 2: b2#steh1|b5#jubel2; 3: b4~4.7,6.4; b5\"Geheilt!\"; b5~6.4,7.4; b2?o1; b2@10.6,3#fuss"
           }
         },
         "aufbau": [
@@ -7758,7 +7800,8 @@
               }
             ],
             "margin": 1.1,
-            "caption": "Gleiche Nummer = Duell · erst hinter dem Hütchen schießen"
+            "caption": "Gleiche Nummer = Duell · erst hinter dem Hütchen schießen",
+            "film": "1: T\"Zwei!\"; 2: b2+8.6,2.3/9.8,2.8/9.4,3.8/11,4.2|r1+8.6,8.8/9.8,8.3/9.3,7.3/11,6.9; 3: b2!18.3,5.2; r1!18.3,6"
           }
         },
         "aufbau": [
@@ -7878,7 +7921,8 @@
                 "dash": true,
                 "color": "#FFE29A"
               }
-            ]
+            ],
+            "film": "1: b1\"Stein!\"|r1\"Papier!\"; 2: b1~2.3,1.2; 3: r1~3.4,1.3; 1: b2\"Schere!\"|r2\"Papier!\"; 2: r2~14.8,7.2; 3: b2~13.6,7.3"
           }
         },
         "sources": [
@@ -8062,7 +8106,8 @@
                 "at": 0.1
               }
             ],
-            "caption": "K = Kegler*in mit Ball · S = Aufsteller*in ohne Ball"
+            "caption": "K = Kegler*in mit Ball · S = Aufsteller*in ohne Ball",
+            "film": "1: K+4.4,5/6.6,4.4|b2+11.4,6/12,8.4; 2: K!h9; 3: S~9.6,6.9; S#bueck; 2: b2!h11; 3: S~8.4,8.7; S#bueck"
           }
         },
         "sources": [
@@ -8235,7 +8280,8 @@
                 "step": 3,
                 "at": 0.75
               }
-            ]
+            ],
+            "film": "1: A+9.3,1.8|B+9.3,5|C+9.3,8.2; 2: A>13.4,1.8|B>13.4,5|C>13.4,8.2; o1>A|o2>B|o3>C; A#sohle|B#sohle|C#sohle; 3: A+2,2.6|B+2,5.8|C+2,7.4; A>b2|B>r2|C>w2"
           }
         },
         "sources": [
@@ -8437,7 +8483,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: A+4,4/5,3.4|r1+8,5/9.6,4.2|b2+10.4,7/11.4,7.6|r2+6.6,7.4/5.6,7|b3+3.4,9/4.4,8.4; 2: T\"Eisbär!\"; A+6.9,2.4|r1+10.6,3.2|b2+11.9,7.7|r2+4.7,6.2|b3+6.4,8/8.4,7.9; A&r1&b2&r2#sohle; 3: b3+9.4,8.8/7,9|A+5,2"
           }
         },
         "sources": [
@@ -8601,7 +8648,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Pass durch die Beine erlöst das Denkmal"
+            "caption": "Pass durch die Beine erlöst das Denkmal",
+            "film": "1: F+12.6,4.4/13.6,2.4; F\"Tipp!\"; 2: b5#steh1; 3: b2+5,4; b2>9.6,6|b4+12,7.4/10.6,8.4; b2\"Erlöst!\"; b1=6.6,6.6/5.4,7.6|b2?o2"
           }
         },
         "sources": [
@@ -8747,7 +8795,8 @@
               }
             ],
             "moves": [],
-            "caption": "Vormachen, mitmachen, etwas Neues anhängen"
+            "caption": "Vormachen, mitmachen, etwas Neues anhängen",
+            "film": "1: T#sohle; T#sohle; 2: b1&b2&b3&b4&b6#sohle; b1&b2&b3&b4&b6#sohle; 3: b5@b5; b1&b2&b3&b4&b6#sohle; 4: b5@b5|b1&b2&b3&b4&b6#sohle; b1&b2&b3&b4&b6#sohle"
           }
         },
         "sources": [
@@ -8873,7 +8922,8 @@
                 "at": 0.25
               }
             ],
-            "caption": "Jedes Paar hat ein eigenes Hütchentor (1 m breit)"
+            "caption": "Jedes Paar hat ein eigenes Hütchentor (1 m breit)",
+            "film": "1: A>B|y2?o2; 2: B#sohle; B>A|y2>y1; 1: A#sohle; A>B|y1>y2; 2: B>A|y2>y1"
           }
         },
         "sources": [
@@ -8999,7 +9049,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: A>13.4,2.6; 2: o1>B; B#sohle; 3: B>13.4,4.4|A~9.4,3.4; o1>A; 1: A>13.4,4; 2: o1>B"
           }
         },
         "sources": [
@@ -9180,7 +9231,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: A>b2|r1>r2; 2: A~5.8,1.7|r1~13.8,1.7; 3: b2>b3|r2>r3; b2~6.9,4.6|r2~14.9,4.6; b3>b4|r3>r4; b3~2.2,5.4|r3~10.2,5.4"
           }
         },
         "sources": [
@@ -9401,7 +9453,8 @@
                 "step": 2
               }
             ],
-            "caption": "Nur durch Dreiecke der eigenen Farbe"
+            "caption": "Nur durch Dreiecke der eigenen Farbe",
+            "film": "1: b1+2.6,4.6/3,3.4|r1+2.8,10.1; 2: b2~7.6,3.5|r2~7.4,10.1; b2\"Hier!\"; 3: b1>b2|r1>r2; 1: b2+10.6,3|r2+10.8,9.4; 2: b3~15,6/15.6,3.6|r3~16.6,8/15.6,10; 3: b2>b3|r2>r3"
           }
         },
         "sources": [
@@ -9584,7 +9637,8 @@
               }
             ],
             "noField": true,
-            "caption": "Erst durch die Hütchen, dann ins Minitor"
+            "caption": "Erst durch die Hütchen, dann ins Minitor",
+            "film": "1: b1+7,2.3|r1+7,6.5; 2: b1>16.9,2.3|r1>16.9,6.5; 3: b1?o1|r1?o2; b1+14,0.4/2,0.5/0,1.6|r1+14,8.6/2,8.5/0,7.6; b1>b2|r1>r2"
           }
         },
         "sources": [
@@ -9782,7 +9836,8 @@
                 "at": 0.5
               }
             ],
-            "caption": "Pro Team: Leiter · Ball · Slalom · Minitor"
+            "caption": "Pro Team: Leiter · Ball · Slalom · Minitor",
+            "film": "1: A~5.8,2.5#knie|r1~5.8,5.8#knie; 2: A?o1|r1?o2; A+8.5,2.8/10,2.2/11.5,2.8/12.8,2.5|r1+8.5,6.1/10,5.5/11.5,6.1/12.8,5.8; 3: A!16.3,2.5|r1!16.3,5.8; 4: A~11,0.9/0.6,1.2|r1~11,7.4/0.6,7.2; b2~5.8,2.6#knie|r2~5.8,5.8#knie"
           }
         },
         "sources": [
@@ -9952,7 +10007,8 @@
                 "step": 4,
                 "at": 0.4
               }
-            ]
+            ],
+            "film": "1: A+4,0.9/5.2,1.5/4,2.2/2,0.8/0.8,1.5/2,2.3; 2: r1+11.2,2.3; r1+8.8,2.3; 3: b2+2.6,6.8; b2#sohle; b2+3.6,5.2/4.6,7; 4: r2+10.3,6.8; r2#sohle; r2#sohle"
           }
         },
         "sources": [
@@ -10101,7 +10157,8 @@
                 "bend": 0.4,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: V+5,1.6/6,2.2|b2+10,1.6/11,2.2; 2: N+5,3.9/6,4.5|r2+10,3.9/11,4.5; 1: V#sohle|b2#sohle; 2: N#sohle|r2#sohle; 1: V+4,2.4/3,1.8|b2+9,2.4/8,1.8; 2: N+4,4.7/3,4.1|r2+9,4.7/8,4.1; 3: T\"Wechsel!\"; N+5,4.2"
           }
         },
         "sources": [
@@ -10282,7 +10339,8 @@
               }
             ],
             "noField": true,
-            "caption": "Jede Stange antippen, wenden, abklatschen"
+            "caption": "Jede Stange antippen, wenden, abklatschen",
+            "film": "1: b1~5,1.6/8.4,2.4/11.8,1.6/14.6,1.4|r1~5,6.6/8.4,7.4/11.8,6.6/14.6,6.4; 2: b1~15.8,2/14.6,2.9/12.6,3.6|r1~15.8,7/14.6,7.9/12.6,8.6; 3: b1~0.6,3.4|r1~0.6,8.4; b2~5,1.6/8.4,2.4|r2~5,6.6/8.4,7.4"
           }
         },
         "sources": [
@@ -10462,7 +10520,8 @@
               }
             ],
             "noField": true,
-            "caption": "„Rot!“: hin, antippen, zurück"
+            "caption": "„Rot!“: hin, antippen, zurück",
+            "film": "1: T\"Rot!\"; 2: b1~1.6,1.6|r1~2.3,1.3|b2~11.6,1.6|r2~12.3,1.3; b1&r1&b2&r2#bueck; 3: b1~3.6,4|b2~13.6,4|r2~14.6,4|r1~4.6,4; 1: T\"Blau!\"; 2: b1~6.2,6.4|r1~6.8,6|b2~16.2,6.4|r2~16.8,6"
           }
         },
         "sources": [
@@ -10595,7 +10654,8 @@
                 "at": 0.45
               }
             ],
-            "caption": "Tor aus zwei Hütchen (ca. 3 m) · W = Werfer*in"
+            "caption": "Tor aus zwei Hütchen (ca. 3 m) · W = Werfer*in",
+            "film": "1: W1@TW; 2: TW_W1; 3: TW%7.4,4; W2@TW; TW_W2"
           }
         },
         "sources": [
@@ -10729,7 +10789,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: W@TW; 2: TW#trag1; 3: TW_W; 1: r1_TW; TW_r1; 3: T\"Wechsel!\""
           }
         },
         "sources": [
@@ -10869,7 +10930,8 @@
                 "step": 3,
                 "at": 0.5
               }
-            ]
+            ],
+            "film": "1: T\"Rechts!\"; 2: b1_8.1,2.4|TW%7.7,2.5; 3: TW?o1#hand; TW_b1; TW%7.6,4.5; 1: T\"Links!\"; 2: r1_8.1,6.6|TW%7.7,6.5; 3: TW?o2#hand; TW_r1"
           }
         },
         "sources": [
@@ -11011,7 +11073,8 @@
               }
             ],
             "noField": true,
-            "caption": "Einer fliegt, einer rollt"
+            "caption": "Einer fliegt, einer rollt",
+            "film": "1: A\"Eins, zwei, drei!\"; 2: A@B|B>A|b3@b4|b4>b3; 3: A#sohle; 1: B\"Eins, zwei, drei!\"; 2: B@A|A>B|b4@b3|b3>b4"
           }
         },
         "sources": [
@@ -11126,7 +11189,8 @@
               }
             ],
             "noField": true,
-            "caption": "Umdrehen, Ball suchen, halten"
+            "caption": "Umdrehen, Ball suchen, halten",
+            "film": "1: TW~1.7,4.5; 2: 1\"Hopp!\"; 1!1.2,3.4; 3: TW\\1.7,3.5; TW?o1#hand; TW_1; 2: 2\"Hopp!\"; 2!TW"
           }
         },
         "sources": [
@@ -11226,7 +11290,8 @@
                 "at": 0.4
               }
             ],
-            "caption": "Leicht entlüfteter Ball · Abstand zum Kegel ca. 2 m"
+            "caption": "Leicht entlüfteter Ball · Abstand zum Kegel ca. 2 m",
+            "film": "1: K@K; K*3.4,1.5; 2: P~4.1,1.5; P#bueck; P?o1#hand; P@K"
           }
         },
         "sources": [
@@ -11304,6 +11369,11 @@
                 "y": 4.5,
                 "team": "t",
                 "label": "T"
+              },
+              {
+                "t": "ball",
+                "x": 1.3,
+                "y": 4
               }
             ],
             "moves": [
@@ -11339,7 +11409,8 @@
                 "z1": 1.2,
                 "at": 0.7
               }
-            ]
+            ],
+            "film": "1: W@K; 2: K*W; 1: W@K; 2: K*W; 1: b2@r2; 2: r2*b2; T\"Wechsel!\""
           }
         },
         "sources": [
@@ -11518,7 +11589,8 @@
                 "dash": true,
                 "color": "#FFE29A"
               }
-            ]
+            ],
+            "film": "1: b2@K; 2: K*13.2,3.9; 3: r3~7.2,4; 1: r3?o1"
           }
         },
         "sources": [
