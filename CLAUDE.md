@@ -24,15 +24,19 @@
   Begrüßung/Abschluss (`sceneSitzkreis`) und Abschlussspiel (`sceneGameFormat`) nutzen ebenfalls den 3D-Zeichner.
   Nach dem Umstellen alle Bilder ansehen (Überdeckungen, abgeschnittene Beschriftungen).
   Neue oder überarbeitete Übungen über den Agenten `uebungs-autor` (`.claude/agents/uebungs-autor.md`);
-  Prüfbilder: `NODE_PATH=$(npm root -g) node tools/uebungsbilder.mjs <id>,<id>`.
-- **Figuren und bewegte Großansicht (seit v5.257, Wahl des Nutzers: „Bewegt in der Großansicht“):** Kinder, Hütchen und Ball sind gerenderte Bilder
+  Prüfbilder: `NODE_PATH=$(npm root -g) node tools/uebungsbilder.mjs <id>,<id> --film`.
+- **Figuren im Standbild (seit v5.257):** Kinder, Hütchen und Ball sind gerenderte Bilder
   (`data/figuren.json`, Werkstatt `tools/figuren/README.md`), von `exercises.mjs build` ans **Ende** von `index.html` gesetzt (`figuren-data`), ihre Maße als `FIGUREN_MASS` in
   den Übungs-Code. Sie müssen am Ende bleiben: Die Update-Prüfung bricht den Abruf davor ab (`textOhneBilder`) und spart so gut 1 MB mobile Daten je Prüfung.
   Bilder verweisen nur auf die Figuren (`<use href="#sp-…">`); wer ein Übungsbild anzeigt, ruft vorher `figurenLaden(svg)` auf (macht `sceneWrapHtml`), sonst fehlen die Kinder.
-  In Plan und Training steht das Bild still, nach dem Antippen läuft die Übung ab (`filmStart`), nicht bei „Bewegung reduzieren“. Der Ablauf entsteht allein aus `moves`/`step`
-  (`szenenFilm`); `"frei": true` an der Szene lässt Kinder ohne Pfeil frei laufen. Kein eigener Knopf. Pfeile führen von selbst um Hütchen herum (`szeneWeg`).
-  Bild-Elemente im Film nur ein- und ausblenden, nie neu anlegen: Neu geladene Bilder könnten auf dem iPhone flackern (Vorsichtsmaßnahme, nicht am Gerät belegt).
+  Pfeile führen von selbst um Hütchen herum (`szeneWeg`).
   Ältere gespeicherte Pläne bekommen beim Lesen die neuen Bilder (`neueBilder`).
+- **„Ablauf ansehen“ (seit v5.258, Wunsch des Nutzers: Abspielknopf am Bild, Trainer*in entscheidet selbst):** Runder Abspielknopf oben rechts im Übungsbild (ab 700 px mit Text),
+  Bild antippen zeigt es nur groß. Im Film ist der laufende Schritt im Text hervorgehoben, Schritte sind antippbar.
+  Nutzer (01.01.2027): Der Film muss flüssig sein und genau zum Text passen, das ist das Alleinstellungsmerkmal der App. Aus Pfeilen geraten (v5.257) war er oft falsch.
+  Deshalb hat **jede Übung ein eigenes Drehbuch** (`diagram.scene.film`, Sprache in `data/exercises/README.md`, Abschnitt „Film“). Ändert sich `ablauf`, das Drehbuch mitändern
+  und mit `uebungsbilder.mjs <id> --film` ansehen. `check` findet fehlende Schritte und unmögliche Bälle, aber nicht, ob der Inhalt stimmt.
+  Technik: `regie` (Drehbuch → Bewegung), `buehne` (WebGL, 3D-Figuren aus `data/modelle.json`), `filmStart`. Ohne WebGL bleibt das Standbild mit Hinweis.
 - **Erklärvideo** (Werkstatt `tools/video/`, Anleitung `tools/video/README.md`): Das Video entsteht aus `drehbuch.json` + der echten App.
   Agent `video-produzent` (`.claude/agents/video-produzent.md`, Skill `/erklaervideo`) hält es aktuell; `node tools/video/pruefung.mjs [--technik]`
   zeigt, was veraltet ist (läuft bei PRs auch als Action „Video-Aktualität“). **Bei Änderungen an Knöpfen, Beschriftungen oder neuen
@@ -130,7 +134,7 @@
   Die Spur ist unkomprimiertes WAV (`HORN_PCM`, seit v5.248), kein MP3: Mit der MP3-Spur aus v5.246 meldete der Nutzer am iPhone „Horn sofort, beim Sperren weg“
   (Ursache nicht eindeutig belegt). „Signal testen“ (nur Testumgebung) zeigt nach dem Entsperren, wie lange der Ton gesperrt weiterlief.
   Prüfung: `NODE_PATH=$(npm root -g) node tools/signalpruefung.mjs`.
-- **Bildunterschriften (seit v5.237):** stehen als Text unter dem Übungsbild (`sceneWrapHtml`), im Bild nur in der Großansicht.
+- **Bildunterschriften (seit v5.237):** stehen als Text unter dem Übungsbild (`sceneWrapHtml`), in der Großansicht ebenso (seit v5.258).
 - **Startfoto nicht beschneiden und nicht verzerren** (Wunsch des Nutzers, 26.12.2026).
 - **Lesbarkeit:** Orange `--cone` ist `#C94814`, damit weiße Schrift darauf genug Kontrast hat (4,75:1); nicht wieder aufhellen. Text nicht unter 12,5 px.
 - **Schrift:** Blockschrift (Anton) nur für „Trainingspilot“, sonst Work Sans in normaler Schreibung.

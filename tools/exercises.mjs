@@ -140,6 +140,10 @@ export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
           if (structured) {
             const want = ex.ablauf.map((_, i) => i + 1).join(',');
             const got = [...new Set(steps)].sort((a, b) => a - b).join(',');
+            // „Ablauf ansehen“: Das Drehbuch (film) muss ebenfalls jeden Schritt des Textes zeigen.
+            const film = typeof sc.film === 'string' ? [...new Set([...sc.film.matchAll(/(?:^|;)\s*(\d+):/g)].map((m) => +m[1]))].sort((a, b) => a - b).join(',') : '';
+            if (!film) err(where, 'Szene: "film" fehlt (Drehbuch für „Ablauf ansehen“, siehe data/exercises/README.md)');
+            else if (film !== want) err(where, `Schritte im Film (${film}) passen nicht zum Ablauf (${want})`);
             if (want !== got) err(where, `Schritte im Bild (${got || 'keine'}) passen nicht zum Ablauf (${want})`);
           }
         }
@@ -171,13 +175,20 @@ export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
   const engine = between(html, ENGINE_START, ENGINE_END, 'Übungs-Engine').inner;
   const ctx = { console: { error: (...a) => errors.push('Engine: ' + a.join(' ')) }, DATA: data };
   vm.createContext(ctx);
-  vm.runInContext(engine + '\n;this.hydrate = hydrateExercise; this.setT = setTrainerCount;', ctx);
+  vm.runInContext(engine + '\n;this.hydrate = hydrateExercise; this.setT = setTrainerCount; this.regie = regie;', ctx);
   for (const [tier, cats] of Object.entries(data.tiers)) {
     for (const [cat, list] of Object.entries(cats)) {
       for (const ex of list) {
         const where = `${tier}/${cat}/${ex.title}`;
         let h;
         try { h = ctx.hydrate(ex); } catch (e) { err(where, e.message); continue; }
+        if (ex.diagram.scene && ex.diagram.scene.film) {
+          try {
+            const r = ctx.regie(ex.diagram.scene);
+            r.fehler.forEach((f) => err(where, `Film: ${f}`));
+            if (!(r.dauer >= 3 && r.dauer <= 25)) err(where, `Film dauert ${r.dauer.toFixed(1)} s (erlaubt 3 bis 25)`);
+          } catch (e) { err(where, 'Film: ' + e.message); }
+        }
         try {
           for (let t = 1; t <= 4; t++) {
             ctx.setT(t);

@@ -39,7 +39,10 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
 .bd{display:inline-block;margin:0 6px 0 0;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.03em}
 .bd.h{background:#dff0e6;color:#1d5c2c}.bd.n{background:#fdecc3;color:#7a5200}
 .scene{background:#2E5339;margin:0}
-.scene svg{display:block;width:100%;height:auto}
+.scene{position:relative}.scene svg{display:block;width:100%;height:auto}
+.film{position:relative;aspect-ratio:460 / 290;overflow:hidden}.film>*{position:absolute;inset:0;width:100%;height:100%}
+.play{position:absolute;right:8px;top:8px;min-height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(6,10,7,.72);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.eb li.an{background:#fdecc3;border-radius:6px}
 .mat{padding:8px 14px;font-size:12.5px;color:var(--cardmute);border-bottom:1px solid #e8ece6}
 .eb{padding:10px 14px 14px;font-size:13.5px}
 .eb b.t{display:block;margin:10px 0 2px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--cardmute)}
@@ -95,9 +98,11 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
     var a = html.indexOf('// EXERCISE_ENGINE_START'), b = html.indexOf('// EXERCISE_ENGINE_END');
     var m = html.match(/<script type="application\/json" id="exercise-data">([\s\S]*?)<\/script>/);
     if(a < 0 || b < a || !m){ fail('Die Übungen konnten in index.html nicht gefunden werden.'); return; }
-    eng = new Function(html.slice(a, b) + ';return { compileTemplate: compileTemplate, diagramScene: diagramScene, figurenLaden: typeof figurenLaden === "function" ? figurenLaden : null, exerciseSourceLabel: typeof exerciseSourceLabel === "function" ? exerciseSourceLabel : null, setTrainerCount: typeof setTrainerCount === "function" ? setTrainerCount : null };')();
+    eng = new Function(html.slice(a, b) + ';return { compileTemplate: compileTemplate, diagramScene: diagramScene, figurenLaden: typeof figurenLaden === "function" ? figurenLaden : null, filmStart: typeof filmStart === "function" ? filmStart : null, exerciseSourceLabel: typeof exerciseSourceLabel === "function" ? exerciseSourceLabel : null, setTrainerCount: typeof setTrainerCount === "function" ? setTrainerCount : null };')();
     var fig = html.match(/<script type="application\/json" id="figuren-data">([\s\S]*?)<\/script>/);
     if(eng.figurenLaden && fig){ eng.figurenLaden('', JSON.parse(fig[1])); }
+    var mod = html.match(/<script type="application\/json" id="modelle-data">([\s\S]*?)<\/script>/);
+    if(eng.filmStart && mod){ eng.filmStart.daten = JSON.parse(mod[1]); } else { eng.filmStart = null; }
     var v = html.match(/var APP_VERSION = '([0-9.]+)'/);
     var data = JSON.parse(m[1]).tiers || {};
     TIERS.forEach(function(t){
@@ -120,7 +125,7 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
     try{ if(e.diagram && e.diagram.scene){ svg = eng.diagramScene(e.diagram.scene); if(eng.figurenLaden){ eng.figurenLaden(svg); } } }catch(err){ svg = ''; }
     var h = '<article class="ex" id="ex-' + esc(x.tier + '-' + e.id) + '"><div class="eh"><div class="meta">' + esc(TIER_NAME[x.tier]) + ' · ' + esc(CAT_NAME[x.cat]) + '</div>' +
       '<h2>' + esc(e.title) + '</h2><div>' + (e.halle ? '<span class="bd h">🏠 Halle</span>' : '') + (isNeu(e) ? '<span class="bd n">🆕 neu ' + esc(e.added) + '</span>' : '') + '</div></div>';
-    if(svg){ h += '<div class="scene">' + svg + '</div>'; }
+    if(svg){ h += '<div class="scene"><div class="film">' + svg + '</div>' + (eng.filmStart && e.diagram.scene.film ? '<button type="button" class="play" data-film="' + esc(x.tier + '-' + e.id) + '">▶ Ablauf ansehen</button>' : '') + '</div>'; }
     h += '<div class="mat">' + esc(dims) + (dims && mat ? ' · ' : '') + esc(mat) + ' <i>(bei ' + k + ' Kindern)</i></div><div class="eb">';
     if(e.goal){ h += '<p><b>' + esc(e.goal) + '</b></p>'; }
     function lst(t, a, ord){ if(a && a.length){ h += '<b class="t">' + t + '</b><' + (ord ? 'ol' : 'ul') + '>' + a.map(function(s){ return '<li>' + rich(s) + '</li>'; }).join('') + '</' + (ord ? 'ol' : 'ul') + '>'; } }
@@ -163,6 +168,17 @@ label.k{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px
   $('f-k').addEventListener('change', apply);
   ['f-halle','f-neu'].forEach(function(id){ $(id).addEventListener('click', function(){ this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); apply(); }); });
   $('more').addEventListener('click', more);
+  // Ablauf direkt in der Karte abspielen, immer nur eine Übung zur Zeit
+  var lauf = null;
+  function stopp(){ if(lauf){ lauf.film.ende(); lauf.box.innerHTML = lauf.bild; lauf.knopf.textContent = '▶ Ablauf ansehen'; lauf.schritte.forEach(function(l){ l.classList.remove('an'); }); lauf = null; } }
+  $('grid').addEventListener('click', function(ev){
+    var b = ev.target.closest('.play'); if(!b){ return; }
+    var weiter = !lauf || lauf.knopf !== b; stopp(); if(!weiter){ return; }
+    var x = all.filter(function(o){ return o.tier + '-' + o.e.id === b.getAttribute('data-film'); })[0], box = b.parentNode.querySelector('.film'), bild = box.innerHTML, li = [].slice.call(b.closest('.ex').querySelectorAll('ol li'));
+    var f = null; try{ f = eng.filmStart(box, x.e.diagram.scene, function(nr){ li.forEach(function(l, i){ l.classList.toggle('an', i + 1 === nr); }); }); }catch(err){}
+    if(!f){ box.innerHTML = bild; b.textContent = 'Auf diesem Gerät nicht möglich'; return; }
+    lauf = { film: f, box: box, bild: bild, knopf: b, schritte: li }; b.textContent = '■ Beenden';
+  });
 })();
 </script>
 </body>

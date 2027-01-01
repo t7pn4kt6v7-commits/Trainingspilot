@@ -101,3 +101,21 @@ Figuren `p` (`team`: `b` blau, `r` rot, `y` Torhüter*in, `t` Trainer*in, `w` ne
 Die Großansicht spielt die Übung aus diesen Angaben ab: Schritte in der Reihenfolge ihrer Nummern, Wege desselben Schritts gleichzeitig, außer ein Weg beginnt dort, wo ein anderer endet. Deshalb Wege genau dort beginnen lassen, wo Kind oder Ball gerade steht. Führt ein `run` oder `dribble` über Hütchen, läuft er im Slalom darum herum. Wichtig beim Zeichnen: Figuren vorne verdecken Dinge dahinter – Trainer*innen an den hinteren Rand stellen.
 
 Ältere Übungen nutzen noch die Standard-Bausteine: `"fn"` ist einer der Standard-Bausteine `diagramScatter`, `diagramCircle`, `diagramStations`, `diagramGame` oder `diagramParcours`. Die Optionen stehen bei der jeweiligen Funktion in `index.html`. Frei gezeichnete Skizzen (`{ "custom": "<id>" }`) liegen als Code in `CUSTOM_DIAGRAMS` in `index.html`. Sie sind Einzelfälle, neue Übungen nutzen die Standard-Bausteine.
+
+### Film: was nach „Ablauf ansehen“ zu sehen ist (`scene.film`, seit v5.258, Pflicht)
+
+Ein kurzes Drehbuch in einer Zeile, geschrieben nach dem Text in `ablauf`, nicht nach den Pfeilen. `check` prüft, dass jeder Schritt vorkommt,
+alle Namen bekannt sind, der Ball dort ist, wo er gebraucht wird, und der Film 3 bis 25 Sekunden dauert.
+
+`1: A>B; 2: A~8,3#sprint|V~7,4; B>A; 3: A!g1|TW\14,4` bedeutet: 1. A passt zu B. 2. A sprintet nach 8,3, V läuft mit, B passt zu A. 3. A schießt aufs Tor, TW hechtet.
+
+- `;` trennt Takte nacheinander, `|` läuft gleichzeitig im selben Takt. `N:` am Anfang eines Takts = Schritt N im Text wird hervorgehoben (gilt weiter bis zur nächsten Nummer).
+- **Personen:** ihr `label`, wenn es nur einmal vorkommt, sonst Team und Nummer in der Reihenfolge der `items` (`b1`, `r2`, `w1`, `y1`, `t1`). Mehrere: `A&b2&b3`, alle Kinder: `alle`.
+- **Orte:** `x,y` in Metern, `oN` Ball, `hN` Hütchen, `gN` Tor (Reihenfolge der `items`) oder eine Person. Umwege mit `/`: `A~4,2/8,2`.
+- **Ball:** `A>B` Pass, `A^B` hoher Ball, `A!g1` Schuss, `A@B` Wurf (`#fuss` = landet am Fuß), `A_B` Rollen, `A*B` Kopfball, `A?o2` holt den Ball (`#hand` = in die Hand), `V<A` nimmt den Ball ab, `o1>B` Ball prallt ohne Kind weiter (Wand, Bank).
+- **Wege:** `A~` laufen, `A+` dribbeln, `A-` gehen, `A%` Seitschritte, `A=` laufen mit Ball in der Hand. Anhängen: `#sprint #langsam #huepf #knie #kriech #balance`.
+- **Sonst:** `TW\x,y` Hechtsprung, `A"Text"` Zuruf, `A#sohle` Bewegung am Ort (`sohle`, `jubel`, `bueck`, `hampel`, `hocke`, `sitz`, `balance`, `steh`, wahlweise mit Dauer `#jubel2`), `w1.5` Pause.
+- Läuft jemand in einen Pass, zuerst den Lauf und dann den Pass nennen (`B~9,3|A>B`), dann kommen beide gleichzeitig an.
+- Wer nicht genannt ist, steht, bewegt sich bei `"frei": true` frei im Feld und verschiebt in Spielen mit zwei Teams mit dem Ball.
+
+Ansehen: `NODE_PATH=$(npm root -g) node tools/uebungsbilder.mjs <id> --film` zeigt Bild, Film in sechs Bildern und Text nebeneinander.
