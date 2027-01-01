@@ -31,7 +31,7 @@
   Bilder verweisen nur auf die Figuren (`<use href="#sp-…">`); wer ein Übungsbild anzeigt, ruft vorher `figurenLaden(svg)` auf (macht `sceneWrapHtml`), sonst fehlen die Kinder.
   Pfeile führen von selbst um Hütchen herum (`szeneWeg`).
   Ältere gespeicherte Pläne bekommen beim Lesen die neuen Bilder (`neueBilder`).
-- **„Ablauf ansehen“ (seit v5.258, Wunsch des Nutzers: Abspielknopf am Bild, Trainer*in entscheidet selbst):** Runder Abspielknopf oben rechts im Übungsbild (ab 700 px mit Text),
+- **„Ablauf ansehen“ (seit v5.258, Wunsch des Nutzers: Abspielknopf am Bild, Trainer*in entscheidet selbst):** Runder Abspielknopf oben rechts im Übungsbild, auf allen Geräten und im Übungskatalog gleich klein und ohne Text (Wunsch des Nutzers),
   Bild antippen zeigt es nur groß. Im Film ist der laufende Schritt im Text hervorgehoben, Schritte sind antippbar.
   Nutzer (01.01.2027): Der Film muss flüssig sein und genau zum Text passen, das ist das Alleinstellungsmerkmal der App. Aus Pfeilen geraten (v5.257) war er oft falsch.
   Deshalb hat **jede Übung ein eigenes Drehbuch** (`diagram.scene.film`, Sprache in `data/exercises/README.md`, Abschnitt „Film“). Ändert sich `ablauf`, das Drehbuch mitändern
