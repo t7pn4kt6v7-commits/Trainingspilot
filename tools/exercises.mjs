@@ -187,6 +187,13 @@ export function validate(data, html = fs.readFileSync(HTML, 'utf8')) {
             const r = ctx.regie(ex.diagram.scene);
             r.fehler.forEach((f) => err(where, `Film: ${f}`));
             if (!(r.dauer >= 3 && r.dauer <= 25)) err(where, `Film dauert ${r.dauer.toFixed(1)} s (erlaubt 3 bis 25)`);
+            const ton = ex.diagram.scene.ton;
+            if (ton) {
+              if (!/^video\/ton\/[a-z0-9-]+\.mp3$/.test(ton.datei) || !fs.existsSync(path.join(ROOT, ton.datei))) err(where, `Ton: Datei "${ton.datei}" fehlt (video/ton/….mp3)`);
+              const film = (m) => { const x = r.schritte.find((y) => y.nr === m[1]); return x ? x.a + (x.b - x.a) * m[2] : NaN; };
+              (ton.marken || []).forEach((m, i, l) => { if (!(film(m) >= 0) || (i && !(m[0] > l[i - 1][0] && film(m) >= film(l[i - 1])))) err(where, `Ton: Marke ${JSON.stringify(m)} passt nicht (Zeiten und Filmstellen müssen ansteigen)`); });
+              if (!(ton.marken || []).length) err(where, 'Ton: "marken" fehlt');
+            }
           } catch (e) { err(where, 'Film: ' + e.message); }
         }
         try {

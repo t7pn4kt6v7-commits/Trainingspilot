@@ -119,3 +119,13 @@ alle Namen bekannt sind, der Ball dort ist, wo er gebraucht wird, und der Film 3
 - Wer nicht genannt ist, steht, bewegt sich bei `"frei": true` frei im Feld und verschiebt in Spielen mit zwei Teams mit dem Ball.
 
 Ansehen: `NODE_PATH=$(npm root -g) node tools/uebungsbilder.mjs <id> --film` zeigt Bild, Film in sechs Bildern und Text nebeneinander.
+
+### Gesprochene Erklärung (`scene.ton`, seit v5.260, Versuch mit drei Übungen)
+
+`"ton": { "datei": "video/ton/<stufe>-<id>.mp3", "marken": [[5.5, 1, 0], [6.6, 1, 0.3], …] }` – beim Abspielen spricht eine Stimme, und der Film folgt dem Ton.
+Jede Marke heißt: bei Sekunde 5,5 im Ton steht der Film in Schritt 1 ganz am Anfang (0 = Anfang, 1 = Ende des Schritts). Dazwischen läuft er gleichmäßig,
+bei zwei Marken mit derselben Filmstelle wartet er, bis weitergesprochen wird. Nach der Erklärung läuft der Film ohne Ton weiter, im laufenden Training bleibt er immer stumm.
+
+- Der Text beschreibt in einfachen Sätzen, wer wann was macht und wohin, nicht nur den Wortlaut von `ablauf`. Zuerst die Ausgangslage, am Ende der häufigste Fehler.
+- Ändert sich `ablauf` oder `film`, müssen Sprechtext und Marken mitgeändert werden. `check` prüft nur Datei und Reihenfolge.
+- Stimme, Texte und Anleitung: `tools/figuren/ton/README.md`. Die Dateien liegen in `video/ton/`, weil `pages.yml` diesen Ordner mitveröffentlicht.

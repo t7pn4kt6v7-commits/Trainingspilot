@@ -37,6 +37,9 @@
   Deshalb hat **jede Übung ein eigenes Drehbuch** (`diagram.scene.film`, Sprache in `data/exercises/README.md`, Abschnitt „Film“). Ändert sich `ablauf`, das Drehbuch mitändern
   und mit `uebungsbilder.mjs <id> --film` ansehen. `check` findet fehlende Schritte und unmögliche Bälle, aber nicht, ob der Inhalt stimmt.
   Technik: `regie` (Drehbuch → Bewegung), `buehne` (WebGL, 3D-Figuren aus `data/modelle.json`), `filmStart`. Ohne WebGL bleibt das Standbild mit Hinweis.
+- **Gesprochene Erklärung zum Ablauf (v5.260, Versuch mit drei Übungen, Wunsch des Nutzers):** Beim Abspielen erklärt die Stimme aus dem Erklärvideo, wer wann was macht;
+  der Film richtet sich nach dem Ton (`diagram.scene.ton`, `filmTon`, Dateien in `video/ton/`, Werkstatt `tools/figuren/ton/README.md`). Drin sind „Von Hütchen zu Hütchen“, „Pass-Karussell“
+  und „Kombination über die dritte Person“. Im laufenden Training immer stumm. Weitere Übungen erst, wenn der Nutzer den Versuch gut findet.
 - **Erklärvideo** (Werkstatt `tools/video/`, Anleitung `tools/video/README.md`): Das Video entsteht aus `drehbuch.json` + der echten App.
   Agent `video-produzent` (`.claude/agents/video-produzent.md`, Skill `/erklaervideo`) hält es aktuell; `node tools/video/pruefung.mjs [--technik]`
   zeigt, was veraltet ist (läuft bei PRs auch als Action „Video-Aktualität“). **Bei Änderungen an Knöpfen, Beschriftungen oder neuen

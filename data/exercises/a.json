@@ -12099,8 +12099,93 @@
                 "at": 0.6
               }
             ],
-            "caption": "Hin über B und C zu D · zurück über C und B zu A",
-            "film": "1: A>B; 2: B>C|A~4,2/8,1.4#sprint; 3: C>D|A~14,1.6#sprint; 4: A~18.6,3.4#sprint|D>C; C>B; B>b2"
+            "caption": "Hin über B und C zu D · zurück über C und B zum Start",
+            "film": "1: A>B; 2: B>C; 3: C>D; 4: A~4,2/8,1.4#sprint; A~14,1.6#sprint|D>C; A~18.6,3.4#sprint|C>B; B>b2",
+            "ton": {
+              "datei": "video/ton/a-kombination-ueber-die-dritte-person.mp3",
+              "marken": [
+                [
+                  5.8,
+                  1,
+                  0
+                ],
+                [
+                  6.1,
+                  1,
+                  0.198
+                ],
+                [
+                  7.0,
+                  1,
+                  0.989
+                ],
+                [
+                  7.5,
+                  2,
+                  0
+                ],
+                [
+                  7.8,
+                  2,
+                  0.309
+                ],
+                [
+                  8.7,
+                  2,
+                  0.998
+                ],
+                [
+                  9.7,
+                  3,
+                  0
+                ],
+                [
+                  10.1,
+                  3,
+                  0.268
+                ],
+                [
+                  11.6,
+                  3,
+                  0.982
+                ],
+                [
+                  12.4,
+                  4,
+                  0.0
+                ],
+                [
+                  16.6,
+                  4,
+                  0.353
+                ],
+                [
+                  18.2,
+                  4,
+                  0.537
+                ],
+                [
+                  18.8,
+                  4,
+                  0.599
+                ],
+                [
+                  19.3,
+                  4,
+                  0.722
+                ],
+                [
+                  19.6,
+                  4,
+                  0.803
+                ],
+                [
+                  20.9,
+                  4,
+                  1
+                ]
+              ]
+            }
           }
         },
         "sources": [
