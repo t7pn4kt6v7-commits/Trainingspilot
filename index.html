@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="© 2026 Hennes Liethmann. Alle Rechte vorbehalten.">
-<title>Trainingspilot v5.260</title>
+<title>Trainingspilot v5.261</title>
 <meta name="description" content="Trainingspilot: Trainingspläne für den Jugendfußball in Sekunden – mit 3D-Übungsbildern, Material-Liste und Signal bei jedem Übungswechsel. Ohne Anmeldung.">
 <!-- Link-Vorschau (z. B. WhatsApp): nur für Vorschaukarten in Messengern, in der App selbst nicht sichtbar.
      Bild: pwa/share-preview.png, wird von pages.yml neben die index.html gelegt. -->
@@ -28,7 +28,7 @@
      Link-Vorschau nur den Anfang der Seite. Mit dem Kommentar davor begannen sie erst bei 183 KB (v5.205). -->
 <!--
   Trainingspilot
-  Version: 5.260 (Stand: siehe Chat-Verlauf)
+  Version: 5.261 (Stand: siehe Chat-Verlauf)
 
   Hinweis: Die ausfuehrliche Versionshistorie (v1.0 bis v5.59) wurde aus diesem Kommentar
   entfernt, da sie durch ein wiederholtes Duplizierungsproblem in frueheren Bearbeitungs-
@@ -37,6 +37,8 @@
   Funktionalitaet der App ist davon nicht betroffen - reine Kommentar-Bereinigung.
 
   Changelog (letzte Versionen):
+  v5.261 - Sperrt der Browser den Ton zur gesprochenen Erklaerung, erscheint im Film der Knopf „Ton
+         einschalten“; Uebungskatalog kennzeichnet Uebungen mit Ton, Suche „mit ton“ und Link #q=…
   v5.260 - Gesprochene Erklaerung zum Uebungsfilm (scene.ton, filmTon, video/ton/), Versuch mit drei Uebungen:
          Der Film folgt dem Ton, im laufenden Training stumm; Pfeil in „Von Huetchen zu Huetchen“ und
          Reihenfolge im Film von „Kombination ueber die dritte Person“ berichtigt
@@ -3591,7 +3593,7 @@
         <span class="version-badge-status" id="version-badge-status"></span>
         <div class="hero-title-row">
           <h1>Trainingspilot</h1>
-          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.260</button>
+          <button type="button" class="version-badge-inline" id="version-badge-check-btn" aria-label="Nach Updates suchen">v5.261</button>
         </div>
         <p class="hero-tagline">für Jugendmannschaften</p>
       </div>
@@ -4740,7 +4742,7 @@ var scriptStartTime = Date.now();
       ob.sort(function(p, r){ return r.y - p.y; }); ob.forEach(function(o){ if(o.yy != null){ o.y = o.yy; } }); b.zeichne(ob.concat(ueber));
       ob.forEach(function(o){ if(o.yy != null){ o.y = null; } });
     }
-    var T = 0, alt = 0, an = true, bereit = false, tot = false, api, ton = filmTon(film, sc.ton);
+    var T = 0, alt = 0, an = true, bereit = false, tot = false, api, ton = filmTon(film, sc.ton, box);
     function lauf(jetzt){ if(tot){ return; } if(!box.isConnected){ api.ende(); return; } var d = alt ? Math.min(0.05, (jetzt - alt) / 1000) : 0; alt = jetzt;
       if(an){ var h = ton ? ton.zeit(d) : null; T = h == null ? T + d * filmStart.tempo : h; if(T >= film.dauer){ T = 0; rollt.forEach(function(r){ r.p = null; }); } canvas.style.opacity = Math.min(1, 0.02 + (T / 0.3), Math.max(0.02, (film.dauer - T) / 0.3)); male(T); } requestAnimationFrame(lauf); }
     api = { film: film, pause: function(z){ an = !z; if(ton){ ton.pause(z); } }, laeuft: function(){ return an; }, springe: function(t){ T = Math.max(0, t); an = true; if(ton){ ton.springe(T); } rollt.forEach(function(r){ r.p = null; }); }, zeige: function(t){ an = false; canvas.style.opacity = 1; male(t); }, fertig: null, ende: function(){ if(!tot){ tot = true; if(ton){ ton.ende(); } b.ende(); } } };
@@ -4750,12 +4752,16 @@ var scriptStartTime = Date.now();
   // Gesprochene Erklärung zum Film (diagram.scene.ton: { datei, marken: [[Sekunde im Ton, Schritt, Anteil 0–1 des Schritts], …] }).
   // Solange gesprochen wird, gibt der Ton den Takt an: Zwischen zwei Marken läuft der Film gleichmäßig, bei gleicher Filmstelle wartet er.
   // Danach (oder wenn der Ton fehlt) läuft der Film ohne Ton im normalen Tempo weiter. Im laufenden Training bleibt es still (nur Signaltöne).
-  function filmTon(film, t){
+  // Lässt der Browser den Ton nicht zu (z. B. Autoplay-Sperre), erscheint im Bild ein Knopf, der ihn mit einem eigenen Tipp startet.
+  function filmTon(film, t, box){
     if(!t || !t.datei || !window.Audio || document.querySelector('#result .tmv2')){ return null; }
     var s = {}, a = new Audio(t.datei), aus = false, uhr = 0, warten = 0, M;
     film.schritte.forEach(function(x){ if(!s[x.nr]){ s[x.nr] = x; } });
     M = [[0, 0.4]].concat(t.marken.map(function(m){ var x = s[m[1]]; return [m[0], x.a + (x.b - x.a) * m[2]]; }));
-    function los(){ var p = a.play(); if(p && p.catch){ p.catch(function(e){ if(e.name !== 'AbortError'){ aus = true; } }); } }
+    function los(){ var p = a.play(); if(p && p.catch){ p.catch(function(e){ if(e.name !== 'AbortError'){ aus = true; if(e.name === 'NotAllowedError'){ knopf(); } } }); } }
+    function knopf(){ if(box.querySelector('.ton-an')){ return; } var k = document.createElement('button'); k.type = 'button'; k.className = 'ton-an'; k.textContent = 'Ton einschalten';
+      k.style.cssText = 'position:absolute;inset:auto auto 10px 50%;transform:translateX(-50%);width:auto;height:auto;min-height:44px;padding:0 18px;border:1.5px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(6,10,7,.85);color:#fff;font:700 15px "Work Sans",sans-serif;white-space:nowrap;cursor:pointer;z-index:2';
+      k.onclick = function(ev){ ev.stopPropagation(); k.remove(); aus = false; uhr = warten = 0; try{ a.currentTime = 0; }catch(e){} los(); }; box.appendChild(k); }
     a.onerror = a.onended = function(){ aus = true; };
     los();
     return {
@@ -5976,7 +5982,7 @@ var scriptStartTime = Date.now();
   // Phasen) - die Darstellung und alle Funktionen (Timer, Ausblenden, Bewertung) kommen
   // weiterhin vom aktuellen Code, genau wie bei einem frisch erstellten Plan. So bleiben
   // gespeicherte Plaene automatisch von kuenftigen Bugfixes/Features profitieren.
-  var APP_VERSION = '5.260';
+  var APP_VERSION = '5.261';
 
   // Kurze, NUTZERORIENTIERTE Highlight-Liste dieser Version (2-4 Stichpunkte, nur wenn es
   // wirklich neue Funktionen oder spürbare Änderungen gibt) - bewusst getrennt vom langen
